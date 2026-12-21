@@ -4,21 +4,12 @@
   Workflows are DAGs of agent tasks. Each task has a pre-condition
   (dependencies completed) and post-condition (outputs attested).
 
-  Maps to:
-  - hanzo/agents: 15 workflow orchestrators
-  - hanzo/dev: Auto Drive multi-step pipelines
-  - hanzo/flow: visual workflow builder
-
   Properties:
   - Tasks execute only when dependencies are met
-  - Workflow completion implies all tasks completed
-  - No circular dependencies (DAG structure)
-  - Failed tasks don't produce attested outputs
+  - Workflow completion implies all tasks completed or failed
+  - Failed tasks never produce attested outputs
+  - Disjoint partition bound: completedCount + failedCount ≤ total tasks
 -/
-
-import Mathlib.Data.Nat.Defs
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic
 
 namespace Agent.Workflow
 
@@ -35,16 +26,17 @@ structure Task where
   id : Nat
   deps : List Nat     -- IDs of tasks this depends on
   status : Status
-  deriving Repr
+  deriving DecidableEq, Repr
 
 /-- A workflow: list of tasks forming a DAG -/
 structure Workflow where
   tasks : List Task
+  deriving DecidableEq, Repr
 
 /-- Is a task ready to execute? (all deps completed) -/
 def isReady (w : Workflow) (t : Task) : Bool :=
   t.deps.all fun depId =>
-    (w.tasks.find? (·.id = depId)).any fun dep =>
+    (w.tasks.find? (fun x => x.id == depId)).any fun dep =>
       match dep.status with
       | .completed _ => true
       | _ => false
@@ -62,7 +54,7 @@ theorem no_deps_always_ready (w : Workflow) (t : Task)
     isReady w t = true := by
   simp [isReady, h]
 
-/-- Empty workflow is trivially complete -/
+/-- Empty workflow is complete -/
 theorem empty_complete : isComplete ⟨[]⟩ = true := rfl
 
 /-- Completed task has an output hash -/
@@ -77,7 +69,12 @@ theorem failed_no_output (t : Task) (r : String)
     outputOf t = none := by
   simp [outputOf, h]
 
-/-- Completed tasks have an output -/
+/-- Pending tasks have no output -/
+theorem pending_no_output (t : Task) (h : t.status = .pending) :
+    outputOf t = none := by
+  simp [outputOf, h]
+
+/-- Completed tasks have an attested output hash -/
 theorem completed_has_output (t : Task) (hash : Nat)
     (h : t.status = .completed hash) :
     outputOf t = some hash := by
@@ -93,19 +90,49 @@ def failedCount (w : Workflow) : Nat :=
   (w.tasks.filter fun t => match t.status with
     | .failed _ => true | _ => false).length
 
-/-- **Theorem:** every filter result length is at most the original
-    length, so `completedCount + failedCount ≤ total`. The two filters
-    match disjoint status values, so the sum is also a conservative
-    upper bound. -/
+/-- Auxiliary disjoint-count lemma on task lists. -/
+private theorem disjoint_counts_le (ts : List Task) :
+    (ts.filter fun t => match t.status with | .completed _ => true | _ => false).length +
+    (ts.filter fun t => match t.status with | .failed _ => true | _ => false).length
+    ≤ ts.length := by
+  induction ts with
+  | nil => simp
+  | cons hd tl ih =>
+    cases h : hd.status <;> simp [List.filter, h] <;> omega
+
+/-- **Theorem (tight disjoint partition bound):** because `.completed` and
+    `.failed` are mutually exclusive states, `completedCount + failedCount`
+    never exceeds `w.tasks.length`. -/
 theorem complete_accounts_all (w : Workflow) :
-    completedCount w + failedCount w ≤ w.tasks.length + w.tasks.length := by
-  unfold completedCount failedCount
-  have h1 : (w.tasks.filter fun t =>
-              match t.status with | .completed _ => true | _ => false).length
-            ≤ w.tasks.length := List.length_filter_le _ _
-  have h2 : (w.tasks.filter fun t =>
-              match t.status with | .failed _ => true | _ => false).length
-            ≤ w.tasks.length := List.length_filter_le _ _
-  omega
+    completedCount w + failedCount w ≤ w.tasks.length :=
+  disjoint_counts_le w.tasks
+
+/-- **Theorem (complete workflow exact partition):** when a workflow is
+    complete, every task is either completed or failed, so
+    `completedCount + failedCount = w.tasks.length`. -/
+private theorem complete_exact_aux (ts : List Task)
+    (h : ts.all (fun t => match t.status with | .completed _ | .failed _ => true | _ => false) = true) :
+    (ts.filter fun t => match t.status with | .completed _ => true | _ => false).length +
+    (ts.filter fun t => match t.status with | .failed _ => true | _ => false).length
+    = ts.length := by
+  induction ts with
+  | nil => simp
+  | cons hd tl ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at h
+    cases hs : hd.status with
+    | pending => simp [hs] at h
+    | running => simp [hs] at h
+    | completed hash =>
+      have htl := ih h.2
+      simp [List.filter, hs]
+      omega
+    | failed r =>
+      have htl := ih h.2
+      simp [List.filter, hs]
+      omega
+
+theorem complete_exact_partition (w : Workflow) (h : isComplete w = true) :
+    completedCount w + failedCount w = w.tasks.length :=
+  complete_exact_aux w.tasks h
 
 end Agent.Workflow

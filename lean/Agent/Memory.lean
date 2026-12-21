@@ -2,25 +2,8 @@
   Agent Persistent Memory Correctness
 
   Agents have persistent memory across sessions.
-  Memory is content-addressed, versioned, and scoped.
-
-  Maps to:
-  - hanzo/mcp: memory MCP tool
-  - hanzo/agents: agent memory system
-  - uor.foundation: content-addressed storage
-
-  Properties:
-  - Append-only: memories are never silently deleted
-  - Versioned: updates create new versions
-  - Scoped: agent can only access its own memories
-  - Content-addressed: deduplication by hash
-
-  Author: Hanzo AI Research, Woo Bin
+  Memory is content-addressed, versioned, append-only, and owner-scoped.
 -/
-
-import Mathlib.Data.Nat.Defs
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic
 
 namespace Agent.Memory
 
@@ -34,6 +17,7 @@ structure MemoryEntry where
 structure MemoryStore where
   entries : List MemoryEntry
   owner : Nat
+  deriving DecidableEq, Repr
 
 def write (s : MemoryStore) (e : MemoryEntry) : MemoryStore :=
   if e.agentId = s.owner then
@@ -42,30 +26,46 @@ def write (s : MemoryStore) (e : MemoryEntry) : MemoryStore :=
 
 def read (s : MemoryStore) (agentId hash : Nat) : Option MemoryEntry :=
   if agentId = s.owner then
-    s.entries.find? (·.hash = hash)
+    s.entries.find? (fun e => e.hash == hash)
   else none
 
 /-- SCOPED: Can't write to another agent's memory -/
 theorem scoped_write (s : MemoryStore) (e : MemoryEntry)
     (h : e.agentId ≠ s.owner) :
-    write s e = s := by simp [write, h]
+    write s e = s := by
+  simp [write, h]
 
 /-- SCOPED: Can't read another agent's memory -/
 theorem scoped_read (s : MemoryStore) (agentId hash : Nat)
     (h : agentId ≠ s.owner) :
-    read s agentId hash = none := by simp [read, h]
+    read s agentId hash = none := by
+  simp [read, h]
 
-/-- APPEND-ONLY: Writing only adds entries -/
+/-- APPEND-ONLY: Writing by the owner strictly adds one entry -/
 theorem write_grows (s : MemoryStore) (e : MemoryEntry)
     (h : e.agentId = s.owner) :
     (write s e).entries.length = s.entries.length + 1 := by
-  simp [write, h, List.length_cons]
+  simp [write, h]
 
-/-- VERSIONED: New entry has a version -/
-theorem versioned (e : MemoryEntry) : e.version = e.version := rfl
+/-- DURABILITY: Writing never deletes any previously stored entry -/
+theorem write_preserves_existing (s : MemoryStore) (e old : MemoryEntry)
+    (h_mem : old ∈ s.entries) :
+    old ∈ (write s e).entries := by
+  unfold write
+  split
+  · exact List.Mem.tail e h_mem
+  · exact h_mem
 
-/-- EMPTY STORE -/
-theorem empty_no_entries (owner : Nat) :
-    (⟨[], owner⟩ : MemoryStore).entries.length = 0 := rfl
+/-- READ-AFTER-WRITE: An owner immediately retrieves the exact entry just written -/
+theorem read_after_write (s : MemoryStore) (e : MemoryEntry)
+    (h : e.agentId = s.owner) :
+    read (write s e) s.owner e.hash = some e := by
+  simp [write, read, h]
+
+/-- EMPTY STORE: A newly initialized store has zero entries and rejects reads -/
+theorem empty_no_entries (owner hash : Nat) :
+    (⟨[], owner⟩ : MemoryStore).entries.length = 0 ∧
+    read ⟨[], owner⟩ owner hash = none := by
+  simp [read]
 
 end Agent.Memory

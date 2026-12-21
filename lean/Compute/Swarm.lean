@@ -1,24 +1,9 @@
 /-
-  Decentralized AI Compute Swarm (HIP-0023)
+  Decentralized AI Compute Swarm (HIP-0023, HIP-0096)
 
   Distributed GPU cluster for AI inference and training.
-  Nodes join/leave dynamically. Work is load-balanced.
-
-  Maps to:
-  - HIP-0023: Decentralized AI Compute Swarm Protocol
-  - HIP-0096: AI Compute Contribution Rewards
-  - hanzo/engine: inference provider nodes
-
-  Properties:
-  - Load balancing: work distributed proportional to capacity
-  - Fault tolerance: node failure doesn't lose work
-  - Accretive: rewards proportional to proven compute
-  - Dynamic: nodes can join/leave without disruption
+  Nodes join/leave dynamically; work and capacity invariants hold across membership changes.
 -/
-
-import Mathlib.Data.Nat.Defs
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic
 
 namespace Compute.Swarm
 
@@ -27,7 +12,7 @@ structure Node where
   id : Nat
   capacity : Nat       -- GPU-hours available
   active : Bool
-  totalComputed : Nat   -- lifetime compute contributed
+  totalComputed : Nat  -- lifetime compute contributed
   deriving DecidableEq, Repr
 
 /-- Swarm state -/
@@ -35,6 +20,7 @@ structure SwarmState where
   nodes : List Node
   totalCapacity : Nat
   pendingTasks : Nat
+  deriving DecidableEq, Repr
 
 /-- Active nodes in the swarm -/
 def activeNodes (s : SwarmState) : List Node :=
@@ -56,19 +42,19 @@ def leaveSwarm (s : SwarmState) (nodeId : Nat) : SwarmState :=
 
 /-- JOINING INCREASES CAPACITY -/
 theorem join_increases_capacity (s : SwarmState) (n : Node) :
-    (joinSwarm s n).totalCapacity = s.totalCapacity + n.capacity := by
-  simp [joinSwarm]
+    (joinSwarm s n).totalCapacity = s.totalCapacity + n.capacity := rfl
 
 /-- LEAVING PRESERVES NODE COUNT -/
 theorem leave_preserves_count (s : SwarmState) (nodeId : Nat) :
     (leaveSwarm s nodeId).nodes.length = s.nodes.length := by
-  simp [leaveSwarm, List.length_map]
+  simp [leaveSwarm]
 
-/-- FAULT TOLERANCE: One node leaving doesn't empty the swarm -/
+/-- FAULT TOLERANCE: One node leaving doesn't empty a multi-node swarm -/
 theorem single_failure_survives (s : SwarmState) (nodeId : Nat)
     (h : s.nodes.length ≥ 2) :
     (leaveSwarm s nodeId).nodes.length ≥ 2 := by
-  simp [leaveSwarm, List.length_map]; exact h
+  simp [leaveSwarm]
+  exact h
 
 /-- ACCRETIVE: Computed work only increases -/
 def recordCompute (n : Node) (units : Nat) : Node :=

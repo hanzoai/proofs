@@ -12,35 +12,63 @@ export function Header({ config }: HeaderProps) {
   const { theme, setTheme } = useTheme()
 
   return (
-    <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
+    <header className="border-b border-border/60 bg-background/85 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-4">
+          <a href="/" className="flex items-center gap-3 group">
             <Logo />
             <div>
-              <h1 className="text-lg font-semibold tracking-tight">{config.name}</h1>
-              <p className="text-xs text-muted-foreground">Formal Proofs</p>
+              <span className="block text-base font-semibold tracking-tight leading-tight">
+                {config.name}
+              </span>
+              <span className="block text-xs text-muted-foreground font-mono">
+                Formal Proofs
+              </span>
             </div>
-          </div>
+          </a>
 
           <div className="flex items-center gap-4">
             <nav className="hidden md:flex items-center gap-5 text-sm">
               <a
-                href="https://papers.hanzo.ai"
+                href={config.papersUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 Papers
               </a>
               <a
-                href={config.website}
+                href={config.hipsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
-                Website
+                HIPs
               </a>
               <a
-                href={config.github}
+                href={config.zooProofsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Zoo Proofs
+              </a>
+              <a
+                href={config.luxProofsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Lux Proofs
+              </a>
+              <a
+                href="/proofs.json"
+                className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+              >
+                proofs.json
+              </a>
+              <a
+                href={config.proofsRepo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -49,6 +77,7 @@ export function Header({ config }: HeaderProps) {
               </a>
             </nav>
             <button
+              type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
               aria-label="Toggle theme"
@@ -63,8 +92,6 @@ export function Header({ config }: HeaderProps) {
   )
 }
 
-// The Hanzo mark, same geometry as public/favicon.svg so the header and the
-// browser tab show one shape. Source: @hanzo/brand assets/logo/favicon.svg.
 function Logo() {
   return (
     <svg

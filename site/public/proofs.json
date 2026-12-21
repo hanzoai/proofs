@@ -1,0 +1,2769 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Hanzo Formal Proofs",
+  "siteUrl": "https://proofs.hanzo.ai",
+  "repository": "https://github.com/hanzoai/proofs",
+  "leanToolchain": "leanprover/lean4:v4.14.0",
+  "leanVersion": "4.14.0",
+  "zeroSorry": true,
+  "zeroAdmit": true,
+  "zeroCustomAxioms": true,
+  "kernelAxiomsOnly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "totalModules": 35,
+  "totalTheorems": 240,
+  "totalCheckedDeclarations": 288,
+  "categories": [
+    {
+      "name": "Core Protocols",
+      "moduleCount": 9,
+      "theoremCount": 64
+    },
+    {
+      "name": "Agents & Alignment",
+      "moduleCount": 9,
+      "theoremCount": 62
+    },
+    {
+      "name": "ML & Inference",
+      "moduleCount": 2,
+      "theoremCount": 17
+    },
+    {
+      "name": "Gateway & KMS",
+      "moduleCount": 4,
+      "theoremCount": 29
+    },
+    {
+      "name": "Compute & Consensus",
+      "moduleCount": 4,
+      "theoremCount": 28
+    },
+    {
+      "name": "Platform & CRDT",
+      "moduleCount": 7,
+      "theoremCount": 40
+    }
+  ],
+  "modules": [
+    {
+      "id": "hanzo-atomic-billing-ledger",
+      "moduleName": "Hanzo.AtomicBillingLedger",
+      "namespace": "Hanzo.AtomicBillingLedger",
+      "relativePath": "lean/Hanzo/AtomicBillingLedger.lean",
+      "title": "Atomic Billing Ledger & Multi-Replica Conservation",
+      "subtitle": "Double-Entry Accounting, Zero-Overdraft CAS & Refund Reconciliation",
+      "category": "Core Protocols",
+      "abstract": "Proves double-entry debit/credit conservation, zero-overdraft solvency (reserved + spent <= funded) across arbitrary concurrent replica interleavings, duplicate settlement key idempotency, and exact unused-hold refund reconciliation.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0121",
+        "HIP-0018",
+        "HIP-0025"
+      ],
+      "tags": [
+        "Billing",
+        "CAS",
+        "Conservation",
+        "Idempotency"
+      ],
+      "theoremCount": 8,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 8,
+      "linesOfCode": 210,
+      "theorems": [
+        {
+          "name": "double_entry_conservation",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.double_entry_conservation",
+          "kind": "theorem",
+          "line": 35,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L35"
+        },
+        {
+          "name": "journal_append_conservation",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.journal_append_conservation",
+          "kind": "theorem",
+          "line": 44,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L44"
+        },
+        {
+          "name": "empty_solvent",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.empty_solvent",
+          "kind": "theorem",
+          "line": 111,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L111"
+        },
+        {
+          "name": "applyOp_preserves_solvent",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.applyOp_preserves_solvent",
+          "kind": "theorem",
+          "line": 116,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L116"
+        },
+        {
+          "name": "trace_zero_overdraft",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.trace_zero_overdraft",
+          "kind": "theorem",
+          "line": 146,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L146"
+        },
+        {
+          "name": "accounting_conservation",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.accounting_conservation",
+          "kind": "theorem",
+          "line": 158,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L158"
+        },
+        {
+          "name": "settle_idempotent",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.settle_idempotent",
+          "kind": "theorem",
+          "line": 166,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L166"
+        },
+        {
+          "name": "exact_refund_reconciliation",
+          "qualifiedName": "Hanzo.AtomicBillingLedger.exact_refund_reconciliation",
+          "kind": "theorem",
+          "line": 186,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean#L186"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-credential-isolation",
+      "moduleName": "Hanzo.CredentialIsolation",
+      "namespace": "Hanzo.CredentialIsolation",
+      "relativePath": "lean/Hanzo/CredentialIsolation.lean",
+      "title": "Blind Egress Custody & Credential Isolation",
+      "subtitle": "Secret Non-Interference, Revocation & Span-4 Scrubber Soundness",
+      "category": "Core Protocols",
+      "abstract": "Establishes custody separation non-interference proving application principals never observe KMS secret material across the blind egress boundary, immediate token and epoch revocation soundness, and inductive soundness of the span-4 sliding-window response scrubber.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0005",
+        "HIP-0026",
+        "HIP-0027"
+      ],
+      "tags": [
+        "KMS",
+        "Blind Egress",
+        "Non-Interference",
+        "Scrubber"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 6,
+      "totalCheckedCount": 12,
+      "linesOfCode": 333,
+      "theorems": [
+        {
+          "name": "revoked_token_denied",
+          "qualifiedName": "Hanzo.CredentialIsolation.revoked_token_denied",
+          "kind": "theorem",
+          "line": 48,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean#L48"
+        },
+        {
+          "name": "rotated_epoch_denies_old_token",
+          "qualifiedName": "Hanzo.CredentialIsolation.rotated_epoch_denies_old_token",
+          "kind": "theorem",
+          "line": 54,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean#L54"
+        },
+        {
+          "name": "blind_egress_non_interference",
+          "qualifiedName": "Hanzo.CredentialIsolation.blind_egress_non_interference",
+          "kind": "theorem",
+          "line": 80,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean#L80"
+        },
+        {
+          "name": "scrubSpan4_length",
+          "qualifiedName": "Hanzo.CredentialIsolation.scrubSpan4_length",
+          "kind": "theorem",
+          "line": 155,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean#L155"
+        },
+        {
+          "name": "scrubSpan4_eliminates_secret",
+          "qualifiedName": "Hanzo.CredentialIsolation.scrubSpan4_eliminates_secret",
+          "kind": "theorem",
+          "line": 228,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean#L228"
+        },
+        {
+          "name": "scrubSpan4_id_of_clean",
+          "qualifiedName": "Hanzo.CredentialIsolation.scrubSpan4_id_of_clean",
+          "kind": "theorem",
+          "line": 300,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean#L300"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-hamiltonian-market-maker",
+      "moduleName": "Hanzo.HamiltonianMarketMaker",
+      "namespace": "Hanzo.HamiltonianMarketMaker",
+      "relativePath": "lean/Hanzo/HamiltonianMarketMaker.lean",
+      "title": "Hamiltonian Market Maker (HMM) Conservation",
+      "subtitle": "Energy Invariant, Reserve Positivity, Price Impact & No-Arbitrage",
+      "category": "Core Protocols",
+      "abstract": "Proves Hamiltonian energy non-decrease H(q', p') >= H(q, p) across swaps, strict reserve positivity against arbitrary finite demand, monotonic clearing price impact, and a zero-arbitrage round-trip bound preventing cyclic pool drain.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0008",
+        "HIP-0096"
+      ],
+      "tags": [
+        "HMM",
+        "AMM",
+        "Conservation",
+        "No-Arbitrage"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 5,
+      "linesOfCode": 215,
+      "theorems": [
+        {
+          "name": "swap_never_drains_reserve",
+          "qualifiedName": "Hanzo.HamiltonianMarketMaker.swap_never_drains_reserve",
+          "kind": "theorem",
+          "line": 54,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HamiltonianMarketMaker.lean#L54"
+        },
+        {
+          "name": "hamiltonian_conserved",
+          "qualifiedName": "Hanzo.HamiltonianMarketMaker.hamiltonian_conserved",
+          "kind": "theorem",
+          "line": 76,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HamiltonianMarketMaker.lean#L76"
+        },
+        {
+          "name": "monotonic_price_impact",
+          "qualifiedName": "Hanzo.HamiltonianMarketMaker.monotonic_price_impact",
+          "kind": "theorem",
+          "line": 122,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HamiltonianMarketMaker.lean#L122"
+        },
+        {
+          "name": "swap_output_monotone",
+          "qualifiedName": "Hanzo.HamiltonianMarketMaker.swap_output_monotone",
+          "kind": "theorem",
+          "line": 130,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HamiltonianMarketMaker.lean#L130"
+        },
+        {
+          "name": "zero_arbitrage_roundtrip",
+          "qualifiedName": "Hanzo.HamiltonianMarketMaker.zero_arbitrage_roundtrip",
+          "kind": "theorem",
+          "line": 175,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HamiltonianMarketMaker.lean#L175"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HamiltonianMarketMaker.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-hmem-memory-bank",
+      "moduleName": "Hanzo.HmemMemoryBank",
+      "namespace": "Hanzo.HmemMemoryBank",
+      "relativePath": "lean/Hanzo/HmemMemoryBank.lean",
+      "title": "Hmem Memory Bank Integrity & Verifier Gating",
+      "subtitle": "Merkle Lineage Immutability, Scope Isolation & Kai Non-Regression",
+      "category": "Core Protocols",
+      "abstract": "Proves structural injectivity of domain-separated content-addressed Merkle memory lineages, strict isolation across org/personal/ephemeral banks, Kai-gated non-regression acceptance bounds, and exact snapshot rollback restoration.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1488",
+        "HIP-1489",
+        "HIP-1490"
+      ],
+      "tags": [
+        "Hmem",
+        "Merkle",
+        "Kai",
+        "Rollback",
+        "Memory"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 149,
+      "theorems": [
+        {
+          "name": "merkle_root_injective",
+          "qualifiedName": "Hanzo.HmemMemoryBank.merkle_root_injective",
+          "kind": "theorem",
+          "line": 44,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean#L44"
+        },
+        {
+          "name": "scope_isolation",
+          "qualifiedName": "Hanzo.HmemMemoryBank.scope_isolation",
+          "kind": "theorem",
+          "line": 81,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean#L81"
+        },
+        {
+          "name": "scope_read_after_write",
+          "qualifiedName": "Hanzo.HmemMemoryBank.scope_read_after_write",
+          "kind": "theorem",
+          "line": 89,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean#L89"
+        },
+        {
+          "name": "kai_gate_non_regression",
+          "qualifiedName": "Hanzo.HmemMemoryBank.kai_gate_non_regression",
+          "kind": "theorem",
+          "line": 124,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean#L124"
+        },
+        {
+          "name": "kai_gate_rejects_regression",
+          "qualifiedName": "Hanzo.HmemMemoryBank.kai_gate_rejects_regression",
+          "kind": "theorem",
+          "line": 134,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean#L134"
+        },
+        {
+          "name": "rollback_restores_exact_state",
+          "qualifiedName": "Hanzo.HmemMemoryBank.rollback_restores_exact_state",
+          "kind": "theorem",
+          "line": 142,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean#L142"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-mcp-code-mode",
+      "moduleName": "Hanzo.McpCodeMode",
+      "namespace": "Hanzo.McpCodeMode",
+      "relativePath": "lean/Hanzo/McpCodeMode.lean",
+      "title": "MCP Code Mode & Context Compression",
+      "subtitle": "Canonical Action-Routed Capability Collapse & Token Savings Bound",
+      "category": "Core Protocols",
+      "abstract": "Proves bijective collapse of flat legacy tools into canonical (tool, action) routes with zero-escalation authorization equivalence, exact schema-token savings (N - K) * (T_tool - T_action), and strict context compression whenever N > K.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0010",
+        "HIP-0300",
+        "HIP-1477"
+      ],
+      "tags": [
+        "MCP",
+        "Capabilities",
+        "Compression",
+        "Routing"
+      ],
+      "theoremCount": 9,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 9,
+      "linesOfCode": 156,
+      "theorems": [
+        {
+          "name": "collapse_expand_roundtrip",
+          "qualifiedName": "Hanzo.McpCodeMode.collapse_expand_roundtrip",
+          "kind": "theorem",
+          "line": 49,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L49"
+        },
+        {
+          "name": "expand_collapse_roundtrip",
+          "qualifiedName": "Hanzo.McpCodeMode.expand_collapse_roundtrip",
+          "kind": "theorem",
+          "line": 52,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L52"
+        },
+        {
+          "name": "collapse_injective",
+          "qualifiedName": "Hanzo.McpCodeMode.collapse_injective",
+          "kind": "theorem",
+          "line": 57,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L57"
+        },
+        {
+          "name": "auth_equivalence",
+          "qualifiedName": "Hanzo.McpCodeMode.auth_equivalence",
+          "kind": "theorem",
+          "line": 75,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L75"
+        },
+        {
+          "name": "restricted_domain_denies_all_actions",
+          "qualifiedName": "Hanzo.McpCodeMode.restricted_domain_denies_all_actions",
+          "kind": "theorem",
+          "line": 84,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L84"
+        },
+        {
+          "name": "restricted_domain_refines_policy",
+          "qualifiedName": "Hanzo.McpCodeMode.restricted_domain_refines_policy",
+          "kind": "theorem",
+          "line": 90,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L90"
+        },
+        {
+          "name": "exact_schema_token_savings",
+          "qualifiedName": "Hanzo.McpCodeMode.exact_schema_token_savings",
+          "kind": "theorem",
+          "line": 113,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L113"
+        },
+        {
+          "name": "strict_schema_compression",
+          "qualifiedName": "Hanzo.McpCodeMode.strict_schema_compression",
+          "kind": "theorem",
+          "line": 127,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L127"
+        },
+        {
+          "name": "compression_widens_with_scale",
+          "qualifiedName": "Hanzo.McpCodeMode.compression_widens_with_scale",
+          "kind": "theorem",
+          "line": 140,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean#L140"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-null-space-orthogonality",
+      "moduleName": "Hanzo.NullSpaceOrthogonality",
+      "namespace": "Hanzo.NullSpaceOrthogonality",
+      "relativePath": "lean/Hanzo/NullSpaceOrthogonality.lean",
+      "title": "Null-Space Orthogonal Subspace Projection",
+      "subtitle": "Zero-Interference Anchor Preservation & Frobenius Non-Expansiveness",
+      "category": "Core Protocols",
+      "abstract": "Proves over any ordered commutative ring that P_null(Delta) = Delta - Delta U U^T for orthonormal columns U^T U = I satisfies exact orthogonality P_null(Delta) U = 0, idempotency, zero interference (W + P_null(Delta)) x = W x on anchor span(U), Pythagorean Frobenius decomposition, and non-expansiveness ||P_null(Delta)||_F^2 <= ||Delta||_F^2.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0019",
+        "HIP-1491"
+      ],
+      "tags": [
+        "Null-Space",
+        "Linear Algebra",
+        "Orthogonality",
+        "Continual Learning"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 16,
+      "totalCheckedCount": 22,
+      "linesOfCode": 439,
+      "theorems": [
+        {
+          "name": "pNull_orthogonal",
+          "qualifiedName": "Hanzo.NullSpaceOrthogonality.pNull_orthogonal",
+          "kind": "theorem",
+          "line": 293,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean#L293"
+        },
+        {
+          "name": "pNull_idempotent",
+          "qualifiedName": "Hanzo.NullSpaceOrthogonality.pNull_idempotent",
+          "kind": "theorem",
+          "line": 307,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean#L307"
+        },
+        {
+          "name": "pNull_zero_interference",
+          "qualifiedName": "Hanzo.NullSpaceOrthogonality.pNull_zero_interference",
+          "kind": "theorem",
+          "line": 324,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean#L324"
+        },
+        {
+          "name": "pNull_frob_orthogonal",
+          "qualifiedName": "Hanzo.NullSpaceOrthogonality.pNull_frob_orthogonal",
+          "kind": "theorem",
+          "line": 359,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean#L359"
+        },
+        {
+          "name": "pNull_pythagorean",
+          "qualifiedName": "Hanzo.NullSpaceOrthogonality.pNull_pythagorean",
+          "kind": "theorem",
+          "line": 391,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean#L391"
+        },
+        {
+          "name": "pNull_non_expansive",
+          "qualifiedName": "Hanzo.NullSpaceOrthogonality.pNull_non_expansive",
+          "kind": "theorem",
+          "line": 427,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean#L427"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-poui-incentives",
+      "moduleName": "Hanzo.PouiIncentives",
+      "namespace": "Hanzo.PouiIncentives",
+      "relativePath": "lean/Hanzo/PouiIncentives.lean",
+      "title": "Proof of Useful Intelligence (PoUI) Incentives",
+      "subtitle": "Challenge-Response Slashing Dominance & Emission Cap Conservation",
+      "category": "Core Protocols",
+      "abstract": "Proves that when audit probability p and slashing penalty S satisfy p * S > (B - p) * computeCost, honest computation strictly dominates lazy or dishonest submission in expected payoff, alongside a multi-epoch saturating emission cap invariant.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1472",
+        "HIP-1473"
+      ],
+      "tags": [
+        "PoUI",
+        "Game Theory",
+        "Slashing",
+        "Tokenomics"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 7,
+      "linesOfCode": 184,
+      "theorems": [
+        {
+          "name": "honest_strictly_dominates_cheating",
+          "qualifiedName": "Hanzo.PouiIncentives.honest_strictly_dominates_cheating",
+          "kind": "theorem",
+          "line": 48,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean#L48"
+        },
+        {
+          "name": "hip1472_slashing_dominance",
+          "qualifiedName": "Hanzo.PouiIncentives.hip1472_slashing_dominance",
+          "kind": "theorem",
+          "line": 83,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean#L83"
+        },
+        {
+          "name": "honest_individual_rationality",
+          "qualifiedName": "Hanzo.PouiIncentives.honest_individual_rationality",
+          "kind": "theorem",
+          "line": 100,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean#L100"
+        },
+        {
+          "name": "zero_audit_breaks_incentive",
+          "qualifiedName": "Hanzo.PouiIncentives.zero_audit_breaks_incentive",
+          "kind": "theorem",
+          "line": 112,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean#L112"
+        },
+        {
+          "name": "mintEpoch_respects_cap",
+          "qualifiedName": "Hanzo.PouiIncentives.mintEpoch_respects_cap",
+          "kind": "theorem",
+          "line": 149,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean#L149"
+        },
+        {
+          "name": "emission_cap_invariant",
+          "qualifiedName": "Hanzo.PouiIncentives.emission_cap_invariant",
+          "kind": "theorem",
+          "line": 161,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean#L161"
+        },
+        {
+          "name": "emission_reserve_conservation",
+          "qualifiedName": "Hanzo.PouiIncentives.emission_reserve_conservation",
+          "kind": "theorem",
+          "line": 176,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean#L176"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-quasar-kine-ha",
+      "moduleName": "Hanzo.QuasarKineHA",
+      "namespace": "Hanzo.QuasarKineHA",
+      "relativePath": "lean/Hanzo/QuasarKineHA.lean",
+      "title": "Quasar / Kine HA Failover & Linearizability",
+      "subtitle": "Fencing-Token Split-Brain Impossibility, Quorum Intersection & KV Migration",
+      "category": "Core Protocols",
+      "abstract": "Proves strictly monotonic fencing-token safety eliminating split-brain writes from stale leaders, honest-node quorum intersection under f < n/3, and exact key-value migration bijectivity preserving lookup equivalence across storage backends.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1482",
+        "HIP-0125"
+      ],
+      "tags": [
+        "Quasar",
+        "Kine",
+        "Linearizability",
+        "Fencing",
+        "HA"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 5,
+      "totalCheckedCount": 12,
+      "linesOfCode": 277,
+      "theorems": [
+        {
+          "name": "stale_writer_fenced_out",
+          "qualifiedName": "Hanzo.QuasarKineHA.stale_writer_fenced_out",
+          "kind": "theorem",
+          "line": 47,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean#L47"
+        },
+        {
+          "name": "write_epoch_monotone",
+          "qualifiedName": "Hanzo.QuasarKineHA.write_epoch_monotone",
+          "kind": "theorem",
+          "line": 60,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean#L60"
+        },
+        {
+          "name": "stale_lease_rejected",
+          "qualifiedName": "Hanzo.QuasarKineHA.stale_lease_rejected",
+          "kind": "theorem",
+          "line": 72,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean#L72"
+        },
+        {
+          "name": "active_leader_write_commits",
+          "qualifiedName": "Hanzo.QuasarKineHA.active_leader_write_commits",
+          "kind": "theorem",
+          "line": 80,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean#L80"
+        },
+        {
+          "name": "ha_quorum_honest_intersection",
+          "qualifiedName": "Hanzo.QuasarKineHA.ha_quorum_honest_intersection",
+          "kind": "theorem",
+          "line": 165,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean#L165"
+        },
+        {
+          "name": "kv_migration_bijection",
+          "qualifiedName": "Hanzo.QuasarKineHA.kv_migration_bijection",
+          "kind": "theorem",
+          "line": 236,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean#L236"
+        },
+        {
+          "name": "kv_migration_lookup_equiv",
+          "qualifiedName": "Hanzo.QuasarKineHA.kv_migration_lookup_equiv",
+          "kind": "theorem",
+          "line": 257,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean#L257"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "hanzo-zap-transport",
+      "moduleName": "Hanzo.ZapTransport",
+      "namespace": "Hanzo.ZapTransport",
+      "relativePath": "lean/Hanzo/ZapTransport.lean",
+      "title": "ZAP Binary Framing & Pure-PQ Enforcement",
+      "subtitle": "Length-Prefixed Framing, Stream Multiplexing & ML-KEM-1024 + ML-DSA-65 Lattice",
+      "category": "Core Protocols",
+      "abstract": "Proves prefix-free unique decodability and stream roundtrip bijectivity for ZAP length-prefixed binary frames, client/server stream-ID parity disjointness, and fail-closed Pure-PQ suite enforcement rejecting plaintext, classical, and hybrid downgrades absent a valid signed witness.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0120",
+        "HIP-1486"
+      ],
+      "tags": [
+        "ZAP",
+        "Pure-PQ",
+        "ML-KEM-1024",
+        "ML-DSA-65",
+        "Framing"
+      ],
+      "theoremCount": 10,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 10,
+      "linesOfCode": 207,
+      "theorems": [
+        {
+          "name": "decode_encode_prefix_free",
+          "qualifiedName": "Hanzo.ZapTransport.decode_encode_prefix_free",
+          "kind": "theorem",
+          "line": 40,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L40"
+        },
+        {
+          "name": "decode_encode_roundtrip",
+          "qualifiedName": "Hanzo.ZapTransport.decode_encode_roundtrip",
+          "kind": "theorem",
+          "line": 52,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L52"
+        },
+        {
+          "name": "encode_injective",
+          "qualifiedName": "Hanzo.ZapTransport.encode_injective",
+          "kind": "theorem",
+          "line": 59,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L59"
+        },
+        {
+          "name": "decode_encode_stream",
+          "qualifiedName": "Hanzo.ZapTransport.decode_encode_stream",
+          "kind": "theorem",
+          "line": 86,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L86"
+        },
+        {
+          "name": "client_server_stream_disjoint",
+          "qualifiedName": "Hanzo.ZapTransport.client_server_stream_disjoint",
+          "kind": "theorem",
+          "line": 110,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L110"
+        },
+        {
+          "name": "stream_id_strictly_monotonic",
+          "qualifiedName": "Hanzo.ZapTransport.stream_id_strictly_monotonic",
+          "kind": "theorem",
+          "line": 117,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L117"
+        },
+        {
+          "name": "pure_pq_always_admitted",
+          "qualifiedName": "Hanzo.ZapTransport.pure_pq_always_admitted",
+          "kind": "theorem",
+          "line": 162,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L162"
+        },
+        {
+          "name": "non_pq_rejected_by_default",
+          "qualifiedName": "Hanzo.ZapTransport.non_pq_rejected_by_default",
+          "kind": "theorem",
+          "line": 167,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L167"
+        },
+        {
+          "name": "sub_pq_requires_valid_witness",
+          "qualifiedName": "Hanzo.ZapTransport.sub_pq_requires_valid_witness",
+          "kind": "theorem",
+          "line": 178,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L178"
+        },
+        {
+          "name": "expired_witness_rejected",
+          "qualifiedName": "Hanzo.ZapTransport.expired_witness_rejected",
+          "kind": "theorem",
+          "line": 195,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean#L195"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-safety",
+      "moduleName": "Agent.Safety",
+      "namespace": "Agent.Safety",
+      "relativePath": "lean/Agent/Safety.lean",
+      "title": "Agent Capability Safety",
+      "subtitle": "Tool Lattice Containment & Coeffect Budget Narrowing",
+      "category": "Agents & Alignment",
+      "abstract": "Proves agents cannot invoke tools outside their declared capability set, respect coeffect budgets, and delegate strictly narrowed tool sets and budgets with non-redelegation enforced.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0010",
+        "HIP-0300"
+      ],
+      "tags": [
+        "Safety",
+        "Capabilities",
+        "Coeffects",
+        "Delegation"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 96,
+      "theorems": [
+        {
+          "name": "permitted_tool_in_caps",
+          "qualifiedName": "Agent.Safety.permitted_tool_in_caps",
+          "kind": "theorem",
+          "line": 46,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean#L46"
+        },
+        {
+          "name": "permitted_within_budget",
+          "qualifiedName": "Agent.Safety.permitted_within_budget",
+          "kind": "theorem",
+          "line": 51,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean#L51"
+        },
+        {
+          "name": "delegate_narrows_tools",
+          "qualifiedName": "Agent.Safety.delegate_narrows_tools",
+          "kind": "theorem",
+          "line": 66,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean#L66"
+        },
+        {
+          "name": "delegate_narrows_budget",
+          "qualifiedName": "Agent.Safety.delegate_narrows_budget",
+          "kind": "theorem",
+          "line": 74,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean#L74"
+        },
+        {
+          "name": "delegate_request_safe",
+          "qualifiedName": "Agent.Safety.delegate_request_safe",
+          "kind": "theorem",
+          "line": 82,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean#L82"
+        },
+        {
+          "name": "delegate_no_redelegate",
+          "qualifiedName": "Agent.Safety.delegate_no_redelegate",
+          "kind": "theorem",
+          "line": 91,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean#L91"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-grpo",
+      "moduleName": "Agent.GRPO",
+      "namespace": "Agent.GRPO",
+      "relativePath": "lean/Agent/GRPO.lean",
+      "title": "Agent GRPO Training",
+      "subtitle": "Group Relative Policy Optimization Surrogate & KL Bounds",
+      "category": "Agents & Alignment",
+      "abstract": "Establishes exact zero-sum group-relative advantage centering, trust-region ratio clipping bounds, conservative min-surrogate upper caps, KL-regularization monotonicity, and verifier-gated policy objective non-regression.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0019"
+      ],
+      "tags": [
+        "GRPO",
+        "RL",
+        "Policy Optimization",
+        "KL"
+      ],
+      "theoremCount": 9,
+      "helperLemmaCount": 2,
+      "totalCheckedCount": 11,
+      "linesOfCode": 150,
+      "theorems": [
+        {
+          "name": "centered_advantages_sum_zero",
+          "qualifiedName": "Agent.GRPO.centered_advantages_sum_zero",
+          "kind": "theorem",
+          "line": 53,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L53"
+        },
+        {
+          "name": "clip_ge_lower",
+          "qualifiedName": "Agent.GRPO.clip_ge_lower",
+          "kind": "theorem",
+          "line": 65,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L65"
+        },
+        {
+          "name": "clip_le_upper",
+          "qualifiedName": "Agent.GRPO.clip_le_upper",
+          "kind": "theorem",
+          "line": 71,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L71"
+        },
+        {
+          "name": "clip_id_in_range",
+          "qualifiedName": "Agent.GRPO.clip_id_in_range",
+          "kind": "theorem",
+          "line": 78,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L78"
+        },
+        {
+          "name": "surrogate_le_unclipped",
+          "qualifiedName": "Agent.GRPO.surrogate_le_unclipped",
+          "kind": "theorem",
+          "line": 90,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L90"
+        },
+        {
+          "name": "surrogate_le_clipped",
+          "qualifiedName": "Agent.GRPO.surrogate_le_clipped",
+          "kind": "theorem",
+          "line": 97,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L97"
+        },
+        {
+          "name": "positive_adv_capped",
+          "qualifiedName": "Agent.GRPO.positive_adv_capped",
+          "kind": "theorem",
+          "line": 105,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L105"
+        },
+        {
+          "name": "kl_penalty_reduces_obj",
+          "qualifiedName": "Agent.GRPO.kl_penalty_reduces_obj",
+          "kind": "theorem",
+          "line": 120,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L120"
+        },
+        {
+          "name": "grpo_step_monotone",
+          "qualifiedName": "Agent.GRPO.grpo_step_monotone",
+          "kind": "theorem",
+          "line": 141,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean#L141"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-identity",
+      "moduleName": "Agent.Identity",
+      "namespace": "Agent.Identity",
+      "relativePath": "lean/Agent/Identity.lean",
+      "title": "Agent Identity & Wallet Binding",
+      "subtitle": "Injective Wallet Registry & Inductive Session Spending Caps",
+      "category": "Agents & Alignment",
+      "abstract": "Proves 1:1 wallet-to-agent binding uniqueness in registered identity tables, single-step and arbitrary-batch session budget enforcement, overspend no-op rejection, and spending monotonicity.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0025",
+        "HIP-0026"
+      ],
+      "tags": [
+        "Identity",
+        "Wallet",
+        "Budget",
+        "IAM"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 7,
+      "linesOfCode": 123,
+      "theorems": [
+        {
+          "name": "spend_within_budget",
+          "qualifiedName": "Agent.Identity.spend_within_budget",
+          "kind": "theorem",
+          "line": 53,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean#L53"
+        },
+        {
+          "name": "batch_within_budget",
+          "qualifiedName": "Agent.Identity.batch_within_budget",
+          "kind": "theorem",
+          "line": 64,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean#L64"
+        },
+        {
+          "name": "fresh_batch_within_budget",
+          "qualifiedName": "Agent.Identity.fresh_batch_within_budget",
+          "kind": "theorem",
+          "line": 82,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean#L82"
+        },
+        {
+          "name": "overspend_rejected",
+          "qualifiedName": "Agent.Identity.overspend_rejected",
+          "kind": "theorem",
+          "line": 87,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean#L87"
+        },
+        {
+          "name": "spent_monotone",
+          "qualifiedName": "Agent.Identity.spent_monotone",
+          "kind": "theorem",
+          "line": 95,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean#L95"
+        },
+        {
+          "name": "fresh_can_spend",
+          "qualifiedName": "Agent.Identity.fresh_can_spend",
+          "kind": "theorem",
+          "line": 103,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean#L103"
+        },
+        {
+          "name": "registered_wallet_unique",
+          "qualifiedName": "Agent.Identity.registered_wallet_unique",
+          "kind": "theorem",
+          "line": 116,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean#L116"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-memory",
+      "moduleName": "Agent.Memory",
+      "namespace": "Agent.Memory",
+      "relativePath": "lean/Agent/Memory.lean",
+      "title": "Agent Persistent Memory",
+      "subtitle": "Owner Scoping, Append-Only Durability & Read-After-Write",
+      "category": "Agents & Alignment",
+      "abstract": "Proves strict owner-scoped read/write isolation across agent memory stores, append-only growth preserving all prior records, and immediate read-after-write consistency.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1488"
+      ],
+      "tags": [
+        "Memory",
+        "Append-Only",
+        "Isolation"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 72,
+      "theorems": [
+        {
+          "name": "scoped_write",
+          "qualifiedName": "Agent.Memory.scoped_write",
+          "kind": "theorem",
+          "line": 33,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean#L33"
+        },
+        {
+          "name": "scoped_read",
+          "qualifiedName": "Agent.Memory.scoped_read",
+          "kind": "theorem",
+          "line": 39,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean#L39"
+        },
+        {
+          "name": "write_grows",
+          "qualifiedName": "Agent.Memory.write_grows",
+          "kind": "theorem",
+          "line": 45,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean#L45"
+        },
+        {
+          "name": "write_preserves_existing",
+          "qualifiedName": "Agent.Memory.write_preserves_existing",
+          "kind": "theorem",
+          "line": 51,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean#L51"
+        },
+        {
+          "name": "read_after_write",
+          "qualifiedName": "Agent.Memory.read_after_write",
+          "kind": "theorem",
+          "line": 60,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean#L60"
+        },
+        {
+          "name": "empty_no_entries",
+          "qualifiedName": "Agent.Memory.empty_no_entries",
+          "kind": "theorem",
+          "line": 66,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean#L66"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-consensus",
+      "moduleName": "Agent.Consensus",
+      "namespace": "Agent.Consensus",
+      "relativePath": "lean/Agent/Consensus.lean",
+      "title": "Federated Agent BFT Consensus",
+      "subtitle": "Quorum Intersection, Safety Under f < n/3 & Honest Liveness",
+      "category": "Agents & Alignment",
+      "abstract": "Proves pigeonhole inclusion-exclusion quorum intersection over duplicate-free validator sets, guaranteed honest-node intersection under |Q1| + |Q2| > n + f, agreement safety under 3f < n, and honest quorum availability.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0024"
+      ],
+      "tags": [
+        "BFT",
+        "Consensus",
+        "Quorum",
+        "Multi-Agent"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 5,
+      "totalCheckedCount": 10,
+      "linesOfCode": 222,
+      "theorems": [
+        {
+          "name": "quorum_intersection_count",
+          "qualifiedName": "Agent.Consensus.quorum_intersection_count",
+          "kind": "theorem",
+          "line": 88,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Consensus.lean#L88"
+        },
+        {
+          "name": "quorum_intersection_nonempty",
+          "qualifiedName": "Agent.Consensus.quorum_intersection_nonempty",
+          "kind": "theorem",
+          "line": 118,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Consensus.lean#L118"
+        },
+        {
+          "name": "honest_quorum_intersection",
+          "qualifiedName": "Agent.Consensus.honest_quorum_intersection",
+          "kind": "theorem",
+          "line": 136,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Consensus.lean#L136"
+        },
+        {
+          "name": "bft_agreement_safety",
+          "qualifiedName": "Agent.Consensus.bft_agreement_safety",
+          "kind": "theorem",
+          "line": 184,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Consensus.lean#L184"
+        },
+        {
+          "name": "honest_quorum_available",
+          "qualifiedName": "Agent.Consensus.honest_quorum_available",
+          "kind": "theorem",
+          "line": 207,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Consensus.lean#L207"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Consensus.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-mcp",
+      "moduleName": "Agent.MCP",
+      "namespace": "Agent.MCP",
+      "relativePath": "lean/Agent/MCP.lean",
+      "title": "MCP Permission Lattice & Causal Ordering",
+      "subtitle": "Boolean Capability Lattice, Sequence Watermarks & Replay Rejection",
+      "category": "Agents & Alignment",
+      "abstract": "Models MCP tool permissions as a Boolean capability lattice with monotone delegation safety, strictly monotonic causal sequence watermarks, and deterministic rejection of replayed or unauthorized invocations.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0300"
+      ],
+      "tags": [
+        "MCP",
+        "Lattice",
+        "Causal Ordering",
+        "Replay Defense"
+      ],
+      "theoremCount": 9,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 9,
+      "linesOfCode": 125,
+      "theorems": [
+        {
+          "name": "none_le_all",
+          "qualifiedName": "Agent.MCP.none_le_all",
+          "kind": "theorem",
+          "line": 39,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L39"
+        },
+        {
+          "name": "all_ge_any",
+          "qualifiedName": "Agent.MCP.all_ge_any",
+          "kind": "theorem",
+          "line": 44,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L44"
+        },
+        {
+          "name": "meet_le_left",
+          "qualifiedName": "Agent.MCP.meet_le_left",
+          "kind": "theorem",
+          "line": 49,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L49"
+        },
+        {
+          "name": "meet_le_right",
+          "qualifiedName": "Agent.MCP.meet_le_right",
+          "kind": "theorem",
+          "line": 54,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L54"
+        },
+        {
+          "name": "meet_comm",
+          "qualifiedName": "Agent.MCP.meet_comm",
+          "kind": "theorem",
+          "line": 59,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L59"
+        },
+        {
+          "name": "fewer_permissions_safe",
+          "qualifiedName": "Agent.MCP.fewer_permissions_safe",
+          "kind": "theorem",
+          "line": 66,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L66"
+        },
+        {
+          "name": "accepted_advances_seq",
+          "qualifiedName": "Agent.MCP.accepted_advances_seq",
+          "kind": "theorem",
+          "line": 94,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L94"
+        },
+        {
+          "name": "replay_rejected",
+          "qualifiedName": "Agent.MCP.replay_rejected",
+          "kind": "theorem",
+          "line": 109,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L109"
+        },
+        {
+          "name": "unauthorized_tool_rejected",
+          "qualifiedName": "Agent.MCP.unauthorized_tool_rejected",
+          "kind": "theorem",
+          "line": 119,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean#L119"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-delegation",
+      "moduleName": "Agent.Delegation",
+      "namespace": "Agent.Delegation",
+      "relativePath": "lean/Agent/Delegation.lean",
+      "title": "Multi-Agent Delegation Chains",
+      "subtitle": "Bitmask Authority Narrowing & Acyclic Depth Bounds",
+      "category": "Agents & Alignment",
+      "abstract": "Proves bitwise tool-mask subset containment, budget narrowing, strict depth decrement, zero-depth termination, and an inductive upper bound proving every valid delegation chain has length at most root.depth + 1.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0010"
+      ],
+      "tags": [
+        "Delegation",
+        "Bitmask",
+        "DAG",
+        "Depth Bound"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 2,
+      "totalCheckedCount": 9,
+      "linesOfCode": 123,
+      "theorems": [
+        {
+          "name": "delegate_tools_subset",
+          "qualifiedName": "Agent.Delegation.delegate_tools_subset",
+          "kind": "theorem",
+          "line": 60,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean#L60"
+        },
+        {
+          "name": "delegate_budget_bounded",
+          "qualifiedName": "Agent.Delegation.delegate_budget_bounded",
+          "kind": "theorem",
+          "line": 66,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean#L66"
+        },
+        {
+          "name": "delegate_depth_decreases",
+          "qualifiedName": "Agent.Delegation.delegate_depth_decreases",
+          "kind": "theorem",
+          "line": 72,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean#L72"
+        },
+        {
+          "name": "delegate_is_valid",
+          "qualifiedName": "Agent.Delegation.delegate_is_valid",
+          "kind": "theorem",
+          "line": 79,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean#L79"
+        },
+        {
+          "name": "zero_depth_no_delegation",
+          "qualifiedName": "Agent.Delegation.zero_depth_no_delegation",
+          "kind": "theorem",
+          "line": 87,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean#L87"
+        },
+        {
+          "name": "transitive_budget",
+          "qualifiedName": "Agent.Delegation.transitive_budget",
+          "kind": "theorem",
+          "line": 93,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean#L93"
+        },
+        {
+          "name": "depth_bounds_chain",
+          "qualifiedName": "Agent.Delegation.depth_bounds_chain",
+          "kind": "theorem",
+          "line": 109,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean#L109"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-workflow",
+      "moduleName": "Agent.Workflow",
+      "namespace": "Agent.Workflow",
+      "relativePath": "lean/Agent/Workflow.lean",
+      "title": "Multi-Agent Workflow DAGs",
+      "subtitle": "Dependency Readiness, Output Attestation & Disjoint Partition Bounds",
+      "category": "Agents & Alignment",
+      "abstract": "Proves dependency readiness for root tasks, absence of attested outputs for failed or pending tasks, tight disjoint count bounds completed + failed <= total, and exact full-workflow partitioning.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0010"
+      ],
+      "tags": [
+        "Workflow",
+        "DAG",
+        "Orchestration"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 2,
+      "totalCheckedCount": 9,
+      "linesOfCode": 139,
+      "theorems": [
+        {
+          "name": "no_deps_always_ready",
+          "qualifiedName": "Agent.Workflow.no_deps_always_ready",
+          "kind": "theorem",
+          "line": 52,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean#L52"
+        },
+        {
+          "name": "empty_complete",
+          "qualifiedName": "Agent.Workflow.empty_complete",
+          "kind": "theorem",
+          "line": 58,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean#L58"
+        },
+        {
+          "name": "failed_no_output",
+          "qualifiedName": "Agent.Workflow.failed_no_output",
+          "kind": "theorem",
+          "line": 67,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean#L67"
+        },
+        {
+          "name": "pending_no_output",
+          "qualifiedName": "Agent.Workflow.pending_no_output",
+          "kind": "theorem",
+          "line": 73,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean#L73"
+        },
+        {
+          "name": "completed_has_output",
+          "qualifiedName": "Agent.Workflow.completed_has_output",
+          "kind": "theorem",
+          "line": 78,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean#L78"
+        },
+        {
+          "name": "complete_accounts_all",
+          "qualifiedName": "Agent.Workflow.complete_accounts_all",
+          "kind": "theorem",
+          "line": 106,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean#L106"
+        },
+        {
+          "name": "complete_exact_partition",
+          "qualifiedName": "Agent.Workflow.complete_exact_partition",
+          "kind": "theorem",
+          "line": 134,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean#L134"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "agent-self-improvement",
+      "moduleName": "Agent.SelfImprovement",
+      "namespace": "Agent.SelfImprovement",
+      "relativePath": "lean/Agent/SelfImprovement.lean",
+      "title": "Self-Improving Agents",
+      "subtitle": "Verifier-Gated Monotonicity & Geometric Drift Convergence",
+      "category": "Agents & Alignment",
+      "abstract": "Proves monotonic benchmark progression under verifier gating, ceiling preservation, regression rejection, and geometric convergence proving cumulative parameter drift across arbitrary recursive generations never exceeds 2 * B.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1490"
+      ],
+      "tags": [
+        "Self-Improvement",
+        "Convergence",
+        "Safety",
+        "Bounded Drift"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 3,
+      "totalCheckedCount": 9,
+      "linesOfCode": 153,
+      "theorems": [
+        {
+          "name": "score_monotone",
+          "qualifiedName": "Agent.SelfImprovement.score_monotone",
+          "kind": "theorem",
+          "line": 45,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean#L45"
+        },
+        {
+          "name": "score_bounded_by_ceiling",
+          "qualifiedName": "Agent.SelfImprovement.score_bounded_by_ceiling",
+          "kind": "theorem",
+          "line": 57,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean#L57"
+        },
+        {
+          "name": "step_drift_bounded",
+          "qualifiedName": "Agent.SelfImprovement.step_drift_bounded",
+          "kind": "theorem",
+          "line": 70,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean#L70"
+        },
+        {
+          "name": "regression_rejected",
+          "qualifiedName": "Agent.SelfImprovement.regression_rejected",
+          "kind": "theorem",
+          "line": 83,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean#L83"
+        },
+        {
+          "name": "geometric_drift_bounded",
+          "qualifiedName": "Agent.SelfImprovement.geometric_drift_bounded",
+          "kind": "theorem",
+          "line": 118,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean#L118"
+        },
+        {
+          "name": "recursive_improvement_converges",
+          "qualifiedName": "Agent.SelfImprovement.recursive_improvement_converges",
+          "kind": "theorem",
+          "line": 145,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean#L145"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "ml-candle-tensor",
+      "moduleName": "ML.CandleTensor",
+      "namespace": "ML.CandleTensor",
+      "relativePath": "lean/ML/CandleTensor.lean",
+      "title": "Candle ML Tensor Invariants",
+      "subtitle": "Reshape Conservation, Broadcasting Algebra, MatMul & Softmax Shift",
+      "category": "ML & Inference",
+      "abstract": "Proves element-count conservation under reshape composition, reflexivity/symmetry/unit-identity/rank laws for right-aligned tensor broadcasting, matrix multiplication shape associativity, and exact logit shift invariance for numerically stable softmax.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0019"
+      ],
+      "tags": [
+        "Candle",
+        "Tensor",
+        "Broadcasting",
+        "Softmax"
+      ],
+      "theoremCount": 12,
+      "helperLemmaCount": 3,
+      "totalCheckedCount": 15,
+      "linesOfCode": 191,
+      "theorems": [
+        {
+          "name": "reshape_trans",
+          "qualifiedName": "ML.CandleTensor.reshape_trans",
+          "kind": "theorem",
+          "line": 26,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L26"
+        },
+        {
+          "name": "numel_append",
+          "qualifiedName": "ML.CandleTensor.numel_append",
+          "kind": "theorem",
+          "line": 33,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L33"
+        },
+        {
+          "name": "broadcastDim_refl",
+          "qualifiedName": "ML.CandleTensor.broadcastDim_refl",
+          "kind": "theorem",
+          "line": 49,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L49"
+        },
+        {
+          "name": "broadcastDim_comm",
+          "qualifiedName": "ML.CandleTensor.broadcastDim_comm",
+          "kind": "theorem",
+          "line": 53,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L53"
+        },
+        {
+          "name": "broadcastDim_one_left",
+          "qualifiedName": "ML.CandleTensor.broadcastDim_one_left",
+          "kind": "theorem",
+          "line": 65,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L65"
+        },
+        {
+          "name": "broadcastShape_refl",
+          "qualifiedName": "ML.CandleTensor.broadcastShape_refl",
+          "kind": "theorem",
+          "line": 115,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L115"
+        },
+        {
+          "name": "broadcastShape_comm",
+          "qualifiedName": "ML.CandleTensor.broadcastShape_comm",
+          "kind": "theorem",
+          "line": 119,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L119"
+        },
+        {
+          "name": "broadcastShape_rank",
+          "qualifiedName": "ML.CandleTensor.broadcastShape_rank",
+          "kind": "theorem",
+          "line": 124,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L124"
+        },
+        {
+          "name": "matmul_shape_assoc",
+          "qualifiedName": "ML.CandleTensor.matmul_shape_assoc",
+          "kind": "theorem",
+          "line": 149,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L149"
+        },
+        {
+          "name": "softmax_shift_preserves_diff",
+          "qualifiedName": "ML.CandleTensor.softmax_shift_preserves_diff",
+          "kind": "theorem",
+          "line": 171,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L171"
+        },
+        {
+          "name": "shiftLogits_length",
+          "qualifiedName": "ML.CandleTensor.shiftLogits_length",
+          "kind": "theorem",
+          "line": 175,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L175"
+        },
+        {
+          "name": "shifted_logits_nonpos",
+          "qualifiedName": "ML.CandleTensor.shifted_logits_nonpos",
+          "kind": "theorem",
+          "line": 182,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean#L182"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "ml-jin-pipeline",
+      "moduleName": "ML.JinPipeline",
+      "namespace": "ML.JinPipeline",
+      "relativePath": "lean/ML/JinPipeline.lean",
+      "title": "Jin Multimodal Pipeline Verification",
+      "subtitle": "Modality Type Safety, Cross-Attention Alignment & Fusion Conservation",
+      "category": "ML & Inference",
+      "abstract": "Proves modality-tagged encoder soundness, rejection of cross-modality mismatches, dimension and query-length invariance under cross-modal attention, sequence token conservation under fusion, and end-to-end dual-stream pipeline soundness.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0019"
+      ],
+      "tags": [
+        "Jin",
+        "Multimodal",
+        "Attention",
+        "Type Safety"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 5,
+      "linesOfCode": 123,
+      "theorems": [
+        {
+          "name": "encode_preserves_target_dim",
+          "qualifiedName": "ML.JinPipeline.encode_preserves_target_dim",
+          "kind": "theorem",
+          "line": 48,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/JinPipeline.lean#L48"
+        },
+        {
+          "name": "encode_rejects_wrong_modality",
+          "qualifiedName": "ML.JinPipeline.encode_rejects_wrong_modality",
+          "kind": "theorem",
+          "line": 58,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/JinPipeline.lean#L58"
+        },
+        {
+          "name": "crossAttend_preserves_dim",
+          "qualifiedName": "ML.JinPipeline.crossAttend_preserves_dim",
+          "kind": "theorem",
+          "line": 76,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/JinPipeline.lean#L76"
+        },
+        {
+          "name": "fuseConcat_preserves_alignment",
+          "qualifiedName": "ML.JinPipeline.fuseConcat_preserves_alignment",
+          "kind": "theorem",
+          "line": 95,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/JinPipeline.lean#L95"
+        },
+        {
+          "name": "jin_pipeline_sound",
+          "qualifiedName": "ML.JinPipeline.jin_pipeline_sound",
+          "kind": "theorem",
+          "line": 113,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/JinPipeline.lean#L113"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/ML/JinPipeline.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "gateway-auth",
+      "moduleName": "Gateway.Auth",
+      "namespace": "Gateway.Auth",
+      "relativePath": "lean/Gateway/Auth.lean",
+      "title": "Gateway Authentication & Scope Enforcement",
+      "subtitle": "OIDC Token Verification & Required-Scope Containment",
+      "category": "Gateway & KMS",
+      "abstract": "Proves anonymous rejection on authenticated and scoped routes, propagation of token verification failures, deterministic denial when any required scope is absent, and complete scope satisfaction for every authorized scoped request.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0026"
+      ],
+      "tags": [
+        "Gateway",
+        "OIDC",
+        "OAuth",
+        "Scopes"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 121,
+      "theorems": [
+        {
+          "name": "public_always_authorized",
+          "qualifiedName": "Gateway.Auth.public_always_authorized",
+          "kind": "theorem",
+          "line": 60,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean#L60"
+        },
+        {
+          "name": "no_token_unauthorized",
+          "qualifiedName": "Gateway.Auth.no_token_unauthorized",
+          "kind": "theorem",
+          "line": 64,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean#L64"
+        },
+        {
+          "name": "no_token_unauthorized_scoped",
+          "qualifiedName": "Gateway.Auth.no_token_unauthorized_scoped",
+          "kind": "theorem",
+          "line": 70,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean#L70"
+        },
+        {
+          "name": "invalid_token_denied_scoped",
+          "qualifiedName": "Gateway.Auth.invalid_token_denied_scoped",
+          "kind": "theorem",
+          "line": 76,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean#L76"
+        },
+        {
+          "name": "missing_scope_denied",
+          "qualifiedName": "Gateway.Auth.missing_scope_denied",
+          "kind": "theorem",
+          "line": 83,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean#L83"
+        },
+        {
+          "name": "scoped_auth_guarantees_scopes",
+          "qualifiedName": "Gateway.Auth.scoped_auth_guarantees_scopes",
+          "kind": "theorem",
+          "line": 100,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean#L100"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "kms-secrets",
+      "moduleName": "KMS.Secrets",
+      "namespace": "KMS.Secrets",
+      "relativePath": "lean/KMS/Secrets.lean",
+      "title": "KMS Secret Access & HSM Master Confinement",
+      "subtitle": "Role-Gated AI Approval, Key Rotation & Inductive HSM Boundary",
+      "category": "Gateway & KMS",
+      "abstract": "Proves role-level access control, mandatory human approval gating for AI secret reads, strictly increasing versioned rotation, total audit consistency, and inductive HSM master-key confinement across arbitrary derived-key exports.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0005",
+        "HIP-0027"
+      ],
+      "tags": [
+        "KMS",
+        "HSM",
+        "Zero Trust",
+        "Audit"
+      ],
+      "theoremCount": 12,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 12,
+      "linesOfCode": 194,
+      "theorems": [
+        {
+          "name": "insufficient_role_denied",
+          "qualifiedName": "KMS.Secrets.insufficient_role_denied",
+          "kind": "theorem",
+          "line": 61,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L61"
+        },
+        {
+          "name": "ai_needs_approval",
+          "qualifiedName": "KMS.Secrets.ai_needs_approval",
+          "kind": "theorem",
+          "line": 68,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L68"
+        },
+        {
+          "name": "human_no_ai_check",
+          "qualifiedName": "KMS.Secrets.human_no_ai_check",
+          "kind": "theorem",
+          "line": 76,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L76"
+        },
+        {
+          "name": "ai_with_approval",
+          "qualifiedName": "KMS.Secrets.ai_with_approval",
+          "kind": "theorem",
+          "line": 83,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L83"
+        },
+        {
+          "name": "rotation_preserves_class",
+          "qualifiedName": "KMS.Secrets.rotation_preserves_class",
+          "kind": "theorem",
+          "line": 95,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L95"
+        },
+        {
+          "name": "rotation_preserves_policy",
+          "qualifiedName": "KMS.Secrets.rotation_preserves_policy",
+          "kind": "theorem",
+          "line": 99,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L99"
+        },
+        {
+          "name": "rotation_version_increases",
+          "qualifiedName": "KMS.Secrets.rotation_version_increases",
+          "kind": "theorem",
+          "line": 103,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L103"
+        },
+        {
+          "name": "derived_key_isolation",
+          "qualifiedName": "KMS.Secrets.derived_key_isolation",
+          "kind": "theorem",
+          "line": 144,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L144"
+        },
+        {
+          "name": "master_export_blocked",
+          "qualifiedName": "KMS.Secrets.master_export_blocked",
+          "kind": "theorem",
+          "line": 154,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L154"
+        },
+        {
+          "name": "batch_export_preserves_confinement",
+          "qualifiedName": "KMS.Secrets.batch_export_preserves_confinement",
+          "kind": "theorem",
+          "line": 164,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L164"
+        },
+        {
+          "name": "zero_trust_applies",
+          "qualifiedName": "KMS.Secrets.zero_trust_applies",
+          "kind": "theorem",
+          "line": 173,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L173"
+        },
+        {
+          "name": "audit_matches_decision",
+          "qualifiedName": "KMS.Secrets.audit_matches_decision",
+          "kind": "theorem",
+          "line": 188,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean#L188"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "gateway-routing",
+      "moduleName": "Gateway.Routing",
+      "namespace": "Gateway.Routing",
+      "relativePath": "lean/Gateway/Routing.lean",
+      "title": "LLM Gateway Routing Invariants",
+      "subtitle": "Circuit-Breaker Safety, Fallback Availability & Weighted Fairness",
+      "category": "Gateway & KMS",
+      "abstract": "Proves circuit-breaker exclusion of unhealthy upstream providers, guaranteed fallback availability whenever any weighted provider is healthy, fail-closed rejection on total outage, minimum weighted-load optimality, and zero starvation for idle providers.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0008",
+        "HIP-0119"
+      ],
+      "tags": [
+        "Gateway",
+        "Load Balancing",
+        "Circuit Breaker",
+        "Fairness"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 4,
+      "totalCheckedCount": 9,
+      "linesOfCode": 213,
+      "theorems": [
+        {
+          "name": "route_only_healthy",
+          "qualifiedName": "Gateway.Routing.route_only_healthy",
+          "kind": "theorem",
+          "line": 80,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Routing.lean#L80"
+        },
+        {
+          "name": "fallback_availability",
+          "qualifiedName": "Gateway.Routing.fallback_availability",
+          "kind": "theorem",
+          "line": 91,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Routing.lean#L91"
+        },
+        {
+          "name": "all_unhealthy_returns_none",
+          "qualifiedName": "Gateway.Routing.all_unhealthy_returns_none",
+          "kind": "theorem",
+          "line": 107,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Routing.lean#L107"
+        },
+        {
+          "name": "route_weighted_fair",
+          "qualifiedName": "Gateway.Routing.route_weighted_fair",
+          "kind": "theorem",
+          "line": 186,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Routing.lean#L186"
+        },
+        {
+          "name": "idle_provider_no_starvation",
+          "qualifiedName": "Gateway.Routing.idle_provider_no_starvation",
+          "kind": "theorem",
+          "line": 200,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Routing.lean#L200"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Routing.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "gateway-rate-limit",
+      "moduleName": "Gateway.RateLimit",
+      "namespace": "Gateway.RateLimit",
+      "relativePath": "lean/Gateway/RateLimit.lean",
+      "title": "Token-Bucket Rate Limiting & Tenant Isolation",
+      "subtitle": "Burst Capping, Monotonic Recovery & Cross-Tenant Non-Interference",
+      "category": "Gateway & KMS",
+      "abstract": "Proves below-quota admission, above-quota blocking, strict burst capacity capping under refill, monotonic token recovery, consumption decrease, and cross-tenant isolation preventing one tenant from depleting another.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0119"
+      ],
+      "tags": [
+        "Rate Limit",
+        "Token Bucket",
+        "Fairness",
+        "Multi-Tenant"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 88,
+      "theorems": [
+        {
+          "name": "has_tokens_passes",
+          "qualifiedName": "Gateway.RateLimit.has_tokens_passes",
+          "kind": "theorem",
+          "line": 31,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean#L31"
+        },
+        {
+          "name": "no_tokens_blocked",
+          "qualifiedName": "Gateway.RateLimit.no_tokens_blocked",
+          "kind": "theorem",
+          "line": 37,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean#L37"
+        },
+        {
+          "name": "refill_capped",
+          "qualifiedName": "Gateway.RateLimit.refill_capped",
+          "kind": "theorem",
+          "line": 44,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean#L44"
+        },
+        {
+          "name": "refill_increases",
+          "qualifiedName": "Gateway.RateLimit.refill_increases",
+          "kind": "theorem",
+          "line": 49,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean#L49"
+        },
+        {
+          "name": "consume_decreases",
+          "qualifiedName": "Gateway.RateLimit.consume_decreases",
+          "kind": "theorem",
+          "line": 56,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean#L56"
+        },
+        {
+          "name": "tenant_isolation",
+          "qualifiedName": "Gateway.RateLimit.tenant_isolation",
+          "kind": "theorem",
+          "line": 75,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean#L75"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "compute-billing",
+      "moduleName": "Compute.Billing",
+      "namespace": "Compute.Billing",
+      "relativePath": "lean/Compute/Billing.lean",
+      "title": "Agent Wallet RPC Billing",
+      "subtitle": "Prepaid Solvency, Per-Second Rate Limits & Spend Conservation",
+      "category": "Compute & Consensus",
+      "abstract": "Proves prepaid insufficient-balance and rate-limit rejection, exact conservation of balance + totalSpent across billed RPC calls, strict positive-cost balance decrease, spend monotonicity, and zero-cost call preservation.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0025"
+      ],
+      "tags": [
+        "Billing",
+        "Wallet",
+        "Prepaid",
+        "Conservation"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 97,
+      "theorems": [
+        {
+          "name": "insufficient_balance_rejected",
+          "qualifiedName": "Compute.Billing.insufficient_balance_rejected",
+          "kind": "theorem",
+          "line": 35,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean#L35"
+        },
+        {
+          "name": "rate_limited",
+          "qualifiedName": "Compute.Billing.rate_limited",
+          "kind": "theorem",
+          "line": 42,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean#L42"
+        },
+        {
+          "name": "balance_conservation",
+          "qualifiedName": "Compute.Billing.balance_conservation",
+          "kind": "theorem",
+          "line": 49,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean#L49"
+        },
+        {
+          "name": "balance_decreases",
+          "qualifiedName": "Compute.Billing.balance_decreases",
+          "kind": "theorem",
+          "line": 62,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean#L62"
+        },
+        {
+          "name": "spend_monotone",
+          "qualifiedName": "Compute.Billing.spend_monotone",
+          "kind": "theorem",
+          "line": 75,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean#L75"
+        },
+        {
+          "name": "free_call_preserves",
+          "qualifiedName": "Compute.Billing.free_call_preserves",
+          "kind": "theorem",
+          "line": 86,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean#L86"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "compute-confidential-compute",
+      "moduleName": "Compute.ConfidentialCompute",
+      "namespace": "Compute.ConfidentialCompute",
+      "relativePath": "lean/Compute/ConfidentialCompute.lean",
+      "title": "Confidential Compute (TEE / Blackwell CC)",
+      "subtitle": "Hardware Attestation Binding & Host-OS Payload Non-Interference",
+      "category": "Compute & Consensus",
+      "abstract": "Proves rejection of unattested workloads, exact code-measurement binding, structural host-OS non-interference hiding sealed model weights and I/O payloads, O(1) constant attestation report size, and multi-GPU cluster composition.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0024",
+        "HIP-0096"
+      ],
+      "tags": [
+        "TEE",
+        "Blackwell CC",
+        "Attestation",
+        "Non-Interference"
+      ],
+      "theoremCount": 10,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 10,
+      "linesOfCode": 162,
+      "theorems": [
+        {
+          "name": "unattested_rejected",
+          "qualifiedName": "Compute.ConfidentialCompute.unattested_rejected",
+          "kind": "theorem",
+          "line": 71,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L71"
+        },
+        {
+          "name": "measurement_binds_code",
+          "qualifiedName": "Compute.ConfidentialCompute.measurement_binds_code",
+          "kind": "theorem",
+          "line": 77,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L77"
+        },
+        {
+          "name": "enclave_isolation",
+          "qualifiedName": "Compute.ConfidentialCompute.enclave_isolation",
+          "kind": "theorem",
+          "line": 86,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L86"
+        },
+        {
+          "name": "host_reads_no_payload",
+          "qualifiedName": "Compute.ConfidentialCompute.host_reads_no_payload",
+          "kind": "theorem",
+          "line": 94,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L94"
+        },
+        {
+          "name": "enclaves_compose",
+          "qualifiedName": "Compute.ConfidentialCompute.enclaves_compose",
+          "kind": "theorem",
+          "line": 106,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L106"
+        },
+        {
+          "name": "attestation_constant_size",
+          "qualifiedName": "Compute.ConfidentialCompute.attestation_constant_size",
+          "kind": "theorem",
+          "line": 118,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L118"
+        },
+        {
+          "name": "nvidia_cc_gpu_attested",
+          "qualifiedName": "Compute.ConfidentialCompute.nvidia_cc_gpu_attested",
+          "kind": "theorem",
+          "line": 124,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L124"
+        },
+        {
+          "name": "distributed_all_attested",
+          "qualifiedName": "Compute.ConfidentialCompute.distributed_all_attested",
+          "kind": "theorem",
+          "line": 135,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L135"
+        },
+        {
+          "name": "production_implies_attested",
+          "qualifiedName": "Compute.ConfidentialCompute.production_implies_attested",
+          "kind": "theorem",
+          "line": 146,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L146"
+        },
+        {
+          "name": "production_implies_measurement",
+          "qualifiedName": "Compute.ConfidentialCompute.production_implies_measurement",
+          "kind": "theorem",
+          "line": 154,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean#L154"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "compute-swarm",
+      "moduleName": "Compute.Swarm",
+      "namespace": "Compute.Swarm",
+      "relativePath": "lean/Compute/Swarm.lean",
+      "title": "Decentralized AI Compute Swarm",
+      "subtitle": "Dynamic Membership Capacity, Fault Survival & Accretive Accounting",
+      "category": "Compute & Consensus",
+      "abstract": "Proves exact capacity addition on node join, node-count preservation and multi-node fault survival on deactivation, and monotonic accretive accounting of contributed GPU compute units.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0023",
+        "HIP-0096"
+      ],
+      "tags": [
+        "Swarm",
+        "Compute",
+        "Fault Tolerance"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 5,
+      "linesOfCode": 71,
+      "theorems": [
+        {
+          "name": "join_increases_capacity",
+          "qualifiedName": "Compute.Swarm.join_increases_capacity",
+          "kind": "theorem",
+          "line": 44,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Swarm.lean#L44"
+        },
+        {
+          "name": "leave_preserves_count",
+          "qualifiedName": "Compute.Swarm.leave_preserves_count",
+          "kind": "theorem",
+          "line": 48,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Swarm.lean#L48"
+        },
+        {
+          "name": "single_failure_survives",
+          "qualifiedName": "Compute.Swarm.single_failure_survives",
+          "kind": "theorem",
+          "line": 53,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Swarm.lean#L53"
+        },
+        {
+          "name": "compute_monotone",
+          "qualifiedName": "Compute.Swarm.compute_monotone",
+          "kind": "theorem",
+          "line": 63,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Swarm.lean#L63"
+        },
+        {
+          "name": "empty_zero",
+          "qualifiedName": "Compute.Swarm.empty_zero",
+          "kind": "theorem",
+          "line": 68,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Swarm.lean#L68"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/Swarm.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "compute-po-ai",
+      "moduleName": "Compute.PoAI",
+      "namespace": "Compute.PoAI",
+      "relativePath": "lean/Compute/PoAI.lean",
+      "title": "Proof of AI (PoAI) & Cross-Chain Teleport",
+      "subtitle": "TEE-Attested Compute Mining, Reward Bounds & Supply Conservation",
+      "category": "Compute & Consensus",
+      "abstract": "Proves mandatory TEE attestation and quality-threshold gating for $AI mining rewards, normalized compute upper bounds, bridge threshold-signature enforcement, and canonical minted supply conservation across cross-chain teleports.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0001",
+        "HIP-0024",
+        "HIP-0096",
+        "HIP-0101"
+      ],
+      "tags": [
+        "PoAI",
+        "TEE",
+        "Bridge",
+        "Supply Conservation"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 7,
+      "linesOfCode": 125,
+      "theorems": [
+        {
+          "name": "no_tee_no_mining",
+          "qualifiedName": "Compute.PoAI.no_tee_no_mining",
+          "kind": "theorem",
+          "line": 50,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean#L50"
+        },
+        {
+          "name": "low_quality_no_mining",
+          "qualifiedName": "Compute.PoAI.low_quality_no_mining",
+          "kind": "theorem",
+          "line": 56,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean#L56"
+        },
+        {
+          "name": "reward_bounded",
+          "qualifiedName": "Compute.PoAI.reward_bounded",
+          "kind": "theorem",
+          "line": 64,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean#L64"
+        },
+        {
+          "name": "teleport_conservation",
+          "qualifiedName": "Compute.PoAI.teleport_conservation",
+          "kind": "theorem",
+          "line": 97,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean#L97"
+        },
+        {
+          "name": "teleport_needs_threshold",
+          "qualifiedName": "Compute.PoAI.teleport_needs_threshold",
+          "kind": "theorem",
+          "line": 103,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean#L103"
+        },
+        {
+          "name": "canonical_root",
+          "qualifiedName": "Compute.PoAI.canonical_root",
+          "kind": "theorem",
+          "line": 114,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean#L114"
+        },
+        {
+          "name": "zero_teleport_invalid",
+          "qualifiedName": "Compute.PoAI.zero_teleport_invalid",
+          "kind": "theorem",
+          "line": 120,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean#L120"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "platform-deploy",
+      "moduleName": "Platform.Deploy",
+      "namespace": "Platform.Deploy",
+      "relativePath": "lean/Platform/Deploy.lean",
+      "title": "Attested Deployment Gate",
+      "subtitle": "Build Attestation + IAM Authorization & Environment Risk Ordering",
+      "category": "Platform & CRDT",
+      "abstract": "Proves unattested artifacts and unauthorized deployers are strictly blocked, exact conjunction of attestation and authorization for admission, artifact identity determinism, and monotonic dev < staging < production risk ordering.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0026"
+      ],
+      "tags": [
+        "Deploy",
+        "Attestation",
+        "Platform",
+        "CI/CD"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 74,
+      "theorems": [
+        {
+          "name": "unattested_blocked",
+          "qualifiedName": "Platform.Deploy.unattested_blocked",
+          "kind": "theorem",
+          "line": 43,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean#L43"
+        },
+        {
+          "name": "unauthorized_blocked",
+          "qualifiedName": "Platform.Deploy.unauthorized_blocked",
+          "kind": "theorem",
+          "line": 48,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean#L48"
+        },
+        {
+          "name": "both_required",
+          "qualifiedName": "Platform.Deploy.both_required",
+          "kind": "theorem",
+          "line": 53,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean#L53"
+        },
+        {
+          "name": "deploy_idempotent",
+          "qualifiedName": "Platform.Deploy.deploy_idempotent",
+          "kind": "theorem",
+          "line": 58,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean#L58"
+        },
+        {
+          "name": "production_higher_risk",
+          "qualifiedName": "Platform.Deploy.production_higher_risk",
+          "kind": "theorem",
+          "line": 64,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean#L64"
+        },
+        {
+          "name": "dev_lowest_risk",
+          "qualifiedName": "Platform.Deploy.dev_lowest_risk",
+          "kind": "theorem",
+          "line": 69,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean#L69"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "crdt-privacy",
+      "moduleName": "CRDT.Privacy",
+      "namespace": "CRDT.Privacy",
+      "relativePath": "lean/CRDT/Privacy.lean",
+      "title": "CRDT Authenticated Envelope Privacy",
+      "subtitle": "Ciphertext-Only Wire Format, Backend Tagging & Cross-Doc Replay Defense",
+      "category": "Platform & CRDT",
+      "abstract": "Proves encrypt/decrypt roundtrip soundness, backend tag-mismatch rejection, document-ID binding preventing cross-document ciphertext replay, and all-or-nothing batch message resolution.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0125",
+        "HIP-0005"
+      ],
+      "tags": [
+        "CRDT",
+        "Encryption",
+        "Replay Defense",
+        "Privacy"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 110,
+      "theorems": [
+        {
+          "name": "wrap_then_unwrap",
+          "qualifiedName": "CRDT.Privacy.wrap_then_unwrap",
+          "kind": "theorem",
+          "line": 39,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean#L39"
+        },
+        {
+          "name": "wrong_tag",
+          "qualifiedName": "CRDT.Privacy.wrong_tag",
+          "kind": "theorem",
+          "line": 44,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean#L44"
+        },
+        {
+          "name": "same_doc",
+          "qualifiedName": "CRDT.Privacy.same_doc",
+          "kind": "theorem",
+          "line": 62,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean#L62"
+        },
+        {
+          "name": "wrong_doc",
+          "qualifiedName": "CRDT.Privacy.wrong_doc",
+          "kind": "theorem",
+          "line": 67,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean#L67"
+        },
+        {
+          "name": "good_message",
+          "qualifiedName": "CRDT.Privacy.good_message",
+          "kind": "theorem",
+          "line": 92,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean#L92"
+        },
+        {
+          "name": "bad_message",
+          "qualifiedName": "CRDT.Privacy.bad_message",
+          "kind": "theorem",
+          "line": 101,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean#L101"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "crdt-commutativity",
+      "moduleName": "CRDT.Commutativity",
+      "namespace": "CRDT.Merge",
+      "relativePath": "lean/CRDT/Commutativity.lean",
+      "title": "CRDT Join-Semilattice Convergence",
+      "subtitle": "Commutativity, Associativity & Idempotence for GCounter, PNCounter & GSet",
+      "category": "Platform & CRDT",
+      "abstract": "Proves the full join-semilattice laws (commutativity, associativity, idempotence) for GCounter, PNCounter, and GSet with verified Mergeable typeclass instances guaranteeing strong eventual consistency.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0125"
+      ],
+      "tags": [
+        "CRDT",
+        "Semilattice",
+        "Eventual Consistency"
+      ],
+      "theoremCount": 9,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 9,
+      "linesOfCode": 101,
+      "theorems": [
+        {
+          "name": "gc_comm",
+          "qualifiedName": "CRDT.Merge.gc_comm",
+          "kind": "theorem",
+          "line": 21,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L21"
+        },
+        {
+          "name": "gc_assoc",
+          "qualifiedName": "CRDT.Merge.gc_assoc",
+          "kind": "theorem",
+          "line": 26,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L26"
+        },
+        {
+          "name": "gc_idem",
+          "qualifiedName": "CRDT.Merge.gc_idem",
+          "kind": "theorem",
+          "line": 32,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L32"
+        },
+        {
+          "name": "pn_comm",
+          "qualifiedName": "CRDT.Merge.pn_comm",
+          "kind": "theorem",
+          "line": 47,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L47"
+        },
+        {
+          "name": "pn_assoc",
+          "qualifiedName": "CRDT.Merge.pn_assoc",
+          "kind": "theorem",
+          "line": 51,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L51"
+        },
+        {
+          "name": "pn_idem",
+          "qualifiedName": "CRDT.Merge.pn_idem",
+          "kind": "theorem",
+          "line": 56,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L56"
+        },
+        {
+          "name": "set_comm",
+          "qualifiedName": "CRDT.Merge.set_comm",
+          "kind": "theorem",
+          "line": 69,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L69"
+        },
+        {
+          "name": "set_assoc",
+          "qualifiedName": "CRDT.Merge.set_assoc",
+          "kind": "theorem",
+          "line": 73,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L73"
+        },
+        {
+          "name": "set_idem",
+          "qualifiedName": "CRDT.Merge.set_idem",
+          "kind": "theorem",
+          "line": 78,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean#L78"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "platform-monitoring",
+      "moduleName": "Platform.Monitoring",
+      "namespace": "Platform.Monitoring",
+      "relativePath": "lean/Platform/Monitoring.lean",
+      "title": "Observability & Alert Soundness",
+      "subtitle": "Zero False Negatives, Monotone Severity, Cardinality & Retention",
+      "category": "Platform & CRDT",
+      "abstract": "Proves zero false negatives when metric thresholds are breached, silence below threshold, severity monotonicity, bounded metric label cardinality enforcement, and sound retention expiry pruning.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0119"
+      ],
+      "tags": [
+        "Monitoring",
+        "Observability",
+        "Alerts",
+        "Retention"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 5,
+      "linesOfCode": 67,
+      "theorems": [
+        {
+          "name": "breach_alerts",
+          "qualifiedName": "Platform.Monitoring.breach_alerts",
+          "kind": "theorem",
+          "line": 26,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Monitoring.lean#L26"
+        },
+        {
+          "name": "healthy_no_alert",
+          "qualifiedName": "Platform.Monitoring.healthy_no_alert",
+          "kind": "theorem",
+          "line": 32,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Monitoring.lean#L32"
+        },
+        {
+          "name": "severity_monotone",
+          "qualifiedName": "Platform.Monitoring.severity_monotone",
+          "kind": "theorem",
+          "line": 39,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Monitoring.lean#L39"
+        },
+        {
+          "name": "bounded_cardinality",
+          "qualifiedName": "Platform.Monitoring.bounded_cardinality",
+          "kind": "theorem",
+          "line": 51,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Monitoring.lean#L51"
+        },
+        {
+          "name": "expired_can_prune",
+          "qualifiedName": "Platform.Monitoring.expired_can_prune",
+          "kind": "theorem",
+          "line": 60,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Monitoring.lean#L60"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Monitoring.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "crdt-anchor",
+      "moduleName": "CRDT.Anchor",
+      "namespace": "CRDT.Anchor",
+      "relativePath": "lean/CRDT/Anchor.lean",
+      "title": "On-Chain Merkle Anchor Monotonicity",
+      "subtitle": "Strict Height Advancement, Read-Your-Writes & Cross-App Isolation",
+      "category": "Platform & CRDT",
+      "abstract": "Proves strict height advancement for anchored Merkle roots, deterministic rejection of retroactive heights <= latest, immediate read-after-write visibility, and full state isolation across independent applications.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0125"
+      ],
+      "tags": [
+        "CRDT",
+        "Anchor",
+        "Merkle",
+        "Monotonicity"
+      ],
+      "theoremCount": 4,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 4,
+      "linesOfCode": 73,
+      "theorems": [
+        {
+          "name": "submit_bumps",
+          "qualifiedName": "CRDT.Anchor.submit_bumps",
+          "kind": "theorem",
+          "line": 34,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Anchor.lean#L34"
+        },
+        {
+          "name": "old_rejected",
+          "qualifiedName": "CRDT.Anchor.old_rejected",
+          "kind": "theorem",
+          "line": 45,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Anchor.lean#L45"
+        },
+        {
+          "name": "read_after_write",
+          "qualifiedName": "CRDT.Anchor.read_after_write",
+          "kind": "theorem",
+          "line": 52,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Anchor.lean#L52"
+        },
+        {
+          "name": "apps_isolated",
+          "qualifiedName": "CRDT.Anchor.apps_isolated",
+          "kind": "theorem",
+          "line": 62,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Anchor.lean#L62"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Anchor.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "platform-sbom",
+      "moduleName": "Platform.SBOM",
+      "namespace": "Platform.SBOM",
+      "relativePath": "lean/Platform/SBOM.lean",
+      "title": "SBOM Dependency Attestation",
+      "subtitle": "Transitive Attestation Integrity & Monotonic Dependency Tracking",
+      "category": "Platform & CRDT",
+      "abstract": "Proves any single unattested dependency invalidates full SBOM attestation, adding verified dependencies preserves attestation completeness, and dependency counting grows monotonically.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0026"
+      ],
+      "tags": [
+        "SBOM",
+        "Supply Chain",
+        "Attestation"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 5,
+      "linesOfCode": 70,
+      "theorems": [
+        {
+          "name": "empty_attested",
+          "qualifiedName": "Platform.SBOM.empty_attested",
+          "kind": "theorem",
+          "line": 37,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/SBOM.lean#L37"
+        },
+        {
+          "name": "unattested_breaks",
+          "qualifiedName": "Platform.SBOM.unattested_breaks",
+          "kind": "theorem",
+          "line": 40,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/SBOM.lean#L40"
+        },
+        {
+          "name": "add_attested_preserves",
+          "qualifiedName": "Platform.SBOM.add_attested_preserves",
+          "kind": "theorem",
+          "line": 51,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/SBOM.lean#L51"
+        },
+        {
+          "name": "add_dep_increases",
+          "qualifiedName": "Platform.SBOM.add_dep_increases",
+          "kind": "theorem",
+          "line": 58,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/SBOM.lean#L58"
+        },
+        {
+          "name": "no_deps_zero",
+          "qualifiedName": "Platform.SBOM.no_deps_zero",
+          "kind": "theorem",
+          "line": 67,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/SBOM.lean#L67"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/SBOM.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "platform-harness",
+      "moduleName": "Platform.Harness",
+      "namespace": "Platform.Harness",
+      "relativePath": "lean/Platform/Harness.lean",
+      "title": "Unified Evaluation Harness Completeness",
+      "subtitle": "Reachable-State Coverage, Oracle Soundness & Zero-Escape Detection",
+      "category": "Platform & CRDT",
+      "abstract": "Proves evaluation suite soundness, global reachable-state safety under complete coverage, zero-escape fault detection guaranteeing any reachable oracle violation fails the harness, trace compositionality, and suite monotonicity.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0010"
+      ],
+      "tags": [
+        "Harness",
+        "Evaluation",
+        "Completeness",
+        "Verification"
+      ],
+      "theoremCount": 5,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 5,
+      "linesOfCode": 96,
+      "theorems": [
+        {
+          "name": "harness_sound",
+          "qualifiedName": "Platform.Harness.harness_sound",
+          "kind": "theorem",
+          "line": 45,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Harness.lean#L45"
+        },
+        {
+          "name": "harness_complete",
+          "qualifiedName": "Platform.Harness.harness_complete",
+          "kind": "theorem",
+          "line": 53,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Harness.lean#L53"
+        },
+        {
+          "name": "violation_caught_by_complete_harness",
+          "qualifiedName": "Platform.Harness.violation_caught_by_complete_harness",
+          "kind": "theorem",
+          "line": 64,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Harness.lean#L64"
+        },
+        {
+          "name": "runTrace_append",
+          "qualifiedName": "Platform.Harness.runTrace_append",
+          "kind": "theorem",
+          "line": 78,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Harness.lean#L78"
+        },
+        {
+          "name": "combine_passing_suites",
+          "qualifiedName": "Platform.Harness.combine_passing_suites",
+          "kind": "theorem",
+          "line": 88,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Harness.lean#L88"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/Harness.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    }
+  ]
+}

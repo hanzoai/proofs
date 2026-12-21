@@ -1,25 +1,10 @@
 /-
-  Multi-Agent Delegation Model
+  Multi-Agent Delegation Model (HIP-0010)
 
-  When agents spawn sub-agents, authority narrows.
-  A parent cannot grant more authority than it has.
-  The delegation chain is a DAG with monotone authority.
-
-  Maps to:
-  - hanzo/agents: 88 specialized agents with workflow orchestration
-  - hanzo/dev: Auto Drive spawns review agents
-  - hanzo/mcp: tool access delegation
-
-  Properties:
-  - Delegation narrows authority (monotone)
-  - Delegation depth is bounded
-  - No circular delegation
-  - Child cannot exceed parent capabilities
+  When agents spawn sub-agents, authority narrows monotonically.
+  A parent cannot grant more authority than it has, and strictly
+  decrementing delegation depth prevents infinite or circular chains.
 -/
-
-import Mathlib.Data.Nat.Defs
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic
 
 namespace Agent.Delegation
 
@@ -42,11 +27,16 @@ structure DelegationRecord where
   parentAuth : AuthLevel
   childAuth : AuthLevel
 
-/-- Delegation is valid iff child auth ≤ parent auth in all dimensions -/
+/-- Delegation step relation: child auth is strictly narrower in depth
+    and bounded in tools & budget. -/
+def isValidStep (parentAuth childAuth : AuthLevel) : Prop :=
+  childAuth.tools &&& parentAuth.tools = childAuth.tools ∧
+  childAuth.budget ≤ parentAuth.budget ∧
+  childAuth.depth < parentAuth.depth
+
+/-- Delegation record validity -/
 def isValidDelegation (d : DelegationRecord) : Prop :=
-  d.childAuth.tools &&& d.parentAuth.tools = d.childAuth.tools ∧  -- tools are subset
-  d.childAuth.budget ≤ d.parentAuth.budget ∧                       -- budget within limit
-  d.childAuth.depth < d.parentAuth.depth                           -- depth decremented
+  isValidStep d.parentAuth d.childAuth
 
 /-- Create a valid delegation (always narrows) -/
 def delegate (parent : AuthLevel) (childTools childBudget : Nat) : AuthLevel :=
@@ -55,17 +45,22 @@ def delegate (parent : AuthLevel) (childTools childBudget : Nat) : AuthLevel :=
   , depth := parent.depth - 1 }             -- decrement depth
 
 /-- Idempotence of bitwise AND on naturals. -/
-private lemma land_idem (n : Nat) : n &&& n = n := by
+private theorem land_idem (n : Nat) : n &&& n = n := by
   apply Nat.eq_of_testBit_eq
   intro i
-  simp [Nat.testBit_land]
+  simp [Nat.testBit_and]
 
-/-- Delegated tools are subset of parent: `(ct &&& pt) &&& pt = ct &&& pt`
-    by associativity + idempotence of `&&&`. -/
+/-- Associativity of bitwise AND on naturals. -/
+private theorem land_assoc (a b c : Nat) : (a &&& b) &&& c = a &&& (b &&& c) := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  simp [Nat.testBit_and, Bool.and_assoc]
+
+/-- Delegated tools are subset of parent: `(ct &&& pt) &&& pt = ct &&& pt`. -/
 theorem delegate_tools_subset (parent : AuthLevel) (ct cb : Nat) :
     (delegate parent ct cb).tools &&& parent.tools = (delegate parent ct cb).tools := by
   show (ct &&& parent.tools) &&& parent.tools = ct &&& parent.tools
-  rw [Nat.land_assoc, land_idem]
+  rw [land_assoc, land_idem]
 
 /-- Delegated budget doesn't exceed parent. -/
 theorem delegate_budget_bounded (parent : AuthLevel) (ct cb : Nat) :
@@ -73,36 +68,55 @@ theorem delegate_budget_bounded (parent : AuthLevel) (ct cb : Nat) :
   unfold delegate
   exact Nat.min_le_right cb parent.budget
 
-/-- Delegated depth is strictly less than parent -/
+/-- Delegated depth is strictly less than parent when `parent.depth > 0`. -/
 theorem delegate_depth_decreases (parent : AuthLevel) (ct cb : Nat)
     (h : parent.depth > 0) :
     (delegate parent ct cb).depth < parent.depth := by
   simp [delegate]
   omega
 
-/-- Chain of delegations: authority narrows at each step -/
-def chainBudget (chain : List AuthLevel) : Nat :=
-  match chain with
-  | [] => 0
-  | [a] => a.budget
-  | a :: _ => a.budget  -- budget of the leaf agent
+/-- `delegate` produces a valid delegation step whenever `parent.depth > 0`. -/
+theorem delegate_is_valid (parent : AuthLevel) (ct cb : Nat)
+    (h : parent.depth > 0) :
+    isValidStep parent (delegate parent ct cb) :=
+  ⟨delegate_tools_subset parent ct cb,
+   delegate_budget_bounded parent ct cb,
+   delegate_depth_decreases parent ct cb h⟩
 
-/-- Zero depth means no further delegation -/
+/-- Zero depth means no further delegation can decrease depth. -/
 theorem zero_depth_no_delegation (a : AuthLevel) (h : a.depth = 0) :
-    (delegate a 0 0).depth = 0 := by
-  simp [delegate, h]
+    ¬ ∃ child, isValidStep a child := by
+  intro ⟨child, _, _, hlt⟩
+  omega
 
-/-- Delegation is transitive: grandchild auth ≤ grandparent auth -/
+/-- Delegation is transitive: grandchild auth ≤ grandparent auth. -/
 theorem transitive_budget (gp parent child : AuthLevel)
     (h1 : parent.budget ≤ gp.budget)
     (h2 : child.budget ≤ parent.budget) :
     child.budget ≤ gp.budget := by
   omega
 
-/-- Delegation depth bounds total chain length -/
-theorem depth_bounds_chain (root : AuthLevel) (n : Nat)
-    (h : n > root.depth) :
-    -- Cannot create a delegation chain longer than root.depth
-    n > root.depth := h
+/-- Valid delegation chain: every adjacent pair satisfies `isValidStep`. -/
+inductive ValidChain : List AuthLevel → Prop where
+  | single (a : AuthLevel) : ValidChain [a]
+  | step (a b : AuthLevel) (rest : List AuthLevel)
+      (hv : isValidStep a b) (ht : ValidChain (b :: rest)) :
+      ValidChain (a :: b :: rest)
+
+/-- **Theorem (bounded chain length):** any valid delegation chain starting at
+    `root` has length at most `root.depth + 1` (prohibiting infinite or
+    circular delegation chains). -/
+theorem depth_bounds_chain (root : AuthLevel) (rest : List AuthLevel)
+    (hc : ValidChain (root :: rest)) :
+    (root :: rest).length ≤ root.depth + 1 := by
+  induction rest generalizing root with
+  | nil => simp
+  | cons b tl ih =>
+    cases hc with
+    | step _ _ _ hv ht =>
+      have hsub := ih b ht
+      have hlt : b.depth < root.depth := hv.2.2
+      simp only [List.length_cons] at hsub ⊢
+      omega
 
 end Agent.Delegation

@@ -1,0 +1,223 @@
+# Hanzo Formal Proofs (proofs.hanzo.ai)
+
+> Machine-checked Lean 4.14.0 formal verification suite for Hanzo protocols, AI agents, ML runtimes, gateway, KMS, compute markets, and CRDTs.
+
+- Proof Assistant: Lean 4.14.0 (pure kernel, zero external dependencies)
+- Verified Modules: 35
+- Public Machine-Checked Theorems: 240 (288 total checked theorem/lemma declarations)
+- Integrity: 0 sorry, 0 admit, 0 custom axioms (standard Lean kernel axioms only)
+- Machine-Readable Index: https://proofs.hanzo.ai/proofs.json
+- Source Repository: https://github.com/hanzoai/proofs
+- Related Ecosystem: https://papers.hanzo.ai | https://hips.hanzo.ai | https://proofs.zoo.ngo | https://proofs.lux.network
+
+## Verified Lean 4 Modules
+
+### Atomic Billing Ledger & Multi-Replica Conservation [HIP-0121, HIP-0018, HIP-0025]
+- Module: `Hanzo.AtomicBillingLedger` (8 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/AtomicBillingLedger.lean
+- Summary: Proves double-entry debit/credit conservation, zero-overdraft solvency (reserved + spent <= funded) across arbitrary concurrent replica interleavings, duplicate settlement key idempotency, and exact unused-hold refund reconciliation.
+- Theorems: `double_entry_conservation`, `journal_append_conservation`, `empty_solvent`, `applyOp_preserves_solvent`, `trace_zero_overdraft`, `accounting_conservation`, `settle_idempotent`, `exact_refund_reconciliation`
+
+### Blind Egress Custody & Credential Isolation [HIP-0005, HIP-0026, HIP-0027]
+- Module: `Hanzo.CredentialIsolation` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/CredentialIsolation.lean
+- Summary: Establishes custody separation non-interference proving application principals never observe KMS secret material across the blind egress boundary, immediate token and epoch revocation soundness, and inductive soundness of the span-4 sliding-window response scrubber.
+- Theorems: `revoked_token_denied`, `rotated_epoch_denies_old_token`, `blind_egress_non_interference`, `scrubSpan4_length`, `scrubSpan4_eliminates_secret`, `scrubSpan4_id_of_clean`
+
+### Hamiltonian Market Maker (HMM) Conservation [HIP-0008, HIP-0096]
+- Module: `Hanzo.HamiltonianMarketMaker` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HamiltonianMarketMaker.lean
+- Summary: Proves Hamiltonian energy non-decrease H(q', p') >= H(q, p) across swaps, strict reserve positivity against arbitrary finite demand, monotonic clearing price impact, and a zero-arbitrage round-trip bound preventing cyclic pool drain.
+- Theorems: `swap_never_drains_reserve`, `hamiltonian_conserved`, `monotonic_price_impact`, `swap_output_monotone`, `zero_arbitrage_roundtrip`
+
+### Hmem Memory Bank Integrity & Verifier Gating [HIP-1488, HIP-1489, HIP-1490]
+- Module: `Hanzo.HmemMemoryBank` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/HmemMemoryBank.lean
+- Summary: Proves structural injectivity of domain-separated content-addressed Merkle memory lineages, strict isolation across org/personal/ephemeral banks, Kai-gated non-regression acceptance bounds, and exact snapshot rollback restoration.
+- Theorems: `merkle_root_injective`, `scope_isolation`, `scope_read_after_write`, `kai_gate_non_regression`, `kai_gate_rejects_regression`, `rollback_restores_exact_state`
+
+### MCP Code Mode & Context Compression [HIP-0010, HIP-0300, HIP-1477]
+- Module: `Hanzo.McpCodeMode` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/McpCodeMode.lean
+- Summary: Proves bijective collapse of flat legacy tools into canonical (tool, action) routes with zero-escalation authorization equivalence, exact schema-token savings (N - K) * (T_tool - T_action), and strict context compression whenever N > K.
+- Theorems: `collapse_expand_roundtrip`, `expand_collapse_roundtrip`, `collapse_injective`, `auth_equivalence`, `restricted_domain_denies_all_actions`, `restricted_domain_refines_policy`, `exact_schema_token_savings`, `strict_schema_compression`, `compression_widens_with_scale`
+
+### Null-Space Orthogonal Subspace Projection [HIP-0019, HIP-1491]
+- Module: `Hanzo.NullSpaceOrthogonality` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/NullSpaceOrthogonality.lean
+- Summary: Proves over any ordered commutative ring that P_null(Delta) = Delta - Delta U U^T for orthonormal columns U^T U = I satisfies exact orthogonality P_null(Delta) U = 0, idempotency, zero interference (W + P_null(Delta)) x = W x on anchor span(U), Pythagorean Frobenius decomposition, and non-expansiveness ||P_null(Delta)||_F^2 <= ||Delta||_F^2.
+- Theorems: `pNull_orthogonal`, `pNull_idempotent`, `pNull_zero_interference`, `pNull_frob_orthogonal`, `pNull_pythagorean`, `pNull_non_expansive`
+
+### Proof of Useful Intelligence (PoUI) Incentives [HIP-1472, HIP-1473]
+- Module: `Hanzo.PouiIncentives` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/PouiIncentives.lean
+- Summary: Proves that when audit probability p and slashing penalty S satisfy p * S > (B - p) * computeCost, honest computation strictly dominates lazy or dishonest submission in expected payoff, alongside a multi-epoch saturating emission cap invariant.
+- Theorems: `honest_strictly_dominates_cheating`, `hip1472_slashing_dominance`, `honest_individual_rationality`, `zero_audit_breaks_incentive`, `mintEpoch_respects_cap`, `emission_cap_invariant`, `emission_reserve_conservation`
+
+### Quasar / Kine HA Failover & Linearizability [HIP-1482, HIP-0125]
+- Module: `Hanzo.QuasarKineHA` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/QuasarKineHA.lean
+- Summary: Proves strictly monotonic fencing-token safety eliminating split-brain writes from stale leaders, honest-node quorum intersection under f < n/3, and exact key-value migration bijectivity preserving lookup equivalence across storage backends.
+- Theorems: `stale_writer_fenced_out`, `write_epoch_monotone`, `stale_lease_rejected`, `active_leader_write_commits`, `ha_quorum_honest_intersection`, `kv_migration_bijection`, `kv_migration_lookup_equiv`
+
+### ZAP Binary Framing & Pure-PQ Enforcement [HIP-0120, HIP-1486]
+- Module: `Hanzo.ZapTransport` (10 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Hanzo/ZapTransport.lean
+- Summary: Proves prefix-free unique decodability and stream roundtrip bijectivity for ZAP length-prefixed binary frames, client/server stream-ID parity disjointness, and fail-closed Pure-PQ suite enforcement rejecting plaintext, classical, and hybrid downgrades absent a valid signed witness.
+- Theorems: `decode_encode_prefix_free`, `decode_encode_roundtrip`, `encode_injective`, `decode_encode_stream`, `client_server_stream_disjoint`, `stream_id_strictly_monotonic`, `pure_pq_always_admitted`, `non_pq_rejected_by_default`, `sub_pq_requires_valid_witness`, `expired_witness_rejected`
+
+### Agent Capability Safety [HIP-0010, HIP-0300]
+- Module: `Agent.Safety` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/Safety.lean
+- Summary: Proves agents cannot invoke tools outside their declared capability set, respect coeffect budgets, and delegate strictly narrowed tool sets and budgets with non-redelegation enforced.
+- Theorems: `permitted_tool_in_caps`, `permitted_within_budget`, `delegate_narrows_tools`, `delegate_narrows_budget`, `delegate_request_safe`, `delegate_no_redelegate`
+
+### Agent GRPO Training [HIP-0019]
+- Module: `Agent.GRPO` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/GRPO.lean
+- Summary: Establishes exact zero-sum group-relative advantage centering, trust-region ratio clipping bounds, conservative min-surrogate upper caps, KL-regularization monotonicity, and verifier-gated policy objective non-regression.
+- Theorems: `centered_advantages_sum_zero`, `clip_ge_lower`, `clip_le_upper`, `clip_id_in_range`, `surrogate_le_unclipped`, `surrogate_le_clipped`, `positive_adv_capped`, `kl_penalty_reduces_obj`, `grpo_step_monotone`
+
+### Agent Identity & Wallet Binding [HIP-0025, HIP-0026]
+- Module: `Agent.Identity` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/Identity.lean
+- Summary: Proves 1:1 wallet-to-agent binding uniqueness in registered identity tables, single-step and arbitrary-batch session budget enforcement, overspend no-op rejection, and spending monotonicity.
+- Theorems: `spend_within_budget`, `batch_within_budget`, `fresh_batch_within_budget`, `overspend_rejected`, `spent_monotone`, `fresh_can_spend`, `registered_wallet_unique`
+
+### Agent Persistent Memory [HIP-1488]
+- Module: `Agent.Memory` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/Memory.lean
+- Summary: Proves strict owner-scoped read/write isolation across agent memory stores, append-only growth preserving all prior records, and immediate read-after-write consistency.
+- Theorems: `scoped_write`, `scoped_read`, `write_grows`, `write_preserves_existing`, `read_after_write`, `empty_no_entries`
+
+### Federated Agent BFT Consensus [HIP-0024]
+- Module: `Agent.Consensus` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/Consensus.lean
+- Summary: Proves pigeonhole inclusion-exclusion quorum intersection over duplicate-free validator sets, guaranteed honest-node intersection under |Q1| + |Q2| > n + f, agreement safety under 3f < n, and honest quorum availability.
+- Theorems: `quorum_intersection_count`, `quorum_intersection_nonempty`, `honest_quorum_intersection`, `bft_agreement_safety`, `honest_quorum_available`
+
+### MCP Permission Lattice & Causal Ordering [HIP-0300]
+- Module: `Agent.MCP` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/MCP.lean
+- Summary: Models MCP tool permissions as a Boolean capability lattice with monotone delegation safety, strictly monotonic causal sequence watermarks, and deterministic rejection of replayed or unauthorized invocations.
+- Theorems: `none_le_all`, `all_ge_any`, `meet_le_left`, `meet_le_right`, `meet_comm`, `fewer_permissions_safe`, `accepted_advances_seq`, `replay_rejected`, `unauthorized_tool_rejected`
+
+### Multi-Agent Delegation Chains [HIP-0010]
+- Module: `Agent.Delegation` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/Delegation.lean
+- Summary: Proves bitwise tool-mask subset containment, budget narrowing, strict depth decrement, zero-depth termination, and an inductive upper bound proving every valid delegation chain has length at most root.depth + 1.
+- Theorems: `delegate_tools_subset`, `delegate_budget_bounded`, `delegate_depth_decreases`, `delegate_is_valid`, `zero_depth_no_delegation`, `transitive_budget`, `depth_bounds_chain`
+
+### Multi-Agent Workflow DAGs [HIP-0010]
+- Module: `Agent.Workflow` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/Workflow.lean
+- Summary: Proves dependency readiness for root tasks, absence of attested outputs for failed or pending tasks, tight disjoint count bounds completed + failed <= total, and exact full-workflow partitioning.
+- Theorems: `no_deps_always_ready`, `empty_complete`, `failed_no_output`, `pending_no_output`, `completed_has_output`, `complete_accounts_all`, `complete_exact_partition`
+
+### Self-Improving Agents [HIP-1490]
+- Module: `Agent.SelfImprovement` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Agent/SelfImprovement.lean
+- Summary: Proves monotonic benchmark progression under verifier gating, ceiling preservation, regression rejection, and geometric convergence proving cumulative parameter drift across arbitrary recursive generations never exceeds 2 * B.
+- Theorems: `score_monotone`, `score_bounded_by_ceiling`, `step_drift_bounded`, `regression_rejected`, `geometric_drift_bounded`, `recursive_improvement_converges`
+
+### Candle ML Tensor Invariants [HIP-0019]
+- Module: `ML.CandleTensor` (12 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/ML/CandleTensor.lean
+- Summary: Proves element-count conservation under reshape composition, reflexivity/symmetry/unit-identity/rank laws for right-aligned tensor broadcasting, matrix multiplication shape associativity, and exact logit shift invariance for numerically stable softmax.
+- Theorems: `reshape_trans`, `numel_append`, `broadcastDim_refl`, `broadcastDim_comm`, `broadcastDim_one_left`, `broadcastShape_refl`, `broadcastShape_comm`, `broadcastShape_rank`, `matmul_shape_assoc`, `softmax_shift_preserves_diff`, `shiftLogits_length`, `shifted_logits_nonpos`
+
+### Jin Multimodal Pipeline Verification [HIP-0019]
+- Module: `ML.JinPipeline` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/ML/JinPipeline.lean
+- Summary: Proves modality-tagged encoder soundness, rejection of cross-modality mismatches, dimension and query-length invariance under cross-modal attention, sequence token conservation under fusion, and end-to-end dual-stream pipeline soundness.
+- Theorems: `encode_preserves_target_dim`, `encode_rejects_wrong_modality`, `crossAttend_preserves_dim`, `fuseConcat_preserves_alignment`, `jin_pipeline_sound`
+
+### Gateway Authentication & Scope Enforcement [HIP-0026]
+- Module: `Gateway.Auth` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Auth.lean
+- Summary: Proves anonymous rejection on authenticated and scoped routes, propagation of token verification failures, deterministic denial when any required scope is absent, and complete scope satisfaction for every authorized scoped request.
+- Theorems: `public_always_authorized`, `no_token_unauthorized`, `no_token_unauthorized_scoped`, `invalid_token_denied_scoped`, `missing_scope_denied`, `scoped_auth_guarantees_scopes`
+
+### KMS Secret Access & HSM Master Confinement [HIP-0005, HIP-0027]
+- Module: `KMS.Secrets` (12 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/KMS/Secrets.lean
+- Summary: Proves role-level access control, mandatory human approval gating for AI secret reads, strictly increasing versioned rotation, total audit consistency, and inductive HSM master-key confinement across arbitrary derived-key exports.
+- Theorems: `insufficient_role_denied`, `ai_needs_approval`, `human_no_ai_check`, `ai_with_approval`, `rotation_preserves_class`, `rotation_preserves_policy`, `rotation_version_increases`, `derived_key_isolation`, `master_export_blocked`, `batch_export_preserves_confinement`, `zero_trust_applies`, `audit_matches_decision`
+
+### LLM Gateway Routing Invariants [HIP-0008, HIP-0119]
+- Module: `Gateway.Routing` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Gateway/Routing.lean
+- Summary: Proves circuit-breaker exclusion of unhealthy upstream providers, guaranteed fallback availability whenever any weighted provider is healthy, fail-closed rejection on total outage, minimum weighted-load optimality, and zero starvation for idle providers.
+- Theorems: `route_only_healthy`, `fallback_availability`, `all_unhealthy_returns_none`, `route_weighted_fair`, `idle_provider_no_starvation`
+
+### Token-Bucket Rate Limiting & Tenant Isolation [HIP-0119]
+- Module: `Gateway.RateLimit` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Gateway/RateLimit.lean
+- Summary: Proves below-quota admission, above-quota blocking, strict burst capacity capping under refill, monotonic token recovery, consumption decrease, and cross-tenant isolation preventing one tenant from depleting another.
+- Theorems: `has_tokens_passes`, `no_tokens_blocked`, `refill_capped`, `refill_increases`, `consume_decreases`, `tenant_isolation`
+
+### Agent Wallet RPC Billing [HIP-0025]
+- Module: `Compute.Billing` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Compute/Billing.lean
+- Summary: Proves prepaid insufficient-balance and rate-limit rejection, exact conservation of balance + totalSpent across billed RPC calls, strict positive-cost balance decrease, spend monotonicity, and zero-cost call preservation.
+- Theorems: `insufficient_balance_rejected`, `rate_limited`, `balance_conservation`, `balance_decreases`, `spend_monotone`, `free_call_preserves`
+
+### Confidential Compute (TEE / Blackwell CC) [HIP-0024, HIP-0096]
+- Module: `Compute.ConfidentialCompute` (10 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Compute/ConfidentialCompute.lean
+- Summary: Proves rejection of unattested workloads, exact code-measurement binding, structural host-OS non-interference hiding sealed model weights and I/O payloads, O(1) constant attestation report size, and multi-GPU cluster composition.
+- Theorems: `unattested_rejected`, `measurement_binds_code`, `enclave_isolation`, `host_reads_no_payload`, `enclaves_compose`, `attestation_constant_size`, `nvidia_cc_gpu_attested`, `distributed_all_attested`, `production_implies_attested`, `production_implies_measurement`
+
+### Decentralized AI Compute Swarm [HIP-0023, HIP-0096]
+- Module: `Compute.Swarm` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Compute/Swarm.lean
+- Summary: Proves exact capacity addition on node join, node-count preservation and multi-node fault survival on deactivation, and monotonic accretive accounting of contributed GPU compute units.
+- Theorems: `join_increases_capacity`, `leave_preserves_count`, `single_failure_survives`, `compute_monotone`, `empty_zero`
+
+### Proof of AI (PoAI) & Cross-Chain Teleport [HIP-0001, HIP-0024, HIP-0096, HIP-0101]
+- Module: `Compute.PoAI` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean
+- Summary: Proves mandatory TEE attestation and quality-threshold gating for $AI mining rewards, normalized compute upper bounds, bridge threshold-signature enforcement, and canonical minted supply conservation across cross-chain teleports.
+- Theorems: `no_tee_no_mining`, `low_quality_no_mining`, `reward_bounded`, `teleport_conservation`, `teleport_needs_threshold`, `canonical_root`, `zero_teleport_invalid`
+
+### Attested Deployment Gate [HIP-0026]
+- Module: `Platform.Deploy` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Platform/Deploy.lean
+- Summary: Proves unattested artifacts and unauthorized deployers are strictly blocked, exact conjunction of attestation and authorization for admission, artifact identity determinism, and monotonic dev < staging < production risk ordering.
+- Theorems: `unattested_blocked`, `unauthorized_blocked`, `both_required`, `deploy_idempotent`, `production_higher_risk`, `dev_lowest_risk`
+
+### CRDT Authenticated Envelope Privacy [HIP-0125, HIP-0005]
+- Module: `CRDT.Privacy` (6 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Privacy.lean
+- Summary: Proves encrypt/decrypt roundtrip soundness, backend tag-mismatch rejection, document-ID binding preventing cross-document ciphertext replay, and all-or-nothing batch message resolution.
+- Theorems: `wrap_then_unwrap`, `wrong_tag`, `same_doc`, `wrong_doc`, `good_message`, `bad_message`
+
+### CRDT Join-Semilattice Convergence [HIP-0125]
+- Module: `CRDT.Commutativity` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Commutativity.lean
+- Summary: Proves the full join-semilattice laws (commutativity, associativity, idempotence) for GCounter, PNCounter, and GSet with verified Mergeable typeclass instances guaranteeing strong eventual consistency.
+- Theorems: `gc_comm`, `gc_assoc`, `gc_idem`, `pn_comm`, `pn_assoc`, `pn_idem`, `set_comm`, `set_assoc`, `set_idem`
+
+### Observability & Alert Soundness [HIP-0119]
+- Module: `Platform.Monitoring` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Platform/Monitoring.lean
+- Summary: Proves zero false negatives when metric thresholds are breached, silence below threshold, severity monotonicity, bounded metric label cardinality enforcement, and sound retention expiry pruning.
+- Theorems: `breach_alerts`, `healthy_no_alert`, `severity_monotone`, `bounded_cardinality`, `expired_can_prune`
+
+### On-Chain Merkle Anchor Monotonicity [HIP-0125]
+- Module: `CRDT.Anchor` (4 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/CRDT/Anchor.lean
+- Summary: Proves strict height advancement for anchored Merkle roots, deterministic rejection of retroactive heights <= latest, immediate read-after-write visibility, and full state isolation across independent applications.
+- Theorems: `submit_bumps`, `old_rejected`, `read_after_write`, `apps_isolated`
+
+### SBOM Dependency Attestation [HIP-0026]
+- Module: `Platform.SBOM` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Platform/SBOM.lean
+- Summary: Proves any single unattested dependency invalidates full SBOM attestation, adding verified dependencies preserves attestation completeness, and dependency counting grows monotonically.
+- Theorems: `empty_attested`, `unattested_breaks`, `add_attested_preserves`, `add_dep_increases`, `no_deps_zero`
+
+### Unified Evaluation Harness Completeness [HIP-0010]
+- Module: `Platform.Harness` (5 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Platform/Harness.lean
+- Summary: Proves evaluation suite soundness, global reachable-state safety under complete coverage, zero-escape fault detection guaranteeing any reachable oracle violation fails the harness, trace compositionality, and suite monotonicity.
+- Theorems: `harness_sound`, `harness_complete`, `violation_caught_by_complete_harness`, `runTrace_append`, `combine_passing_suites`

@@ -1,27 +1,10 @@
 /-
-  Proof of AI (PoAI) — Hanzo Native Consensus
+  Proof of AI (PoAI) — Hanzo Native Consensus (HIP-0001, HIP-0024, HIP-0096, HIP-0101)
 
   $AI is the native currency on hanzo.network (chain ID 36963).
   Minted via Proof of Compute mining on the sovereign L1.
-  Teleportable to any supported chain via lock-and-mint bridge (HIP-0101).
-
-  Maps to:
-  - HIP-0001: $AI token specification
-  - HIP-0024: Hanzo sovereign L1 architecture
-  - HIP-0096: AI compute contribution rewards
-  - HIP-0101: Hanzo-Lux bridge protocol
-  - hanzo/engine: inference provider (compute source)
-
-  Properties:
-  - Mining: $AI minted only for TEE-attested proven compute
-  - Accretive: rewards are purely additive (no slashing of compute rewards)
-  - Teleport: burn on source chain, mint on dest chain (conservation)
-  - Canonical: hanzo.network is the root chain for all $AI
+  Teleportable across chains via threshold lock-and-mint bridge.
 -/
-
-import Mathlib.Data.Nat.Defs
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic
 
 namespace Compute.PoAI
 
@@ -42,13 +25,14 @@ structure ComputeProof where
   teeAttestation : Bool   -- hardware attestation (NVIDIA CC, Intel SGX, AMD SEV)
   qualityScore : Nat      -- 0-1000 basis points
   chain : ChainId         -- which chain this was computed on
+  deriving DecidableEq, Repr
 
 /-- Quality threshold for mining reward -/
 def miningThreshold : Nat := 500
 
 /-- Is compute proof eligible for $AI mining? -/
 def isMineable (p : ComputeProof) : Bool :=
-  p.teeAttestation && p.qualityScore ≥ miningThreshold
+  p.teeAttestation && decide (p.qualityScore ≥ miningThreshold)
 
 /-- Mining reward calculation (purely accretive) -/
 def miningReward (p : ComputeProof) (rewardRate : Nat) : Nat :=
@@ -60,10 +44,7 @@ structure AISupply where
   hanzoMinted : Nat        -- total minted on canonical chain
   totalTeleported : Nat    -- total teleported to other chains
   burned : Nat             -- burned during teleport-back
-
--- ═══════════════════════════════════════════════════════════════
--- MINING THEOREMS
--- ═══════════════════════════════════════════════════════════════
+  deriving DecidableEq, Repr
 
 /-- TEE REQUIRED: No attestation → no mining reward -/
 theorem no_tee_no_mining (p : ComputeProof) (rate : Nat)
@@ -75,35 +56,23 @@ theorem no_tee_no_mining (p : ComputeProof) (rate : Nat)
 theorem low_quality_no_mining (p : ComputeProof) (rate : Nat)
     (h : p.qualityScore < miningThreshold) :
     miningReward p rate = 0 := by
-  simp [miningReward, isMineable, Nat.not_le.mpr h]
+  have hnot : ¬ (p.qualityScore ≥ miningThreshold) := by omega
+  simp [miningReward, isMineable, hnot]
 
-/-- ACCRETIVE: Mining rewards are non-negative -/
-theorem mining_nonneg (p : ComputeProof) (rate : Nat) :
-    miningReward p rate ≥ 0 := Nat.zero_le _
-
-/-- REWARD BOUNDED: Reward scales with compute, never exceeds it.
-    Requires both scaling factors to be in range: the reward rate at or
-    below 1000 and the quality score at or below its 1000-basis-point
-    maximum, which is what the 1000000 divisor in `miningReward`
-    normalizes against. -/
+/-- REWARD BOUNDED: Reward scales with compute and never exceeds `computeUnits`
+    when `rate ≤ 1000` and `qualityScore ≤ 1000`. -/
 theorem reward_bounded (p : ComputeProof) (rate : Nat)
     (h : rate ≤ 1000) (hq : p.qualityScore ≤ 1000) :
     miningReward p rate ≤ p.computeUnits := by
   unfold miningReward
   split
   · have hrq : rate * p.qualityScore ≤ 1000000 :=
-      le_trans (Nat.mul_le_mul h hq) (by norm_num)
-    have hbound : p.computeUnits * rate * p.qualityScore ≤ p.computeUnits * 1000000 := by
-      rw [mul_assoc]
-      exact Nat.mul_le_mul (le_refl _) hrq
-    calc p.computeUnits * rate * p.qualityScore / 1000000
-        ≤ p.computeUnits * 1000000 / 1000000 := Nat.div_le_div_right hbound
-      _ = p.computeUnits := by omega
+      Nat.le_trans (Nat.mul_le_mul h hq) (by decide)
+    have hbound : p.computeUnits * rate * p.qualityScore ≤ 1000000 * p.computeUnits := by
+      rw [Nat.mul_assoc, Nat.mul_comm 1000000 p.computeUnits]
+      exact Nat.mul_le_mul_left p.computeUnits hrq
+    exact Nat.div_le_of_le_mul hbound
   · exact Nat.zero_le _
-
--- ═══════════════════════════════════════════════════════════════
--- TELEPORT (CROSS-CHAIN) THEOREMS
--- ═══════════════════════════════════════════════════════════════
 
 /-- Teleport state: burn on source, mint on dest -/
 structure TeleportOp where
@@ -112,42 +81,36 @@ structure TeleportOp where
   amount : Nat
   bridgeSigs : Nat        -- threshold signatures (7-of-11 per HIP-0101)
   bridgeThreshold : Nat   -- required threshold
+  deriving DecidableEq, Repr
 
-/-- Teleport is valid iff threshold signatures present -/
+/-- Teleport is valid iff threshold signatures present and amount > 0 -/
 def teleportValid (t : TeleportOp) : Bool :=
-  t.bridgeSigs ≥ t.bridgeThreshold && t.amount > 0
+  decide (t.bridgeSigs ≥ t.bridgeThreshold) && decide (t.amount > 0)
 
-/-- Apply a teleport to the supply: a valid teleport moves `amount` into
-    the wrapped representation held on other chains. An invalid one is a
-    no-op. Neither branch touches `hanzoMinted`. -/
+/-- Apply a teleport to the supply -/
 def applyTeleport (supply : AISupply) (t : TeleportOp) : AISupply :=
   if teleportValid t then
     { supply with totalTeleported := supply.totalTeleported + t.amount }
   else supply
 
-/-- CONSERVATION: Teleport preserves total supply.
-    Burn on source = mint on dest, so the canonical mint count is
-    untouched by any teleport, valid or not. -/
+/-- CONSERVATION: Teleport preserves total canonical minted supply -/
 theorem teleport_conservation (supply : AISupply) (t : TeleportOp) :
     (applyTeleport supply t).hanzoMinted = supply.hanzoMinted := by
   unfold applyTeleport
   split <;> rfl
 
-/-- THRESHOLD: Teleport requires bridge signatures -/
+/-- THRESHOLD: Teleport requires sufficient bridge signatures -/
 theorem teleport_needs_threshold (t : TeleportOp)
     (h : t.bridgeSigs < t.bridgeThreshold) :
     teleportValid t = false := by
-  simp [teleportValid, Nat.not_le.mpr h]
+  have hnot : ¬ (t.bridgeSigs ≥ t.bridgeThreshold) := by omega
+  simp [teleportValid, hnot]
 
-/-- A supply is well formed when everything teleported out and everything
-    burned was minted on the canonical chain first. This is the invariant
-    the bridge maintains; it does not hold of an arbitrary record. -/
+/-- Well-formed cross-chain supply invariant -/
 def wellFormed (supply : AISupply) : Prop :=
   supply.totalTeleported + supply.burned ≤ supply.hanzoMinted
 
-/-- CANONICAL ROOT: All $AI originates from hanzo.network.
-    Teleported $AI is a wrapped representation on other chains, so it is
-    bounded by what the canonical chain minted and still holds. -/
+/-- CANONICAL ROOT: All teleported $AI is bounded by canonical minted supply minus burned -/
 theorem canonical_root (supply : AISupply) (wf : wellFormed supply) :
     supply.totalTeleported ≤ supply.hanzoMinted - supply.burned := by
   unfold wellFormed at wf

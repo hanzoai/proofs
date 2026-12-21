@@ -4,21 +4,13 @@
   Token bucket rate limiting. Fair across tenants.
   No single tenant can starve others.
 
-  Maps to:
-  - hanzo/gateway: rate limiting middleware
-  - hanzo/iam: tenant-level quotas
-
   Properties:
-  - Fairness: each tenant gets their quota
+  - Fairness: each tenant with sufficient tokens passes
   - No starvation: below-quota requests always pass
-  - Burst: allows short bursts up to bucket size
-  - Recovery: bucket refills over time
-
-  Author: Woo Bin
+  - Burst cap: refill never exceeds bucket capacity
+  - Recovery: refill never loses tokens for in-capacity buckets
+  - Multi-tenant isolation: consuming from tenant A never alters tenant B
 -/
-
-import Mathlib.Data.Nat.Defs
-import Mathlib.Tactic
 
 namespace Gateway.RateLimit
 
@@ -26,6 +18,7 @@ structure TokenBucket where
   tokens : Nat        -- current tokens
   capacity : Nat      -- max tokens (burst size)
   refillRate : Nat    -- tokens per second
+  deriving DecidableEq, Repr
 
 def tryConsume (b : TokenBucket) (cost : Nat) : Option TokenBucket :=
   if cost ≤ b.tokens then some { b with tokens := b.tokens - cost }
@@ -40,33 +33,55 @@ theorem has_tokens_passes (b : TokenBucket) (cost : Nat)
     (tryConsume b cost).isSome = true := by
   simp [tryConsume, h]
 
-/-- RATE LIMITED: No tokens → blocked -/
+/-- RATE LIMITED: Insufficient tokens → blocked -/
 theorem no_tokens_blocked (b : TokenBucket) (cost : Nat)
     (h : cost > b.tokens) :
     tryConsume b cost = none := by
-  simp [tryConsume, Nat.not_le.mpr h]
+  have hnot : ¬ (cost ≤ b.tokens) := by omega
+  simp [tryConsume, hnot]
 
 /-- BURST: Bucket never exceeds capacity -/
 theorem refill_capped (b : TokenBucket) (seconds : Nat) :
     (refill b seconds).tokens ≤ b.capacity := by
-  simp [refill]
+  simp [refill, Nat.min_le_right]
 
-/-- RECOVERY: Refill never loses tokens, for any bucket at or under
-    capacity. The cap is what makes the bound need `hb`: a bucket already
-    over capacity would be clamped down by a refill. -/
+/-- RECOVERY: Refill never loses tokens for any bucket at or under capacity -/
 theorem refill_increases (b : TokenBucket) (seconds : Nat)
     (hb : b.tokens ≤ b.capacity) :
     (refill b seconds).tokens ≥ b.tokens := by
   simp only [refill]
-  exact le_min (Nat.le_add_right _ _) hb
+  exact Nat.le_min.mpr ⟨Nat.le_add_right _ _, hb⟩
 
-/-- CONSUMPTION DECREASES: Using tokens reduces count -/
+/-- CONSUMPTION DECREASES: Positive-cost consumption strictly reduces tokens -/
 theorem consume_decreases (b b' : TokenBucket) (cost : Nat)
     (h : tryConsume b cost = some b') (hc : cost > 0) :
     b'.tokens < b.tokens := by
-  simp [tryConsume] at h
-  obtain ⟨hcost, rfl⟩ := h
-  show b.tokens - cost < b.tokens
-  omega
+  unfold tryConsume at h
+  split at h
+  · cases h
+    show b.tokens - cost < b.tokens
+    omega
+  · cases h
+
+/-- Multi-tenant rate limiter state mapping tenant IDs to independent buckets. -/
+abbrev TenantLimiter := Nat → TokenBucket
+
+def consumeTenant (lim : TenantLimiter) (tenant cost : Nat) : Option TenantLimiter :=
+  match tryConsume (lim tenant) cost with
+  | none => none
+  | some b' => some (fun t => if t = tenant then b' else lim t)
+
+/-- TENANT ISOLATION: Traffic from tenant `t1` never depletes tenant `t2`'s bucket. -/
+theorem tenant_isolation (lim lim' : TenantLimiter) (t1 t2 cost : Nat)
+    (hne : t1 ≠ t2) (h : consumeTenant lim t1 cost = some lim') :
+    lim' t2 = lim t2 := by
+  unfold consumeTenant at h
+  cases hc : tryConsume (lim t1) cost with
+  | none => simp [hc] at h
+  | some b' =>
+    simp [hc] at h
+    cases h
+    have hne' : t2 ≠ t1 := fun heq => hne heq.symm
+    simp [hne']
 
 end Gateway.RateLimit

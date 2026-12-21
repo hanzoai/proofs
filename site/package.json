@@ -1,10 +1,13 @@
 {
   "name": "@hanzo/proofs-site",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Hanzo AI formal proofs - proofs.hanzo.ai",
   "private": true,
   "scripts": {
+    "generate": "node scripts/generate-proofs.mjs",
+    "predev": "node scripts/generate-proofs.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/generate-proofs.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

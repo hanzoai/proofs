@@ -2,57 +2,47 @@
 
 [![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/proofs&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/proofs&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/proofs&ref=main&action=deploy)
 
-Machine-checked and paper proofs for Hanzo AI Chain (= Lux A-Chain
-under Hanzo branding) and the Hanzo agent / inference settlement
-stack.
+Machine-checked **Lean 4.14.0** formal verification suite for Hanzo protocols, AI agent systems, ML runtimes, gateway, KMS, compute markets, and CRDTs — published live at **[proofs.hanzo.ai](https://proofs.hanzo.ai)** with machine-readable index at **[proofs.hanzo.ai/proofs.json](https://proofs.hanzo.ai/proofs.json)**.
 
-## Inventory
+## Verification Guarantees
 
-| File | Topic | Status |
+- **Pure Lean 4.14.0 kernel** (`lean/lean-toolchain`) with zero external dependencies for fast, deterministic, offline-reproducible verification.
+- **Zero `sorry`**, **zero `admit`**, **zero custom `axiom`s**, **zero vacuous declarations** — every theorem depends only on Lean's standard logic (`propext`, `Classical.choice`, `Quot.sound`).
+- **Auto-generated index**: `site/scripts/generate-proofs.mjs` parses `lean/**/*.lean` directly at build time to emit `proofs.json`, `sitemap.xml`, and `llms.txt` with zero hardcoded counts.
+
+## Core Protocol Modules (`lean/Hanzo/`)
+
+| Module | Governing HIPs | Machine-Checked Invariants |
 |---|---|---|
-| `hanzo-ai-chain-soundness.tex` | A-Chain (AIVM) attestation pipeline soundness | paper |
-| `hanzo-adopts-liquidity-protocol.tex` | Hanzo formal adoption of the  (2026-04-20) | paper |
-| `lean/` | Lean 4 sources (shared with `luxfi/proofs/lean/`) | typecheck |
+| `Hanzo/ZapTransport.lean` | HIP-0120, HIP-1486 | Prefix-free binary framing bijectivity, client/server stream-ID disjointness, fail-closed Pure-PQ (`ML-KEM-1024 + ML-DSA-65`) suite lattice |
+| `Hanzo/CredentialIsolation.lean` | HIP-0005, HIP-0026, HIP-0027 | Blind egress secret non-interference, immediate token & epoch revocation, span-4 sliding-window scrubber soundness |
+| `Hanzo/AtomicBillingLedger.lean` | HIP-0121, HIP-0018, HIP-0025 | Double-entry conservation, zero-overdraft CAS across arbitrary concurrent replica traces, settlement idempotency, exact refund reconciliation |
+| `Hanzo/QuasarKineHA.lean` | HIP-1482, HIP-0125 | Strictly monotonic fencing-token split-brain impossibility, honest quorum intersection under `f < n/3`, KV migration bijection |
+| `Hanzo/HmemMemoryBank.lean` | HIP-1488, HIP-1489, HIP-1490 | Content-addressed Merkle lineage injectivity, `org`/`personal`/`ephemeral` scope isolation, Kai-gated non-regression & exact rollback |
+| `Hanzo/NullSpaceOrthogonality.lean` | HIP-0019, HIP-1491 | `P_null(Δ) U = 0`, idempotency, zero-interference `(W + P_null(Δ)) x = W x` on anchor `span(U)`, Pythagorean Frobenius decomposition & non-expansiveness |
+| `Hanzo/HamiltonianMarketMaker.lean` | HIP-0008, HIP-0096 | Hamiltonian energy conservation, reserve positivity, monotonic price impact, zero-arbitrage round-trip bound |
+| `Hanzo/PouiIncentives.lean` | HIP-1472, HIP-1473 | Challenge-response slashing dominance of honest computation, individual rationality, multi-epoch emission cap conservation |
+| `Hanzo/McpCodeMode.lean` | HIP-0010, HIP-0300, HIP-1477 | Bijective canonical `(tool, action)` routing, zero-escalation authorization equivalence, strict schema-token compression bound |
 
-## Provenance
+Plus complete Lean 4 verification libraries across `Agent/` (`GRPO`, `Consensus`, `SelfImprovement`, `Safety`, `MCP`, `Delegation`, `Workflow`, `Identity`, `Memory`), `ML/` (`CandleTensor`, `JinPipeline`), `Gateway/` (`Routing`, `Auth`, `RateLimit`), `KMS/` (`Secrets`), `Compute/` (`PoAI`, `ConfidentialCompute`, `Swarm`, `Billing`), `Platform/` (`Harness`, `Deploy`, `SBOM`, `Monitoring`), and `CRDT/` (`Commutativity`, `Privacy`, `Anchor`).
 
-The Hanzo AI Chain is the Lux A-Chain (AIVM) deployed under the Hanzo
-brand. All low-level consensus, finality, and post-quantum security
-properties are inherited verbatim from `luxfi/proofs`:
-
-- `quasar-cert-soundness.tex` (LP-105 / Theorems 7.5-7.8)
-- `lean/Consensus/Quasar.lean`
-- `lean/Crypto/{BLS,MLDSA,Corona}.lean`
-- `lean/Consensus/DAGEVM.lean` (Block-STM serialisability)
-
-This repo adds AI-specific lemmas:
-
-1. Model-provenance commitment (every inference receipt commits to a
-   model-hash).
-2. Agent-identity binding via DID (`did:lux:agent:*`).
-3. TEE attestation chain (Nitro Enclaves + AMD SEV-SNP, Hanzo
-   attestation pre-compile per LP-127).
-4. Inference-receipt settlement atomicity over the 
-   (post 2026-04-20 adoption).
-
-## Build
+## Build & Audit
 
 ```bash
-cd lean && lake build           # Lean 4 (shared with luxfi/proofs)
-tectonic hanzo-ai-chain-soundness.tex
-tectonic hanzo-adopts-liquidity-protocol.tex
+# Machine-check every Lean 4 module
+cd lean && lake build
+
+# Audit zero custom axioms and zero vacuous declarations
+python3 axioms.py . --strict
+python3 vacuity.py . --strict
+
+# Generate proofs.json and build static site
+cd ../site && npm ci && npm run build
 ```
 
-## Citations
+## Ecosystem
 
-Canonical references:
-
-- `~/work/lux/lps/TAXONOMY.md` (forbidden upstream names; A-Chain = AIVM)
-- `~/work/lux/lps/LP-127-attestation.md`
-- `~/work/lux/lps/LP-130-ai.md`
-- `~/work/lux/lps/LP-134-lux-chain-topology.md`
-- `~/work/hanzo/papers/hanzo-ai-chain/hanzo-ai-chain.tex`
-
-## Chronology
-
-See `CHRONOLOGY.md`.
+- [Hanzo Papers](https://papers.hanzo.ai)
+- [Hanzo Improvement Proposals (HIPs)](https://hips.hanzo.ai)
+- [Zoo Formal Proofs](https://proofs.zoo.ngo)
+- [Lux Formal Proofs](https://proofs.lux.network)

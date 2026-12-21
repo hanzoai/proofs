@@ -7,8 +7,23 @@ package hanzoFormal where
   ]
 
 -- Every library is a default target, so `lake build` builds the whole corpus.
--- With the attribute on one library, `lake build` compiles that library's
--- import closure and reports success for everything else.
+-- Pure Lean 4.14.0 with zero external dependencies for deterministic,
+-- offline-reproducible machine checking against the minimal Lean kernel.
+
+@[default_target]
+lean_lib Hanzo where
+  srcDir := "."
+  roots := #[
+    `Hanzo.ZapTransport,
+    `Hanzo.CredentialIsolation,
+    `Hanzo.AtomicBillingLedger,
+    `Hanzo.QuasarKineHA,
+    `Hanzo.HmemMemoryBank,
+    `Hanzo.NullSpaceOrthogonality,
+    `Hanzo.HamiltonianMarketMaker,
+    `Hanzo.PouiIncentives,
+    `Hanzo.McpCodeMode
+  ]
 
 @[default_target]
 lean_lib Agent where
@@ -19,7 +34,18 @@ lean_lib Agent where
     `Agent.Delegation,
     `Agent.Workflow,
     `Agent.Identity,
-    `Agent.Memory
+    `Agent.Memory,
+    `Agent.GRPO,
+    `Agent.Consensus,
+    `Agent.SelfImprovement
+  ]
+
+@[default_target]
+lean_lib ML where
+  srcDir := "."
+  roots := #[
+    `ML.CandleTensor,
+    `ML.JinPipeline
   ]
 
 @[default_target]
@@ -27,7 +53,8 @@ lean_lib Gateway where
   srcDir := "."
   roots := #[
     `Gateway.Auth,
-    `Gateway.RateLimit
+    `Gateway.RateLimit,
+    `Gateway.Routing
   ]
 
 @[default_target]
@@ -36,7 +63,8 @@ lean_lib Platform where
   roots := #[
     `Platform.Deploy,
     `Platform.SBOM,
-    `Platform.Monitoring
+    `Platform.Monitoring,
+    `Platform.Harness
   ]
 
 @[default_target]
@@ -64,6 +92,3 @@ lean_lib CRDT where
     `CRDT.Commutativity,
     `CRDT.Anchor
   ]
-
-require mathlib from git
-  "https://github.com/leanprover-community/mathlib4" @ "v4.14.0"

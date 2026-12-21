@@ -1,110 +1,144 @@
-import { ExternalLink, ShieldCheck } from 'lucide-react'
-import type { ProofConfig, ProofTool, ProofStatus } from '@/config/proofs'
+'use client'
+
+import { useState } from 'react'
+import { Check, ChevronDown, ChevronRight, Code2, ExternalLink, ShieldCheck } from 'lucide-react'
+import { hipUrl, type ProofModule } from '@/config/proofs'
 
 interface ProofCardProps {
-  proof: ProofConfig
+  proof: ProofModule
+  leanVersion: string
 }
 
-const toolLabels: Record<ProofTool, string> = {
-  lean4: 'Lean 4',
-  coq: 'Coq',
-}
+export function ProofCard({ proof, leanVersion }: ProofCardProps) {
+  const [expanded, setExpanded] = useState(false)
 
-const statusLabels: Record<ProofStatus, string> = {
-  proved: 'Proved',
-  partial: 'Partial',
-  axiom: 'Axiom',
-}
-
-const statusStyles: Record<ProofStatus, string> = {
-  proved: 'bg-green-500/10 text-green-600 dark:text-green-400',
-  partial: 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400',
-  axiom: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-}
-
-export function ProofCard({ proof }: ProofCardProps) {
   return (
-    <article className="group rounded-lg border border-border/60 bg-card hover:border-border transition-colors">
-      <div className="p-5">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 text-[11px] font-mono bg-accent text-accent-foreground rounded">
-              {toolLabels[proof.tool]}
+    <article className="group flex flex-col rounded-lg border border-border/70 bg-card hover:border-foreground/40 transition-colors">
+      <div className="p-5 flex-1 flex flex-col">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="px-2 py-0.5 text-[11px] font-mono border border-border bg-accent text-foreground rounded">
+              Lean {leanVersion}
             </span>
-            <span className={`px-2 py-0.5 text-[11px] font-mono rounded ${statusStyles[proof.status]}`}>
-              {statusLabels[proof.status]}
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono bg-foreground text-background rounded">
+              <Check className="h-3 w-3" />
+              Proved
             </span>
           </div>
-          <ShieldCheck className="h-4 w-4 text-muted-foreground/50" />
+          <span className="text-[11px] font-mono text-muted-foreground">
+            {proof.category}
+          </span>
         </div>
 
-        <h2 className="text-base font-semibold mb-1 text-foreground group-hover:text-foreground/90">
+        <h2 className="text-base font-semibold mb-1 text-foreground leading-snug">
           {proof.title}
         </h2>
 
-        <h3 className="text-sm text-muted-foreground mb-3">
-          {proof.subtitle}
+        <h3 className="text-xs font-mono text-muted-foreground mb-3">
+          {proof.moduleName}
         </h3>
 
-        <p className="text-sm text-muted-foreground/80 mb-4 line-clamp-3 leading-relaxed">
+        <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-1">
           {proof.abstract}
         </p>
 
-        <div className="flex items-center gap-3 mb-4 text-xs text-muted-foreground">
-          <span className="font-mono">
-            {proof.theoremCount} {proof.theoremCount === 1 ? 'theorem' : 'theorems'}
-          </span>
-          <span>·</span>
-          <span>{proof.authors.join(' · ')}</span>
-        </div>
+        {proof.hips.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {proof.hips.map((hip) => (
+              <a
+                key={hip}
+                href={hipUrl(hip)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono border border-border rounded text-foreground hover:bg-foreground hover:text-background transition-colors"
+              >
+                {hip}
+                <ExternalLink className="h-2.5 w-2.5" />
+              </a>
+            ))}
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-1.5 mb-4">
           {proof.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 text-[11px] font-mono bg-accent text-accent-foreground rounded"
+              className="px-2 py-0.5 text-[11px] font-mono bg-accent text-muted-foreground rounded"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        <div className="flex gap-2 pt-3 border-t border-border/40">
+        <div className="border-t border-border/50 pt-3 mb-3">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="w-full flex items-center justify-between text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+            aria-expanded={expanded}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              {expanded ? (
+                <ChevronDown className="h-3.5 w-3.5" />
+              ) : (
+                <ChevronRight className="h-3.5 w-3.5" />
+              )}
+              <span>
+                {proof.theoremCount}{' '}
+                {proof.theoremCount === 1 ? 'theorem' : 'theorems'}
+              </span>
+              {proof.helperLemmaCount > 0 && (
+                <span className="text-muted-foreground/70">
+                  (+{proof.helperLemmaCount} helpers)
+                </span>
+              )}
+            </span>
+            <span className="text-[11px] text-muted-foreground/80">
+              {proof.linesOfCode} LOC
+            </span>
+          </button>
+
+          {expanded && (
+            <ul className="mt-2.5 space-y-1 max-h-56 overflow-y-auto pr-1">
+              {proof.theorems.map((thm) => (
+                <li key={thm.name}>
+                  <a
+                    href={thm.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-2 px-2 py-1 rounded text-[11px] font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                  >
+                    <span className="truncate">{thm.name}</span>
+                    <span className="shrink-0 text-[10px] opacity-70">
+                      L{thm.line}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="flex gap-2">
           <a
             href={proof.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-foreground text-background rounded-md hover:bg-foreground/90 transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-foreground text-background rounded-md hover:opacity-90 transition-opacity"
           >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Source
+            <Code2 className="h-3.5 w-3.5" />
+            View Lean Source
           </a>
           <a
             href={proof.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 text-sm font-medium border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+            className="px-3 py-1.5 text-xs font-medium border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors inline-flex items-center gap-1"
           >
+            <ShieldCheck className="h-3.5 w-3.5" />
             Repo
           </a>
         </div>
-
-        {proof.relatedPapers && proof.relatedPapers.length > 0 && (
-          <div className="mt-3 pt-3 border-t border-border/30">
-            {proof.relatedPapers.map((paper, i) => (
-              <a
-                key={i}
-                href="https://papers.hanzo.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <ExternalLink className="h-3 w-3" />
-                {paper}
-              </a>
-            ))}
-          </div>
-        )}
       </div>
     </article>
   )

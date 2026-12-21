@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from __future__ import annotations
 """Report declarations that carry less than they appear to.
 
 Four ways a corpus can look larger than it is, all invisible to a build:
