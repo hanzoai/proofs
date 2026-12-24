@@ -3,8 +3,8 @@
 > Machine-checked Lean 4.14.0 formal verification suite for Hanzo protocols, AI agents, ML runtimes, gateway, KMS, compute markets, and CRDTs.
 
 - Proof Assistant: Lean 4.14.0 (pure kernel, zero external dependencies)
-- Verified Modules: 36
-- Public Machine-Checked Theorems: 253 (310 total checked theorem/lemma declarations)
+- Verified Modules: 37
+- Public Machine-Checked Theorems: 272 (333 total checked theorem/lemma declarations)
 - Integrity: 0 sorry, 0 admit, 0 custom axioms (standard Lean kernel axioms only)
 - Machine-Readable Index: https://proofs.hanzo.ai/proofs.json
 - Source Repository: https://github.com/hanzoai/proofs
@@ -179,6 +179,12 @@
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean
 - Summary: Proves mandatory TEE attestation and quality-threshold gating for $AI mining rewards, normalized compute upper bounds, bridge threshold-signature enforcement, and canonical minted supply conservation across cross-chain teleports.
 - Theorems: `no_tee_no_mining`, `low_quality_no_mining`, `reward_bounded`, `teleport_conservation`, `teleport_needs_threshold`, `canonical_root`, `zero_teleport_invalid`
+
+### Proof of Useful AI Work (Zen 8 PoAI) [HIP-0096, HIP-0121, HIP-0311, HIP-1333, ZIP-0427, ZIP-0602]
+- Module: `Compute.PoAIUsefulWork` (19 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean
+- Summary: Proves cryptographically unforgeable Proof-of-Useful-AI-Work for Zen 8: strict blind SEI improvement and zero-regression gating, ML-DSA-65 commitment injectivity and Quasar ledger replay rejection, mining-vs-verification asymmetry and Sybil-neutral economics, immutable 16-bit BF16 backbone with 0-VRAM PLE-Bank monotonic frontier growth, and hanzod opportunistic idle-compute owner non-interference and public OSS pool sandbox confinement.
+- Theorems: `no_improvement_no_reward`, `regression_forfeits_reward`, `positive_reward_implies_strict_improvement`, `forged_sig_no_reward`, `unblinded_or_tampered_panel_no_reward`, `unattested_execution_no_reward`, `replay_strictly_rejected`, `commit_binding_prevents_tampering`, `useful_work_asymmetry`, `junk_mining_strictly_dominated`, `sybil_splitting_no_free_reward`, `zen8_backbone_immutable`, `zen8_plebank_zero_vram`, `zen8_monotonic_frontier`, `zen8_frontier_never_regresses`, `idle_admission_owner_noninterference`, `memory_headroom_enforced`, `public_oss_pool_requires_sandbox`, `admit_background_job_soundness`
 
 ### 3-Node Quasar HA Zero-Downtime Grid [HIP-1482, HIP-0125]
 - Module: `Platform.HAGrid` (13 theorems)

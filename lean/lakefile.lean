@@ -80,6 +80,7 @@ lean_lib Compute where
   srcDir := "."
   roots := #[
     `Compute.PoAI,
+    `Compute.PoAIUsefulWork,
     `Compute.ConfidentialCompute,
     `Compute.Swarm,
     `Compute.Billing

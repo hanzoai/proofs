@@ -258,6 +258,15 @@ const MODULE_METADATA = {
     abstract:
       'Proves mandatory TEE attestation and quality-threshold gating for $AI mining rewards, normalized compute upper bounds, bridge threshold-signature enforcement, and canonical minted supply conservation across cross-chain teleports.',
   },
+  'Compute/PoAIUsefulWork.lean': {
+    title: 'Proof of Useful AI Work (Zen 8 PoAI)',
+    subtitle: 'Blind SEI Non-Regression, ML-DSA-65 Binding, Anti-Sybil Dominance & Idle-Compute Safety',
+    category: 'Compute & Consensus',
+    hips: ['HIP-0096', 'HIP-0121', 'HIP-0311', 'HIP-1333', 'ZIP-0427', 'ZIP-0602'],
+    tags: ['PoAI', 'Zen 8', 'SEI v1.0', 'ML-DSA-65', 'BitDelta', 'PLE-Bank', 'Anti-Sybil', 'hanzod'],
+    abstract:
+      'Proves cryptographically unforgeable Proof-of-Useful-AI-Work for Zen 8: strict blind SEI improvement and zero-regression gating, ML-DSA-65 commitment injectivity and Quasar ledger replay rejection, mining-vs-verification asymmetry and Sybil-neutral economics, immutable 16-bit BF16 backbone with 0-VRAM PLE-Bank monotonic frontier growth, and hanzod opportunistic idle-compute owner non-interference and public OSS pool sandbox confinement.',
+  },
   'Compute/ConfidentialCompute.lean': {
     title: 'Confidential Compute (TEE / Blackwell CC)',
     subtitle: 'Hardware Attestation Binding & Host-OS Payload Non-Interference',

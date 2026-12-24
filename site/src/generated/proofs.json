@@ -13,9 +13,9 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "totalModules": 36,
-  "totalTheorems": 253,
-  "totalCheckedDeclarations": 310,
+  "totalModules": 37,
+  "totalTheorems": 272,
+  "totalCheckedDeclarations": 333,
   "categories": [
     {
       "name": "Core Protocols",
@@ -39,8 +39,8 @@
     },
     {
       "name": "Compute & Consensus",
-      "moduleCount": 4,
-      "theoremCount": 28
+      "moduleCount": 5,
+      "theoremCount": 47
     },
     {
       "name": "Platform & CRDT",
@@ -2281,6 +2281,177 @@
         }
       ],
       "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "compute-po-aiuseful-work",
+      "moduleName": "Compute.PoAIUsefulWork",
+      "namespace": "Compute.PoAIUsefulWork",
+      "relativePath": "lean/Compute/PoAIUsefulWork.lean",
+      "title": "Proof of Useful AI Work (Zen 8 PoAI)",
+      "subtitle": "Blind SEI Non-Regression, ML-DSA-65 Binding, Anti-Sybil Dominance & Idle-Compute Safety",
+      "category": "Compute & Consensus",
+      "abstract": "Proves cryptographically unforgeable Proof-of-Useful-AI-Work for Zen 8: strict blind SEI improvement and zero-regression gating, ML-DSA-65 commitment injectivity and Quasar ledger replay rejection, mining-vs-verification asymmetry and Sybil-neutral economics, immutable 16-bit BF16 backbone with 0-VRAM PLE-Bank monotonic frontier growth, and hanzod opportunistic idle-compute owner non-interference and public OSS pool sandbox confinement.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-0096",
+        "HIP-0121",
+        "HIP-0311",
+        "HIP-1333",
+        "ZIP-0427",
+        "ZIP-0602"
+      ],
+      "tags": [
+        "PoAI",
+        "Zen 8",
+        "SEI v1.0",
+        "ML-DSA-65",
+        "BitDelta",
+        "PLE-Bank",
+        "Anti-Sybil",
+        "hanzod"
+      ],
+      "theoremCount": 19,
+      "helperLemmaCount": 4,
+      "totalCheckedCount": 23,
+      "linesOfCode": 575,
+      "theorems": [
+        {
+          "name": "no_improvement_no_reward",
+          "qualifiedName": "Compute.PoAIUsefulWork.no_improvement_no_reward",
+          "kind": "theorem",
+          "line": 187,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L187"
+        },
+        {
+          "name": "regression_forfeits_reward",
+          "qualifiedName": "Compute.PoAIUsefulWork.regression_forfeits_reward",
+          "kind": "theorem",
+          "line": 197,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L197"
+        },
+        {
+          "name": "positive_reward_implies_strict_improvement",
+          "qualifiedName": "Compute.PoAIUsefulWork.positive_reward_implies_strict_improvement",
+          "kind": "theorem",
+          "line": 219,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L219"
+        },
+        {
+          "name": "forged_sig_no_reward",
+          "qualifiedName": "Compute.PoAIUsefulWork.forged_sig_no_reward",
+          "kind": "theorem",
+          "line": 249,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L249"
+        },
+        {
+          "name": "unblinded_or_tampered_panel_no_reward",
+          "qualifiedName": "Compute.PoAIUsefulWork.unblinded_or_tampered_panel_no_reward",
+          "kind": "theorem",
+          "line": 257,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L257"
+        },
+        {
+          "name": "unattested_execution_no_reward",
+          "qualifiedName": "Compute.PoAIUsefulWork.unattested_execution_no_reward",
+          "kind": "theorem",
+          "line": 265,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L265"
+        },
+        {
+          "name": "replay_strictly_rejected",
+          "qualifiedName": "Compute.PoAIUsefulWork.replay_strictly_rejected",
+          "kind": "theorem",
+          "line": 291,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L291"
+        },
+        {
+          "name": "commit_binding_prevents_tampering",
+          "qualifiedName": "Compute.PoAIUsefulWork.commit_binding_prevents_tampering",
+          "kind": "theorem",
+          "line": 330,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L330"
+        },
+        {
+          "name": "useful_work_asymmetry",
+          "qualifiedName": "Compute.PoAIUsefulWork.useful_work_asymmetry",
+          "kind": "theorem",
+          "line": 360,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L360"
+        },
+        {
+          "name": "junk_mining_strictly_dominated",
+          "qualifiedName": "Compute.PoAIUsefulWork.junk_mining_strictly_dominated",
+          "kind": "theorem",
+          "line": 378,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L378"
+        },
+        {
+          "name": "sybil_splitting_no_free_reward",
+          "qualifiedName": "Compute.PoAIUsefulWork.sybil_splitting_no_free_reward",
+          "kind": "theorem",
+          "line": 399,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L399"
+        },
+        {
+          "name": "zen8_backbone_immutable",
+          "qualifiedName": "Compute.PoAIUsefulWork.zen8_backbone_immutable",
+          "kind": "theorem",
+          "line": 444,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L444"
+        },
+        {
+          "name": "zen8_plebank_zero_vram",
+          "qualifiedName": "Compute.PoAIUsefulWork.zen8_plebank_zero_vram",
+          "kind": "theorem",
+          "line": 453,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L453"
+        },
+        {
+          "name": "zen8_monotonic_frontier",
+          "qualifiedName": "Compute.PoAIUsefulWork.zen8_monotonic_frontier",
+          "kind": "theorem",
+          "line": 463,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L463"
+        },
+        {
+          "name": "zen8_frontier_never_regresses",
+          "qualifiedName": "Compute.PoAIUsefulWork.zen8_frontier_never_regresses",
+          "kind": "theorem",
+          "line": 482,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L482"
+        },
+        {
+          "name": "idle_admission_owner_noninterference",
+          "qualifiedName": "Compute.PoAIUsefulWork.idle_admission_owner_noninterference",
+          "kind": "theorem",
+          "line": 519,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L519"
+        },
+        {
+          "name": "memory_headroom_enforced",
+          "qualifiedName": "Compute.PoAIUsefulWork.memory_headroom_enforced",
+          "kind": "theorem",
+          "line": 531,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L531"
+        },
+        {
+          "name": "public_oss_pool_requires_sandbox",
+          "qualifiedName": "Compute.PoAIUsefulWork.public_oss_pool_requires_sandbox",
+          "kind": "theorem",
+          "line": 541,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L541"
+        },
+        {
+          "name": "admit_background_job_soundness",
+          "qualifiedName": "Compute.PoAIUsefulWork.admit_background_job_soundness",
+          "kind": "theorem",
+          "line": 552,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean#L552"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAIUsefulWork.lean",
       "githubUrl": "https://github.com/hanzoai/proofs"
     },
     {
