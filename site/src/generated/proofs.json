@@ -13,9 +13,9 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "totalModules": 35,
-  "totalTheorems": 240,
-  "totalCheckedDeclarations": 288,
+  "totalModules": 36,
+  "totalTheorems": 253,
+  "totalCheckedDeclarations": 310,
   "categories": [
     {
       "name": "Core Protocols",
@@ -44,8 +44,8 @@
     },
     {
       "name": "Platform & CRDT",
-      "moduleCount": 7,
-      "theoremCount": 40
+      "moduleCount": 8,
+      "theoremCount": 53
     }
   ],
   "modules": [
@@ -2281,6 +2281,129 @@
         }
       ],
       "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "platform-hagrid",
+      "moduleName": "Platform.HAGrid",
+      "namespace": "Platform.HAGrid",
+      "relativePath": "lean/Platform/HAGrid.lean",
+      "title": "3-Node Quasar HA Zero-Downtime Grid",
+      "subtitle": "Quorum Intersection, Fenced Writer Leases, S3 Linearizability & Zero-Race DNS",
+      "category": "Platform & CRDT",
+      "abstract": "Proves majority quorum intersection and single-node fault tolerance on the 3-node Quasar HA Grid, self-fenced active-standby writer lease mutual exclusion under bounded clock skew, S3 write-through linearizability and bounded LRU eviction durability, zero-lag EndpointAddress.NodeName DNS resolution, and zero OCI bootstrap deadlock during single-node rotation.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1482",
+        "HIP-0125"
+      ],
+      "tags": [
+        "Quasar",
+        "HA Grid",
+        "Leases",
+        "S3 Linearizability",
+        "Kubernetes DNS",
+        "OCI"
+      ],
+      "theoremCount": 13,
+      "helperLemmaCount": 9,
+      "totalCheckedCount": 22,
+      "linesOfCode": 619,
+      "theorems": [
+        {
+          "name": "quasar_quorum_intersection",
+          "qualifiedName": "Platform.HAGrid.quasar_quorum_intersection",
+          "kind": "theorem",
+          "line": 162,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L162"
+        },
+        {
+          "name": "quasar_three_node_grid_ha",
+          "qualifiedName": "Platform.HAGrid.quasar_three_node_grid_ha",
+          "kind": "theorem",
+          "line": 197,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L197"
+        },
+        {
+          "name": "writer_lease_mutual_exclusion",
+          "qualifiedName": "Platform.HAGrid.writer_lease_mutual_exclusion",
+          "kind": "theorem",
+          "line": 238,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L238"
+        },
+        {
+          "name": "writer_lease_clock_skew_safety",
+          "qualifiedName": "Platform.HAGrid.writer_lease_clock_skew_safety",
+          "kind": "theorem",
+          "line": 252,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L252"
+        },
+        {
+          "name": "s3_upload_preserves_invariant",
+          "qualifiedName": "Platform.HAGrid.s3_upload_preserves_invariant",
+          "kind": "theorem",
+          "line": 314,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L314"
+        },
+        {
+          "name": "write_through_preserves_durability",
+          "qualifiedName": "Platform.HAGrid.write_through_preserves_durability",
+          "kind": "theorem",
+          "line": 327,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L327"
+        },
+        {
+          "name": "hydrate_achieves_consistency",
+          "qualifiedName": "Platform.HAGrid.hydrate_achieves_consistency",
+          "kind": "theorem",
+          "line": 344,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L344"
+        },
+        {
+          "name": "lru_eviction_preserves_canonical_durability",
+          "qualifiedName": "Platform.HAGrid.lru_eviction_preserves_canonical_durability",
+          "kind": "theorem",
+          "line": 362,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L362"
+        },
+        {
+          "name": "lru_eviction_durability",
+          "qualifiedName": "Platform.HAGrid.lru_eviction_durability",
+          "kind": "theorem",
+          "line": 393,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L393"
+        },
+        {
+          "name": "s3_canonical_linearizability",
+          "qualifiedName": "Platform.HAGrid.s3_canonical_linearizability",
+          "kind": "theorem",
+          "line": 414,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L414"
+        },
+        {
+          "name": "nodename_dns_zero_race",
+          "qualifiedName": "Platform.HAGrid.nodename_dns_zero_race",
+          "kind": "theorem",
+          "line": 503,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L503"
+        },
+        {
+          "name": "oci_bootstrap_liveness_general",
+          "qualifiedName": "Platform.HAGrid.oci_bootstrap_liveness_general",
+          "kind": "theorem",
+          "line": 541,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L541"
+        },
+        {
+          "name": "zero_oci_bootstrap_deadlock",
+          "qualifiedName": "Platform.HAGrid.zero_oci_bootstrap_deadlock",
+          "kind": "theorem",
+          "line": 592,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean#L592"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean",
       "githubUrl": "https://github.com/hanzoai/proofs"
     },
     {

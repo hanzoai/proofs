@@ -3,8 +3,8 @@
 > Machine-checked Lean 4.14.0 formal verification suite for Hanzo protocols, AI agents, ML runtimes, gateway, KMS, compute markets, and CRDTs.
 
 - Proof Assistant: Lean 4.14.0 (pure kernel, zero external dependencies)
-- Verified Modules: 35
-- Public Machine-Checked Theorems: 240 (288 total checked theorem/lemma declarations)
+- Verified Modules: 36
+- Public Machine-Checked Theorems: 253 (310 total checked theorem/lemma declarations)
 - Integrity: 0 sorry, 0 admit, 0 custom axioms (standard Lean kernel axioms only)
 - Machine-Readable Index: https://proofs.hanzo.ai/proofs.json
 - Source Repository: https://github.com/hanzoai/proofs
@@ -179,6 +179,12 @@
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Compute/PoAI.lean
 - Summary: Proves mandatory TEE attestation and quality-threshold gating for $AI mining rewards, normalized compute upper bounds, bridge threshold-signature enforcement, and canonical minted supply conservation across cross-chain teleports.
 - Theorems: `no_tee_no_mining`, `low_quality_no_mining`, `reward_bounded`, `teleport_conservation`, `teleport_needs_threshold`, `canonical_root`, `zero_teleport_invalid`
+
+### 3-Node Quasar HA Zero-Downtime Grid [HIP-1482, HIP-0125]
+- Module: `Platform.HAGrid` (13 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Platform/HAGrid.lean
+- Summary: Proves majority quorum intersection and single-node fault tolerance on the 3-node Quasar HA Grid, self-fenced active-standby writer lease mutual exclusion under bounded clock skew, S3 write-through linearizability and bounded LRU eviction durability, zero-lag EndpointAddress.NodeName DNS resolution, and zero OCI bootstrap deadlock during single-node rotation.
+- Theorems: `quasar_quorum_intersection`, `quasar_three_node_grid_ha`, `writer_lease_mutual_exclusion`, `writer_lease_clock_skew_safety`, `s3_upload_preserves_invariant`, `write_through_preserves_durability`, `hydrate_achieves_consistency`, `lru_eviction_preserves_canonical_durability`, `lru_eviction_durability`, `s3_canonical_linearizability`, `nodename_dns_zero_race`, `oci_bootstrap_liveness_general`, `zero_oci_bootstrap_deadlock`
 
 ### Attested Deployment Gate [HIP-0026]
 - Module: `Platform.Deploy` (6 theorems)

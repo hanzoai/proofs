@@ -321,6 +321,15 @@ const MODULE_METADATA = {
     abstract:
       'Proves zero false negatives when metric thresholds are breached, silence below threshold, severity monotonicity, bounded metric label cardinality enforcement, and sound retention expiry pruning.',
   },
+  'Platform/HAGrid.lean': {
+    title: '3-Node Quasar HA Zero-Downtime Grid',
+    subtitle: 'Quorum Intersection, Fenced Writer Leases, S3 Linearizability & Zero-Race DNS',
+    category: 'Platform & CRDT',
+    hips: ['HIP-1482', 'HIP-0125'],
+    tags: ['Quasar', 'HA Grid', 'Leases', 'S3 Linearizability', 'Kubernetes DNS', 'OCI'],
+    abstract:
+      'Proves majority quorum intersection and single-node fault tolerance on the 3-node Quasar HA Grid, self-fenced active-standby writer lease mutual exclusion under bounded clock skew, S3 write-through linearizability and bounded LRU eviction durability, zero-lag EndpointAddress.NodeName DNS resolution, and zero OCI bootstrap deadlock during single-node rotation.',
+  },
   'CRDT/Commutativity.lean': {
     title: 'CRDT Join-Semilattice Convergence',
     subtitle: 'Commutativity, Associativity & Idempotence for GCounter, PNCounter & GSet',

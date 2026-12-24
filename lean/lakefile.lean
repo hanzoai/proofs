@@ -64,7 +64,8 @@ lean_lib Platform where
     `Platform.Deploy,
     `Platform.SBOM,
     `Platform.Monitoring,
-    `Platform.Harness
+    `Platform.Harness,
+    `Platform.HAGrid
   ]
 
 @[default_target]
