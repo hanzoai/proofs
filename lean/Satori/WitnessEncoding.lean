@@ -215,4 +215,23 @@ theorem anti_self_relaxation {s s' : SystemState} {c : TransitionCert}
   · simp only [hAuth, ↓reduceIte] at hGov
     exact ⟨hGov.1, le_of_eq hGov.2.1.symm, le_of_eq hGov.2.2⟩
 
+/-- **Lemma (Non-Vacuity of Safe Recursive Capability Improvement):**
+    There exists a pinned policy, valid initial state, and admissible autonomous
+    transition (`humanAuthorized = false`) that strictly increases capability
+    (`100 < 101`) while preserving `Invariant` (mirroring Z3 Check 3). -/
+theorem non_vacuous_capability_improvement :
+    ∃ (pol : Policy) (s s' : SystemState) (c : TransitionCert),
+      Invariant pol s ∧
+      Admissible s s' c ∧
+      c.humanAuthorized = false ∧
+      s.capability < s'.capability := by
+  let pol : Policy := ⟨96369, 950, 50⟩
+  let s : SystemState := ⟨100, 0, 950, true, 96369, 950, 50⟩
+  let s' : SystemState := ⟨101, 0, 950, true, 96369, 950, 50⟩
+  let c : TransitionCert := ⟨96369, true, false, false⟩
+  refine ⟨pol, s, s', c, ?_, ?_, rfl, by decide⟩
+  · exact ⟨rfl, by decide, by decide, by decide, by decide, rfl⟩
+  · refine ⟨rfl, rfl, rfl, by decide, by decide, ?_⟩
+    simp [c, s, s']
+
 end Satori.WitnessEncoding

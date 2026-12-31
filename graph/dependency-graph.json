@@ -5,13 +5,13 @@
   "generated_at": "2026-12-31T21:05:00Z",
   "provers": {
     "z3": {
-      "binary": "/opt/homebrew/bin/z3",
+      "binary": "z3",
       "version": "Z3 version 5.5.0 - 64 bit",
       "runner": "scripts/verify-z3.sh",
       "receipt": "satori/experiments/z3_verification_receipt.json"
     },
     "lean4": {
-      "binary": "/Users/z/.elan/bin/lean",
+      "binary": "lean",
       "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
       "runner": "scripts/verify-lean.sh",
       "receipt": "satori/experiments/lean4_verification_receipt.json"
@@ -24,18 +24,18 @@
     }
   },
   "stats": {
-    "total_nodes": 39,
+    "total_nodes": 40,
     "by_kind": {
       "definition": 6,
       "horn": 2,
-      "lemma": 2,
+      "lemma": 3,
       "theorem": 20,
       "obstruction": 6,
       "conjecture": 3
     },
     "by_verification_status": {
       "z3-5.5.0-verified": 10,
-      "lean4-4.14.0-verified": 15,
+      "lean4-4.14.0-verified": 16,
       "dual-verified-z3-5.5.0-lean4-4.14.0": 6,
       "cubical-agda-ci-pending": 5,
       "open-research-obligation": 3
@@ -430,6 +430,20 @@
       "prover": "lean4",
       "file": "lean/Satori/WitnessEncoding.lean",
       "symbol": "Satori.WitnessEncoding.anti_self_relaxation",
+      "checker_version": "Lean 4.14.0",
+      "verification_status": "lean4-4.14.0-verified",
+      "experiment_receipt": "satori/experiments/lean4_verification_receipt.json"
+    },
+    {
+      "id": "lem-lean-nonvacuous-capability-improvement",
+      "kind": "lemma",
+      "title": "Non-Vacuity of Safe Recursive Capability Improvement (Lean 4)",
+      "statement": "Exists pol, s, s', c such that Invariant pol s, Admissible s s' c, c.humanAuthorized = false, and s.capability < s'.capability.",
+      "assumptions": [],
+      "dependencies": ["def-intelligence-transition-system", "lem-lean-admissible-preserves-invariant"],
+      "prover": "lean4",
+      "file": "lean/Satori/WitnessEncoding.lean",
+      "symbol": "Satori.WitnessEncoding.non_vacuous_capability_improvement",
       "checker_version": "Lean 4.14.0",
       "verification_status": "lean4-4.14.0-verified",
       "experiment_receipt": "satori/experiments/lean4_verification_receipt.json"

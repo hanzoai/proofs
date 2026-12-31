@@ -29,7 +29,7 @@ fi
 # 2. Build all Satori modules
 (cd "$LEAN_DIR" && "$LAKE_BIN" build Satori)
 
-# 3. Kernel axiom audit across all 19 Satori theorems
+# 3. Kernel axiom audit across all 20 Satori theorems
 echo
 echo "=== Kernel #print axioms Audit ==="
 AUDIT_OUT="$(cd "$LEAN_DIR" && "$LAKE_BIN" env "$LEAN_BIN" --stdin <<'EOF'
@@ -44,6 +44,7 @@ import Satori.HornDescent
 #print axioms Satori.WitnessEncoding.conditional_invariant_preservation
 #print axioms Satori.WitnessEncoding.verifier_immutability_separation
 #print axioms Satori.WitnessEncoding.anti_self_relaxation
+#print axioms Satori.WitnessEncoding.non_vacuous_capability_improvement
 
 #print axioms Satori.CayleyDickson.quat_mul_assoc
 #print axioms Satori.CayleyDickson.quat_non_commutative
@@ -72,8 +73,8 @@ if printf '%s\n' "$AX_LINES" | grep -E 'sorryAx|ofReduceBool|trustCompiler'; the
 fi
 
 COUNT="$(printf '%s\n' "$AX_LINES" | wc -l | tr -d ' ')"
-if [[ "$COUNT" -ne 19 ]]; then
-  echo "FAIL: expected 19 audited Satori theorems, got $COUNT" >&2
+if [[ "$COUNT" -ne 20 ]]; then
+  echo "FAIL: expected 20 audited Satori theorems, got $COUNT" >&2
   exit 1
 fi
 

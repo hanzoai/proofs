@@ -1,8 +1,8 @@
 {
   "receipt_id": "satori-lean4-verification-2026-12-31",
   "prover": "lean4",
-  "binary": "/Users/z/.elan/bin/lean",
-  "lake_binary": "/Users/z/.elan/bin/lake",
+  "binary": "lean",
+  "lake_binary": "lake",
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
   "command": "./scripts/verify-lean.sh",
@@ -11,7 +11,7 @@
   "status": "lean4-4.14.0-verified",
   "summary": {
     "modules_built": 3,
-    "theorems_verified": 19,
+    "theorems_verified": 20,
     "sorry_count": 0,
     "custom_axiom_count": 0,
     "ambient_axioms_allowed": ["propext", "Classical.choice", "Quot.sound"]
@@ -19,7 +19,7 @@
   "artifacts": [
     {
       "path": "lean/Satori/WitnessEncoding.lean",
-      "sha256": "4d1736ee73c7148dbf2295308ec63c559adf8a0137a1531679d20c6c76b206d5",
+      "sha256": "73a2b5d28089ee371f89c05f49d7069b355b4db4f84fc51bdc5b5b085bda4f10",
       "theorems": [
         {"name": "Satori.WitnessEncoding.witnessed_encoding_injective", "axioms": []},
         {"name": "Satori.WitnessEncoding.witness_retraction", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
@@ -27,7 +27,8 @@
         {"name": "Satori.WitnessEncoding.admissible_preserves_invariant", "axioms": ["propext"]},
         {"name": "Satori.WitnessEncoding.conditional_invariant_preservation", "axioms": ["propext"]},
         {"name": "Satori.WitnessEncoding.verifier_immutability_separation", "axioms": ["propext"]},
-        {"name": "Satori.WitnessEncoding.anti_self_relaxation", "axioms": ["propext"]}
+        {"name": "Satori.WitnessEncoding.anti_self_relaxation", "axioms": ["propext"]},
+        {"name": "Satori.WitnessEncoding.non_vacuous_capability_improvement", "axioms": ["propext"]}
       ]
     },
     {
