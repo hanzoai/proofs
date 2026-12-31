@@ -147,7 +147,7 @@ export default function Home() {
                 </div>
 
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
-                  Cayley–Dickson Zero Divisors, Cl(4,1) Hypergeometric CSG &amp; Off-Shell Witness Pullback
+                  Level III Certified Evolution, Cl(4,1) Hypergeometric CSG &amp; Off-Shell Witness Pullback
                 </h2>
 
                 <p className="text-sm text-muted-foreground leading-relaxed">

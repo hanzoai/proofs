@@ -1,19 +1,19 @@
 {
-  "receipt_id": "satori-lean4-verification-2026-12-31-phase3-storms",
+  "receipt_id": "satori-lean4-verification-2026-12-31-level3-certified-evolution",
   "prover": "lean4",
   "binary": "lean",
   "lake_binary": "lake",
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
   "command": "./scripts/verify-lean.sh",
-  "timestamp_utc": "2026-12-31T22:08:35Z",
+  "timestamp_utc": "2026-12-31T22:48:34Z",
   "exit_code": 0,
   "status": "lean4-4.14.0-verified",
   "summary": {
-    "modules_built": 7,
-    "theorems_verified": 59,
-    "corpus_theorems_queried": 331,
-    "corpus_proved_outright": 331,
+    "modules_built": 8,
+    "theorems_verified": 82,
+    "corpus_theorems_queried": 354,
+    "corpus_proved_outright": 354,
     "corpus_resting_on_axioms": 0,
     "sorry_count": 0,
     "custom_axiom_count": 0,
@@ -122,6 +122,35 @@
         {"name": "Satori.ArtificialSociety.stratified_bootstrap_soundness", "axioms": ["propext"]},
         {"name": "Satori.ArtificialSociety.bootstrap_locked_without_key", "axioms": ["propext", "Quot.sound"]},
         {"name": "Satori.ArtificialSociety.bootstrap_concrete_packet_witness", "axioms": []}
+      ]
+    },
+    {
+      "path": "lean/Satori/CertifiedEvolution.lean",
+      "sha256": "b1bb48f129ef6acff9a7d8b2245933d4f20e84a4f44d8cf57a85b116f713460d",
+      "theorems": [
+        {"name": "Satori.CertifiedEvolution.compose_preserves", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.compose_assoc", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.id_left", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.id_right", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.lineage_preserves", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.lineage_append", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.hard_gate_conjunction_rejects_any_violation", "axioms": ["propext"]},
+        {"name": "Satori.CertifiedEvolution.hard_gate_score_invariance", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.hard_gate_accepts_iff_all_true", "axioms": ["propext"]},
+        {"name": "Satori.CertifiedEvolution.verifier_refinement_sound", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.verifier_refinement_trans", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.CertifiedEvolution.unresolved_not_obstruction", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.valid_checked_not_obstruction", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.ambiguous_requires_disambiguation", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.unproved_empty_search_is_unresolved", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.conjecture_cannot_self_promote_without_certificate", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.invalid_signature_rejected", "axioms": ["propext"]},
+        {"name": "Satori.CertifiedEvolution.contradiction_blocks_promotion", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.valid_certificate_promotes_conjecture", "axioms": ["propext"]},
+        {"name": "Satori.CertifiedEvolution.optician_adapter_preserves_adequacy", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.glued_local_optics_preserve_adequacy", "axioms": ["propext"]},
+        {"name": "Satori.CertifiedEvolution.certified_evolution_concrete_witness", "axioms": ["propext", "Quot.sound"]}
       ]
     }
   ]

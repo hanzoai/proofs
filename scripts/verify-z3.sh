@@ -29,6 +29,7 @@ FILES=(
   "satori/horns/obstructions/hopf_twisted_cocycle_and_pushout.smt2"
   "satori/geometry/conformal/hypergeometric_csg_sdf.smt2"
   "satori/intelligence/evolution/epistemic_inhabitation_and_society.smt2"
+  "satori/safety/transitions/certified_evolution_and_refinement.smt2"
 )
 
 TOTAL_FILES=0

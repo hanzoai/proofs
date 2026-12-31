@@ -429,6 +429,33 @@ const MODULE_METADATA = {
     abstract:
       'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of hot-loadable epistemic lens inhabitation and valid back-translation, categorical lens composition, superadditive emergent collective epistemology where composed agents derive truths unreachable by either agent alone, and stratified self-bootstrapping symbolic packet soundness with fail-closed key locking.',
   },
+  'Satori/CertifiedEvolution.lean': {
+    title: 'Level III Certified Evolution, Root Kernel K0 & Meta-Topos Optometry',
+    subtitle: 'Safe Category I_safe, Hard-Gate Conjunction, Verifier Refinement, 4-State Horns & Epistemic Memory',
+    category: 'Satori & Hypergeometry',
+    hips: [
+      'ZIP-0903',
+      'ZIP-0904',
+      'ZIP-0905',
+      'ZIP-0906',
+      'ZIP-0907',
+      'ZIP-0908',
+      'ZIP-0909',
+      'HIP-1518',
+      'HIP-1519',
+      'HIP-1520',
+      'HIP-1521',
+    ],
+    tags: [
+      'Certified Evolution',
+      'Root Kernel K0',
+      '4-State Horns',
+      'Epistemic Memory',
+      'Meta-Topos',
+    ],
+    abstract:
+      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of the Level III safe evolutionary category I_safe and inductive lineage preservation, non-aggregated hard-gate conjunction rejecting any invariant violation regardless of quality/efficiency scores, root kernel K0 verifier refinement soundness/transitivity and fail-closed untrusted policy mutation blocking, 4-state horn filling semantics separating Unresolved from ProvenObstruction, explicit certificate-bound WitnessedMemory promotion, and glued local meta-topos epistemic optics preserving global readout adequacy.',
+  },
 }
 
 const CATEGORY_ORDER = [

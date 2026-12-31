@@ -40,7 +40,7 @@ export default function WitnessPage() {
               <span>{satoriSuite.graphNodes}-node Dependency Graph</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-              Cayley–Dickson &amp; Cl(4,1) Off-Shell Witness Pullback Explorer
+              Level III Certified Evolution, Cayley–Dickson &amp; Cl(4,1) Witness Explorer
             </h1>
           </div>
 

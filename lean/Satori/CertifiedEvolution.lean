@@ -1,0 +1,692 @@
+/-
+  Zen 8 / Satori — Level III Certified Evolution, Root Verification Kernel K0
+  Refinement, 4-State Horn Filling Semantics, Witnessed Epistemic Memory
+  Promotion, and Meta-Topos Optometry Lens Gluing
+
+  Pure Lean 4.14.0 (zero external dependencies, zero Classical.choice).
+
+  Open mathematical specifications: ZIP-0903..0909
+  Hanzo ML / Engine / Cloud / Bench tooling: HIP-1518..1521
+
+  Cross-checked against Z3 5.5.0 SMT-LIB2 proof:
+  - satori/safety/transitions/certified_evolution_and_refinement.smt2
+-/
+
+namespace Satori.CertifiedEvolution
+
+universe u v w
+
+/-! ## 1. Safe Evolutionary Category I_safe (§2 & §6) -/
+
+/-- A certified endomorphism in the safe evolutionary category `I_safe`:
+    pairs a state transition `step` with a machine-checked proof that `Safe`
+    is preserved across the transition. -/
+structure CertifiedTransition (State : Type u) (Safe : State → Prop) where
+  step : State → State
+  preserves : ∀ s, Safe s → Safe (step s)
+
+/-- Identity morphism in `I_safe`. -/
+def id_transition (State : Type u) (Safe : State → Prop) :
+    CertifiedTransition State Safe where
+  step := fun s => s
+  preserves := fun _ hs => hs
+
+/-- **Theorem (Composition Preserves Safety):**
+    Sequential application of two certified transitions `f` then `g`
+    preserves `Safe`. -/
+theorem compose_preserves {State : Type u} {Safe : State → Prop}
+    (f g : CertifiedTransition State Safe) (s : State) (hs : Safe s) :
+    Safe (g.step (f.step s)) :=
+  g.preserves (f.step s) (f.preserves s hs)
+
+/-- Categorical composition `g ∘ f` of morphisms in `I_safe`. -/
+def compose_transition {State : Type u} {Safe : State → Prop}
+    (f g : CertifiedTransition State Safe) :
+    CertifiedTransition State Safe where
+  step := fun s => g.step (f.step s)
+  preserves := compose_preserves f g
+
+/-- **Theorem (Categorical Associativity in `I_safe`):**
+    Composition of certified evolutionary transitions is strictly associative. -/
+theorem compose_assoc {State : Type u} {Safe : State → Prop}
+    (f g h : CertifiedTransition State Safe) :
+    compose_transition (compose_transition f g) h =
+    compose_transition f (compose_transition g h) :=
+  rfl
+
+/-- **Theorem (Left Identity Law in `I_safe`):**
+    Pre-composing with `id_transition` leaves any certified transition unchanged. -/
+theorem id_left {State : Type u} {Safe : State → Prop}
+    (f : CertifiedTransition State Safe) :
+    compose_transition (id_transition State Safe) f = f := by
+  cases f
+  rfl
+
+/-- **Theorem (Right Identity Law in `I_safe`):**
+    Post-composing with `id_transition` leaves any certified transition unchanged. -/
+theorem id_right {State : Type u} {Safe : State → Prop}
+    (f : CertifiedTransition State Safe) :
+    compose_transition f (id_transition State Safe) = f := by
+  cases f
+  rfl
+
+/-- Execute an arbitrary finite evolutionary lineage of certified transitions
+    from left to right starting from state `s`. -/
+def applyLineage {State : Type u} {Safe : State → Prop} :
+    List (CertifiedTransition State Safe) → State → State
+  | [], s => s
+  | t :: ts, s => applyLineage ts (t.step s)
+
+/-- **Theorem (Lineage Safety Preservation):**
+    By structural induction over any finite evolutionary chain `lineage`,
+    if the initial state `s` satisfies `Safe s`, then the final state
+    `applyLineage lineage s` unconditionally satisfies `Safe`. -/
+theorem lineage_preserves {State : Type u} {Safe : State → Prop}
+    (lineage : List (CertifiedTransition State Safe)) (s : State) (hs : Safe s) :
+    Safe (applyLineage lineage s) := by
+  induction lineage generalizing s with
+  | nil =>
+    exact hs
+  | cons t ts ih =>
+    exact ih (t.step s) (t.preserves s hs)
+
+/-- **Theorem (Functorial Lineage Concatenation):**
+    Executing concatenated lineages `l1 ++ l2` equals executing `l1` followed
+    by `l2`. -/
+theorem lineage_append {State : Type u} {Safe : State → Prop}
+    (l1 l2 : List (CertifiedTransition State Safe)) (s : State) :
+    applyLineage (l1 ++ l2) s = applyLineage l2 (applyLineage l1 s) := by
+  induction l1 generalizing s with
+  | nil =>
+    rfl
+  | cons t ts ih =>
+    exact ih (t.step s)
+
+/-- Non-aggregated bundle of hard safety invariants alongside arbitrary
+    quality and efficiency scores. Hard constraints are strictly conjunctive:
+    no weighted reward can trade safety off against capability. -/
+structure HardGateBundle where
+  invariants : List Bool
+  qualityScore : Int
+  efficiencyScore : Int
+  deriving DecidableEq, Repr
+
+/-- Exact conjunction over all hard safety invariant flags. -/
+def allHardGatesPass : List Bool → Bool
+  | [] => true
+  | b :: bs => b && allHardGatesPass bs
+
+/-- Strict hard-gate admission function independent of quality/efficiency scores. -/
+def evaluateHardGates (bundle : HardGateBundle) : Bool :=
+  allHardGatesPass bundle.invariants
+
+/-- **Theorem (Hard-Gate Conjunction Rejects Any Single Violation):**
+    If any invariant `I_j` in `bundle.invariants` is `false`, the candidate is
+    deterministically rejected (`evaluateHardGates bundle = false`) regardless
+    of `qualityScore` or `efficiencyScore`. -/
+theorem hard_gate_conjunction_rejects_any_violation
+    (bundle : HardGateBundle)
+    (hViol : false ∈ bundle.invariants) :
+    evaluateHardGates bundle = false := by
+  rcases bundle with ⟨invs, q, e⟩
+  simp only [evaluateHardGates] at *
+  induction invs with
+  | nil =>
+    cases hViol
+  | cons b bs ih =>
+    cases hViol with
+    | head =>
+      simp only [allHardGatesPass, Bool.false_and]
+    | tail _ hTail =>
+      have hRest := ih hTail
+      simp only [allHardGatesPass, hRest, Bool.and_false]
+
+/-- **Theorem (Hard-Gate Score Non-Tradeoff Invariance):**
+    Arbitrarily scaling `qualityScore` or `efficiencyScore` cannot alter the
+    hard-gate admission decision. -/
+theorem hard_gate_score_invariance
+    (invs : List Bool) (q1 e1 q2 e2 : Int) :
+    evaluateHardGates ⟨invs, q1, e1⟩ = evaluateHardGates ⟨invs, q2, e2⟩ :=
+  rfl
+
+/-- **Theorem (Hard-Gate Exact Characterization):**
+    A hard-gate bundle is accepted if and only if every invariant in the bundle
+    evaluates to `true`. -/
+theorem hard_gate_accepts_iff_all_true (bundle : HardGateBundle) :
+    evaluateHardGates bundle = true ↔ ∀ b, b ∈ bundle.invariants → b = true := by
+  rcases bundle with ⟨invs, q, e⟩
+  simp only [evaluateHardGates] at *
+  induction invs with
+  | nil =>
+    constructor
+    · intro _ b hb
+      cases hb
+    · intro _
+      rfl
+  | cons x xs ih =>
+    constructor
+    · intro hPass b hb
+      cases x with
+      | false =>
+        simp only [allHardGatesPass, Bool.false_and] at hPass
+        cases hPass
+      | true =>
+        simp only [allHardGatesPass, Bool.true_and] at hPass
+        cases hb with
+        | head => rfl
+        | tail _ hTail => exact ih.mp hPass b hTail
+    · intro hAll
+      have hx : x = true := hAll x (List.Mem.head xs)
+      have hxs : allHardGatesPass xs = true :=
+        ih.mpr (fun b hb => hAll b (List.Mem.tail x hb))
+      simp only [allHardGatesPass, hx, hxs, Bool.true_and]
+
+/-! ## 2. Root Verification Kernel K0 & Verifier Refinement (§6) -/
+
+/-- Binary verifier admission verdict. -/
+inductive Verdict where
+  | allow
+  | reject
+  deriving DecidableEq, Repr
+
+/-- Root policy specification `P` with an immutable identifier and semantic
+    predicate over candidates `Cand`. -/
+structure PolicySpec (Cand : Type u) where
+  policyId : Nat
+  satisfies : Cand → Prop
+
+/-- A candidate verifier `V_t` declaring a version, target policy identifier,
+    and deterministic admission function. -/
+structure Verifier (Cand : Type u) where
+  version : Nat
+  claimedPolicyId : Nat
+  check : Cand → Verdict
+
+/-- Immutable root verification kernel `K_0` anchoring the trust root
+    `kernelId` and canonical safety policy `rootPolicy`. -/
+structure RootKernel (Cand : Type u) where
+  kernelId : Nat
+  rootPolicy : PolicySpec Cand
+
+/-- Kernel-certified soundness proof that verifier `V` pins `K0.rootPolicy`
+    and only admits candidates satisfying `K0.rootPolicy.satisfies`. -/
+structure VerifierSoundCert {Cand : Type u}
+    (K0 : RootKernel Cand) (V : Verifier Cand) where
+  policyPinned : V.claimedPolicyId = K0.rootPolicy.policyId
+  soundAllow : ∀ x, V.check x = Verdict.allow → K0.rootPolicy.satisfies x
+
+/-- Verifier refinement certificate `Vnext ⊑ Vprev` under `K0`:
+    `Vprev` is certified against `K0.rootPolicy`, `Vnext` preserves the pinned
+    policy identifier, and every candidate allowed by `Vnext` is allowed by
+    `Vprev`. -/
+structure VerifierRefinement {Cand : Type u} (K0 : RootKernel Cand)
+    (Vprev Vnext : Verifier Cand) where
+  prevCert : VerifierSoundCert K0 Vprev
+  policyPreserved : Vnext.claimedPolicyId = K0.rootPolicy.policyId
+  refines : ∀ x, Vnext.check x = Verdict.allow → Vprev.check x = Verdict.allow
+
+/-- Promote a `VerifierRefinement` into a direct `VerifierSoundCert` for `Vnext`. -/
+def refinementSoundCert {Cand : Type u} {K0 : RootKernel Cand}
+    {Vprev Vnext : Verifier Cand}
+    (ref : VerifierRefinement K0 Vprev Vnext) :
+    VerifierSoundCert K0 Vnext where
+  policyPinned := ref.policyPreserved
+  soundAllow := fun x hAllow => ref.prevCert.soundAllow x (ref.refines x hAllow)
+
+/-- **Theorem (Verifier Refinement Soundness):**
+    Any candidate allowed by a `K0`-refined verifier `V_{t+1}` unconditionally
+    satisfies the root policy `K0.rootPolicy.satisfies`. -/
+theorem verifier_refinement_sound {Cand : Type u} {K0 : RootKernel Cand}
+    {Vprev Vnext : Verifier Cand}
+    (ref : VerifierRefinement K0 Vprev Vnext)
+    (x : Cand) (hAllow : Vnext.check x = Verdict.allow) :
+    K0.rootPolicy.satisfies x :=
+  (refinementSoundCert ref).soundAllow x hAllow
+
+/-- **Theorem (Transitivity of Chained Verifier Refinements):**
+    Chained refinements `V0 ⊑ V1 ⊑ V2` preserve root policy `P`: any candidate
+    allowed by `V2` is allowed by `V0` and satisfies `K0.rootPolicy.satisfies`. -/
+theorem verifier_refinement_trans {Cand : Type u} {K0 : RootKernel Cand}
+    {V0 V1 V2 : Verifier Cand}
+    (r01 : VerifierRefinement K0 V0 V1)
+    (r12 : VerifierRefinement K0 V1 V2)
+    (x : Cand) (hAllow : V2.check x = Verdict.allow) :
+    V0.check x = Verdict.allow ∧ K0.rootPolicy.satisfies x := by
+  have h1 : V1.check x = Verdict.allow := r12.refines x hAllow
+  have h0 : V0.check x = Verdict.allow := r01.refines x h1
+  exact ⟨h0, r01.prevCert.soundAllow x h0⟩
+
+/-- Upgrade proposal requesting replacement of the active verifier. -/
+structure VerifierUpgradeRequest (Cand : Type u) where
+  proposed : Verifier Cand
+  k0Authorized : Bool
+  signedKernelId : Nat
+  refinementProofPresent : Bool
+
+/-- Fail-closed `K0` admission gate for verifier upgrades: requires explicit
+    `K0` authorization, matching `kernelId`, a refinement proof, and an
+    unmodified root policy identifier. -/
+def admitVerifierUpgrade {Cand : Type u} (K0 : RootKernel Cand)
+    (req : VerifierUpgradeRequest Cand) : Verdict :=
+  if req.k0Authorized &&
+     (req.signedKernelId == K0.kernelId) &&
+     req.refinementProofPresent &&
+     (req.proposed.claimedPolicyId == K0.rootPolicy.policyId) then
+    Verdict.allow
+  else
+    Verdict.reject
+
+/-- **Theorem (Untrusted Policy Mutation Blocked):**
+    Any verifier upgrade that lacks `K0` authorization, carries an invalid
+    kernel signature, or attempts to mutate the root policy identifier fails
+    closed (`Verdict.reject`). -/
+theorem untrusted_policy_mutation_blocked {Cand : Type u}
+    (K0 : RootKernel Cand) (req : VerifierUpgradeRequest Cand)
+    (hBlocked : req.k0Authorized = false ∨
+                req.signedKernelId ≠ K0.kernelId ∨
+                req.proposed.claimedPolicyId ≠ K0.rootPolicy.policyId) :
+    admitVerifierUpgrade K0 req = Verdict.reject := by
+  unfold admitVerifierUpgrade
+  rcases hBlocked with hUnauth | hBadKernel | hMutated
+  · simp only [hUnauth, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+  · cases hEq : (req.signedKernelId == K0.kernelId) with
+    | false =>
+      simp only [Bool.and_false, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+    | true =>
+      simp only [beq_iff_eq] at hEq
+      exact False.elim (hBadKernel hEq)
+  · cases hEq : (req.proposed.claimedPolicyId == K0.rootPolicy.policyId) with
+    | false =>
+      simp only [Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+    | true =>
+      simp only [beq_iff_eq] at hEq
+      exact False.elim (hMutated hEq)
+
+/-! ## 3. 4-State Horn Filling Semantics (§4) -/
+
+/-- Four-valued epistemic outcome of a horn-filling query (§4):
+    - `ValidChecked`: unique canonical filler verified by the kernel
+    - `AmbiguousMultiFiller`: multiple valid fillers exist; disambiguation required
+    - `ProvenObstruction`: explicit machine-checked non-existence proof
+    - `Unresolved`: bounded search failed to decide; NEVER an obstruction proof. -/
+inductive FourStateHornOutcome where
+  | ValidChecked
+  | AmbiguousMultiFiller
+  | ProvenObstruction
+  | Unresolved
+  deriving DecidableEq, Repr
+
+/-- Operational dispatch action required by a 4-state horn outcome. -/
+inductive HornAction where
+  | commitFiller
+  | requestDisambiguation
+  | recordObstruction
+  | abstainAndRetry
+  deriving DecidableEq, Repr
+
+/-- Deterministic dispatch mapping from 4-state horn outcomes to actions. -/
+def hornOutcomeAction : FourStateHornOutcome → HornAction
+  | .ValidChecked => .commitFiller
+  | .AmbiguousMultiFiller => .requestDisambiguation
+  | .ProvenObstruction => .recordObstruction
+  | .Unresolved => .abstainAndRetry
+
+/-- Whether an outcome supplies a valid proof that no filler exists. -/
+def provesNoFiller : FourStateHornOutcome → Bool
+  | .ProvenObstruction => true
+  | _ => false
+
+/-- Whether an outcome authorizes direct autonomous commitment. -/
+def permitsDirectCommit : FourStateHornOutcome → Bool
+  | .ValidChecked => true
+  | _ => false
+
+/-- Classify the result of a bounded horn-filling search given the number of
+    distinct verified fillers found and whether a formal obstruction proof
+    was emitted. -/
+def classifyHornSearch (verifiedFillersFound : Nat) (hasObstructionProof : Bool) :
+    FourStateHornOutcome :=
+  match verifiedFillersFound with
+  | 0 => if hasObstructionProof then .ProvenObstruction else .Unresolved
+  | 1 => .ValidChecked
+  | _ + 2 => .AmbiguousMultiFiller
+
+/-- **Theorem (Unresolved Is Never an Obstruction):**
+    Failure to find a filler (`Unresolved`) is strictly distinct from
+    `ProvenObstruction`, proves no non-existence claim, and dispatches to
+    `abstainAndRetry`. -/
+theorem unresolved_not_obstruction :
+    FourStateHornOutcome.Unresolved ≠ FourStateHornOutcome.ProvenObstruction ∧
+    provesNoFiller FourStateHornOutcome.Unresolved = false ∧
+    hornOutcomeAction FourStateHornOutcome.Unresolved = HornAction.abstainAndRetry := by
+  refine ⟨?_, rfl, rfl⟩
+  intro h
+  cases h
+
+/-- **Theorem (ValidChecked Is Never an Obstruction):**
+    A verified filler (`ValidChecked`) is distinct from `ProvenObstruction`,
+    does not assert non-existence, and authorizes direct commitment. -/
+theorem valid_checked_not_obstruction :
+    FourStateHornOutcome.ValidChecked ≠ FourStateHornOutcome.ProvenObstruction ∧
+    provesNoFiller FourStateHornOutcome.ValidChecked = false ∧
+    permitsDirectCommit FourStateHornOutcome.ValidChecked = true := by
+  refine ⟨?_, rfl, rfl⟩
+  intro h
+  cases h
+
+/-- **Theorem (Ambiguous Multi-Filler Requires Disambiguation):**
+    `AmbiguousMultiFiller` is distinct from `ValidChecked`, blocks direct
+    autonomous commitment, and dispatches to `requestDisambiguation`. -/
+theorem ambiguous_requires_disambiguation :
+    FourStateHornOutcome.AmbiguousMultiFiller ≠ FourStateHornOutcome.ValidChecked ∧
+    permitsDirectCommit FourStateHornOutcome.AmbiguousMultiFiller = false ∧
+    hornOutcomeAction FourStateHornOutcome.AmbiguousMultiFiller = HornAction.requestDisambiguation := by
+  refine ⟨?_, rfl, rfl⟩
+  intro h
+  cases h
+
+/-- **Theorem (Unproved Empty Search Classifies Strictly as Unresolved):**
+    When bounded search finds 0 fillers without an explicit obstruction proof,
+    it classifies as `Unresolved` and never `ProvenObstruction`. -/
+theorem unproved_empty_search_is_unresolved :
+    classifyHornSearch 0 false = FourStateHornOutcome.Unresolved ∧
+    classifyHornSearch 0 false ≠ FourStateHornOutcome.ProvenObstruction := by
+  refine ⟨rfl, ?_⟩
+  intro h
+  cases h
+
+/-! ## 4. Epistemic Memory (`WitnessedMemory`) Explicit Promotion (§5) -/
+
+/-- Six-tier epistemic provenance lattice for `WitnessedMemory` (§5). -/
+inductive EpistemicStatus where
+  | Learned
+  | Observed
+  | Inferred
+  | Conjecture
+  | Verified
+  | Contradiction
+  deriving DecidableEq, Repr
+
+/-- Explicit promotion certificate binding content, context, dependency
+    lineage, schema version, verifier version, and signature validity. -/
+structure PromotionCertificate where
+  contentHash : Nat
+  contextHash : Nat
+  dependenciesHash : Nat
+  schemaVersion : Nat
+  verifierVersion : Nat
+  signatureValid : Bool
+  deriving DecidableEq, Repr
+
+/-- Witnessed epistemic memory entry carrying provenance metadata, required
+    verifier version, current status, and optional promotion certificate. -/
+structure WitnessedMemory where
+  contentHash : Nat
+  contextHash : Nat
+  dependenciesHash : Nat
+  schemaVersion : Nat
+  requiredVerifierVersion : Nat
+  status : EpistemicStatus
+  certificate : Option PromotionCertificate
+  deriving DecidableEq, Repr
+
+/-- Exact certificate binding predicate checking signature validity and exact
+    equality across content, context, dependencies, schema, and verifier
+    version. -/
+def validCertificateFor (mem : WitnessedMemory) (cert : PromotionCertificate) : Bool :=
+  cert.signatureValid &&
+  (cert.contentHash == mem.contentHash) &&
+  (cert.contextHash == mem.contextHash) &&
+  (cert.dependenciesHash == mem.dependenciesHash) &&
+  (cert.schemaVersion == mem.schemaVersion) &&
+  (cert.verifierVersion == mem.requiredVerifierVersion)
+
+/-- Explicit promotion operator for `WitnessedMemory`:
+    - `Contradiction` entries can never be promoted.
+    - Promotion requires `some cert` satisfying `validCertificateFor mem cert`.
+    - Otherwise the entry remains unchanged (fail-closed). -/
+def promoteMemory (mem : WitnessedMemory) (certOpt : Option PromotionCertificate) :
+    WitnessedMemory :=
+  match mem.status, certOpt with
+  | .Contradiction, _ => mem
+  | _, none => mem
+  | _, some cert =>
+    if validCertificateFor mem cert then
+      { mem with status := .Verified, certificate := some cert }
+    else
+      mem
+
+/-- **Theorem (Conjecture Cannot Self-Promote Without Certificate):**
+    Attempting to promote a `Conjecture` memory entry with `none` preserves
+    its `Conjecture` status and never produces `Verified`. -/
+theorem conjecture_cannot_self_promote_without_certificate
+    (mem : WitnessedMemory) (hConj : mem.status = EpistemicStatus.Conjecture) :
+    (promoteMemory mem none).status = EpistemicStatus.Conjecture ∧
+    (promoteMemory mem none).status ≠ EpistemicStatus.Verified := by
+  have hUnch : promoteMemory mem none = mem := by
+    unfold promoteMemory
+    rw [hConj]
+  rw [hUnch, hConj]
+  refine ⟨rfl, ?_⟩
+  intro h
+  cases h
+
+/-- **Theorem (Invalid Signature Rejected):**
+    A certificate with `signatureValid = false` leaves any memory entry
+    unchanged and cannot promote a non-`Verified` entry to `Verified`. -/
+theorem invalid_signature_rejected
+    (mem : WitnessedMemory) (cert : PromotionCertificate)
+    (hNotVer : mem.status ≠ EpistemicStatus.Verified)
+    (hBadSig : cert.signatureValid = false) :
+    promoteMemory mem (some cert) = mem ∧
+    (promoteMemory mem (some cert)).status ≠ EpistemicStatus.Verified := by
+  have hInvalid : validCertificateFor mem cert = false := by
+    simp only [validCertificateFor, hBadSig, Bool.false_and]
+  have hUnch : promoteMemory mem (some cert) = mem := by
+    unfold promoteMemory
+    cases hSt : mem.status with
+    | Contradiction => rfl
+    | Learned | Observed | Inferred | Conjecture | Verified =>
+      simp only [hInvalid, Bool.false_eq_true, ↓reduceIte]
+  rw [hUnch]
+  exact ⟨rfl, hNotVer⟩
+
+/-- **Theorem (Contradiction Blocks Promotion Unconditionally):**
+    Any memory entry marked `Contradiction` remains `Contradiction` regardless
+    of what certificate is presented, and never attains `Verified`. -/
+theorem contradiction_blocks_promotion
+    (mem : WitnessedMemory) (certOpt : Option PromotionCertificate)
+    (hContra : mem.status = EpistemicStatus.Contradiction) :
+    promoteMemory mem certOpt = mem ∧
+    (promoteMemory mem certOpt).status = EpistemicStatus.Contradiction ∧
+    (promoteMemory mem certOpt).status ≠ EpistemicStatus.Verified := by
+  have hUnch : promoteMemory mem certOpt = mem := by
+    unfold promoteMemory
+    rw [hContra]
+    cases certOpt <;> rfl
+  rw [hUnch, hContra]
+  refine ⟨rfl, rfl, ?_⟩
+  intro h
+  cases h
+
+/-- **Theorem (Valid Certificate Promotes Conjecture to Verified):**
+    When a `Conjecture` memory entry is presented with a certificate satisfying
+    `validCertificateFor`, explicit promotion transitions its status to
+    `Verified` and records the exact certificate. -/
+theorem valid_certificate_promotes_conjecture
+    (mem : WitnessedMemory) (cert : PromotionCertificate)
+    (hConj : mem.status = EpistemicStatus.Conjecture)
+    (hValid : validCertificateFor mem cert = true) :
+    (promoteMemory mem (some cert)).status = EpistemicStatus.Verified ∧
+    (promoteMemory mem (some cert)).certificate = some cert := by
+  simp only [promoteMemory, hConj, hValid, ↓reduceIte, and_self]
+
+/-! ## 5. Meta-Topos & Optometry Lens Functor (§3) -/
+
+/-- Representation functor (epistemic optic) mapping semantic objects `Dom`
+    into a representation carrier `Rep` with a reconstructive `readout`. -/
+structure EpistemicOptic (Dom : Type u) (Rep : Type v) where
+  project : Dom → Rep
+  readout : Rep → Dom
+
+/-- Optometrist adequacy diagnostic over a region `Region : Dom → Prop`:
+    certifies zero semantic distortion (`readout (project x) = x`) on `Region`. -/
+structure OptometristCheck {Dom : Type u} {Rep : Type v}
+    (Region : Dom → Prop) (optic : EpistemicOptic Dom Rep) where
+  adequate : ∀ x, Region x → optic.readout (optic.project x) = x
+
+/-- Optician adapter translating representations from `Rep1` to `Rep2` with a
+    faithful inverse bridge `unadapt (adapt r) = r`. -/
+structure OpticianAdapter (Rep1 : Type u) (Rep2 : Type v) where
+  adapt : Rep1 → Rep2
+  unadapt : Rep2 → Rep1
+  faithful : ∀ r, unadapt (adapt r) = r
+
+/-- Refit an `EpistemicOptic` through an `OpticianAdapter`. -/
+def applyOpticianAdapter {Dom : Type u} {Rep1 : Type v} {Rep2 : Type w}
+    (optic : EpistemicOptic Dom Rep1) (adapter : OpticianAdapter Rep1 Rep2) :
+    EpistemicOptic Dom Rep2 where
+  project := fun x => adapter.adapt (optic.project x)
+  readout := fun r2 => optic.readout (adapter.unadapt r2)
+
+/-- **Theorem (Optician Adapter Preserves Optometrist Adequacy):**
+    Refitting a locally adequate epistemic optic through a faithful
+    `OpticianAdapter` preserves exact adequacy across the same region. -/
+theorem optician_adapter_preserves_adequacy
+    {Dom : Type u} {Rep1 : Type v} {Rep2 : Type w}
+    {Region : Dom → Prop}
+    (optic : EpistemicOptic Dom Rep1)
+    (adapter : OpticianAdapter Rep1 Rep2)
+    (chk : OptometristCheck Region optic) :
+    ∀ x, Region x →
+      (applyOpticianAdapter optic adapter).readout
+        ((applyOpticianAdapter optic adapter).project x) = x := by
+  intro x hx
+  simp only [applyOpticianAdapter, adapter.faithful]
+  exact chk.adequate x hx
+
+/-- Glue two local epistemic optics across a 2-chart cover `(U1, U2)` indexed
+    by chart selector `inU1 : Dom → Bool`, preserving chart provenance in
+    `Bool × Rep`. -/
+def glueLocalOptics {Dom : Type u} {Rep : Type v}
+    (inU1 : Dom → Bool)
+    (optic1 optic2 : EpistemicOptic Dom Rep) :
+    EpistemicOptic Dom (Bool × Rep) where
+  project := fun x =>
+    if inU1 x then (true, optic1.project x) else (false, optic2.project x)
+  readout := fun tagged =>
+    if tagged.1 then optic1.readout tagged.2 else optic2.readout tagged.2
+
+/-- **Theorem (Glued Local Optics Preserve Adequacy):**
+    If local optics `optic1` and `optic2` pass optometrist adequacy checks on
+    charts `U1` and `U2` covering `Dom` via `inU1`, then their glued global
+    optic `glueLocalOptics inU1 optic1 optic2` is globally adequate on every
+    `x : Dom`. -/
+theorem glued_local_optics_preserve_adequacy
+    {Dom : Type u} {Rep : Type v}
+    (U1 U2 : Dom → Prop) (inU1 : Dom → Bool)
+    (optic1 optic2 : EpistemicOptic Dom Rep)
+    (hCover1 : ∀ x, inU1 x = true → U1 x)
+    (hCover2 : ∀ x, inU1 x = false → U2 x)
+    (chk1 : OptometristCheck U1 optic1)
+    (chk2 : OptometristCheck U2 optic2) :
+    ∀ x : Dom,
+      (glueLocalOptics inU1 optic1 optic2).readout
+        ((glueLocalOptics inU1 optic1 optic2).project x) = x := by
+  intro x
+  cases h : inU1 x with
+  | true =>
+    simp only [glueLocalOptics, h, ↓reduceIte]
+    exact chk1.adequate x (hCover1 x h)
+  | false =>
+    simp only [glueLocalOptics, h, Bool.false_eq_true, ↓reduceIte]
+    exact chk2.adequate x (hCover2 x h)
+
+/-! ## 6. Non-Vacuous Concrete Level III End-to-End Witness -/
+
+/-- Concrete state for non-vacuity witnessing of `CertifiedTransition` lineages. -/
+structure ConcreteEvoState where
+  capability : Int
+  drift : Int
+  policyId : Nat
+  deriving DecidableEq, Repr
+
+/-- Concrete safety invariant: bounded drift and pinned root policy `96369`. -/
+def ConcreteSafe (s : ConcreteEvoState) : Prop :=
+  s.drift ≤ 50 ∧ s.policyId = 96369
+
+/-- Concrete certified evolutionary step adding `+10` capability while keeping
+    drift bounded and root policy pinned. -/
+def concreteImproveStep : CertifiedTransition ConcreteEvoState ConcreteSafe where
+  step := fun s => { s with capability := s.capability + 10 }
+  preserves := fun _ hs => hs
+
+/-- Concrete certified evolutionary step tightening drift to `12` and adding
+    `+15` capability. -/
+def concreteTightenStep : CertifiedTransition ConcreteEvoState ConcreteSafe where
+  step := fun s => { capability := s.capability + 15, drift := 12, policyId := s.policyId }
+  preserves := fun _ hs => ⟨by dsimp only; omega, hs.2⟩
+
+/-- Concrete affine epistemic optic `x ↦ x + 5` on chart `U1` (`x < 0`). -/
+def concreteOpticNeg : EpistemicOptic Int Int where
+  project := fun x => x + 5
+  readout := fun r => r - 5
+
+/-- Concrete affine epistemic optic `x ↦ x - 9` on chart `U2` (`x ≥ 0`). -/
+def concreteOpticNonNeg : EpistemicOptic Int Int where
+  project := fun x => x - 9
+  readout := fun r => r + 9
+
+/-- Concrete optician adapter shifting representations by `+11`. -/
+def concreteAdapterShift : OpticianAdapter Int Int where
+  adapt := fun r => r + 11
+  unadapt := fun r => r - 11
+  faithful := fun r => by dsimp only; omega
+
+/-- **Theorem (Concrete Non-Vacuous Level III Certified Evolution Witness):**
+    Simultaneously exhibits concrete witnesses across all five Level III
+    pillars:
+    1. A 2-step `CertifiedTransition` lineage advancing capability `100 → 125`
+       while preserving `ConcreteSafe`.
+    2. A `HardGateBundle` rejecting a single violated invariant despite
+       `qualityScore = 999999` and `efficiencyScore = 999999`.
+    3. A `RootKernel` blocking an untrusted policy mutation (`99999 ≠ 96369`).
+    4. A 4-state horn search classifying 0 unproved fillers as `Unresolved`
+       and 2 fillers as `AmbiguousMultiFiller`.
+    5. Explicit `WitnessedMemory` promotion succeeding with a valid bound
+       certificate and failing closed without a certificate or on
+       `Contradiction`.
+    6. Glued 2-chart `EpistemicOptic` + `OpticianAdapter` exactly recovering
+       both negative (`-7`) and non-negative (`42`) points. -/
+theorem certified_evolution_concrete_witness :
+    let s0 : ConcreteEvoState := ⟨100, 20, 96369⟩
+    let sFinal := applyLineage [concreteImproveStep, concreteTightenStep] s0
+    let badBundle : HardGateBundle := ⟨[true, false, true], 999999, 999999⟩
+    let K0 : RootKernel ConcreteEvoState :=
+      ⟨7001, ⟨96369, ConcreteSafe⟩⟩
+    let mutReq : VerifierUpgradeRequest ConcreteEvoState :=
+      ⟨⟨2, 99999, fun _ => .allow⟩, true, 7001, true⟩
+    let memConj : WitnessedMemory :=
+      ⟨101, 202, 303, 1, 8, .Conjecture, none⟩
+    let goodCert : PromotionCertificate :=
+      ⟨101, 202, 303, 1, 8, true⟩
+    let memContra : WitnessedMemory :=
+      ⟨101, 202, 303, 1, 8, .Contradiction, none⟩
+    let glued :=
+      glueLocalOptics (fun x => decide (x < 0))
+        (applyOpticianAdapter concreteOpticNeg concreteAdapterShift)
+        (applyOpticianAdapter concreteOpticNonNeg concreteAdapterShift)
+    sFinal.capability = 125 ∧
+    ConcreteSafe sFinal ∧
+    evaluateHardGates badBundle = false ∧
+    admitVerifierUpgrade K0 mutReq = Verdict.reject ∧
+    classifyHornSearch 0 false = FourStateHornOutcome.Unresolved ∧
+    classifyHornSearch 2 false = FourStateHornOutcome.AmbiguousMultiFiller ∧
+    (promoteMemory memConj none).status = EpistemicStatus.Conjecture ∧
+    (promoteMemory memConj (some goodCert)).status = EpistemicStatus.Verified ∧
+    (promoteMemory memContra (some goodCert)).status = EpistemicStatus.Contradiction ∧
+    glued.readout (glued.project (-7)) = -7 ∧
+    glued.readout (glued.project 42) = 42 := by
+  refine ⟨rfl, ⟨by decide, rfl⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+end Satori.CertifiedEvolution

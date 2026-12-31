@@ -105,5 +105,6 @@ lean_lib Satori where
     `Satori.NetworkEvolution,
     `Satori.CategoryTopology,
     `Satori.HypergeometricCSG,
-    `Satori.ArtificialSociety
+    `Satori.ArtificialSociety,
+    `Satori.CertifiedEvolution
   ]
