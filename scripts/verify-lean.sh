@@ -29,7 +29,7 @@ fi
 # 2. Build all Satori modules
 (cd "$LEAN_DIR" && "$LAKE_BIN" build Satori)
 
-# 3. Kernel axiom audit across all 36 Satori theorems
+# 3. Kernel axiom audit across all 59 Satori theorems
 echo
 echo "=== Kernel #print axioms Audit ==="
 AUDIT_OUT="$(cd "$LEAN_DIR" && "$LAKE_BIN" env "$LEAN_BIN" --stdin <<'EOF'
@@ -38,6 +38,8 @@ import Satori.CayleyDickson
 import Satori.HornDescent
 import Satori.NetworkEvolution
 import Satori.CategoryTopology
+import Satori.HypergeometricCSG
+import Satori.ArtificialSociety
 
 #print axioms Satori.WitnessEncoding.witnessed_encoding_injective
 #print axioms Satori.WitnessEncoding.witness_retraction
@@ -79,6 +81,31 @@ import Satori.CategoryTopology
 #print axioms Satori.CategoryTopology.witt_isotropic_null_vector_exists
 #print axioms Satori.CategoryTopology.split_polarization_identity
 #print axioms Satori.CategoryTopology.witt_null_cone_characterization
+
+#print axioms Satori.HypergeometricCSG.csg_union_comm
+#print axioms Satori.HypergeometricCSG.csg_union_assoc
+#print axioms Satori.HypergeometricCSG.csg_union_idem
+#print axioms Satori.HypergeometricCSG.csg_intersect_comm
+#print axioms Satori.HypergeometricCSG.csg_intersect_assoc
+#print axioms Satori.HypergeometricCSG.csg_demorgan_union
+#print axioms Satori.HypergeometricCSG.csg_demorgan_intersect
+#print axioms Satori.HypergeometricCSG.csg_union_preserves_membership
+#print axioms Satori.HypergeometricCSG.csg_intersect_exact_overlap
+#print axioms Satori.HypergeometricCSG.csg_diff_exact_membership
+#print axioms Satori.HypergeometricCSG.csg_conformal_ball_membership
+#print axioms Satori.HypergeometricCSG.csg_conformal_two_ball_union_witness
+
+#print axioms Satori.ArtificialSociety.epistemic_inhabitation_back_translation
+#print axioms Satori.ArtificialSociety.epistemic_lens_comp_sound
+#print axioms Satori.ArtificialSociety.epistemic_lens_roundtrip_validity
+#print axioms Satori.ArtificialSociety.society_compose_preserves_individual
+#print axioms Satori.ArtificialSociety.formalist_cannot_derive_R
+#print axioms Satori.ArtificialSociety.geometer_cannot_derive_R
+#print axioms Satori.ArtificialSociety.emergent_collective_epistemology
+#print axioms Satori.ArtificialSociety.bootstrap_state_induction
+#print axioms Satori.ArtificialSociety.stratified_bootstrap_soundness
+#print axioms Satori.ArtificialSociety.bootstrap_locked_without_key
+#print axioms Satori.ArtificialSociety.bootstrap_concrete_packet_witness
 EOF
 )"
 
@@ -93,8 +120,8 @@ if printf '%s\n' "$AX_LINES" | grep -E 'sorryAx|ofReduceBool|trustCompiler|Class
 fi
 
 COUNT="$(printf '%s\n' "$AX_LINES" | wc -l | tr -d ' ')"
-if [[ "$COUNT" -ne 36 ]]; then
-  echo "FAIL: expected 36 audited Satori theorems, got $COUNT" >&2
+if [[ "$COUNT" -ne 59 ]]; then
+  echo "FAIL: expected 59 audited Satori theorems, got $COUNT" >&2
   exit 1
 fi
 

@@ -1,15 +1,15 @@
 {
-  "receipt_id": "satori-z3-verification-2026-12-31-phase2",
+  "receipt_id": "satori-z3-verification-2026-12-31-phase3-storms",
   "prover": "z3",
   "binary": "z3",
   "version": "Z3 version 5.5.0 - 64 bit",
   "command": "./scripts/verify-z3.sh",
-  "timestamp_utc": "2026-12-31T21:44:37Z",
+  "timestamp_utc": "2026-12-31T22:08:35Z",
   "exit_code": 0,
   "status": "z3-5.5.0-verified",
   "summary": {
-    "files_checked": 7,
-    "obligations_checked": 29,
+    "files_checked": 9,
+    "obligations_checked": 40,
     "failures": 0
   },
   "artifacts": [
@@ -82,6 +82,29 @@
         {"name": "CHECK_4_TWISTED_BUNDLE_LOCAL_SECTIONS_EXIST_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "sPlus=hemisec(1,1,1), sMinus=hemisec(1,1,1)"},
         {"name": "CHECK_5_TWISTED_BUNDLE_GLOBAL_SECTION_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
         {"name": "CHECK_6_WITT_ISOTROPIC_NULL_BASIS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "nPlus=(1,1), nMinus=(1,-1), Q(n+)=0, Q(n-)=0, B(n+,n-)=2"}
+      ]
+    },
+    {
+      "path": "satori/geometry/conformal/hypergeometric_csg_sdf.smt2",
+      "sha256": "9cd3ebcefc13733ff657e633e81c7e69e113fdedfdae91fbb11c46faa056a20a",
+      "checks": [
+        {"name": "CHECK_1_CSG_ALGEBRA_LAWS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_2_CSG_UNION_MEMBERSHIP_PRESERVATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_CSG_INTERSECT_AND_DIFF_MEMBERSHIP_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_4_CONFORMAL_BALL_CONTAINMENT_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_5_TWO_BALL_LEXICON_UNION_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "pA=(1,0): fA=-3, fB=21, union=-3; pB=(5,0): fA=21, fB=-3, union=-3; pOut=(3,0): fA=5, fB=5, union=5"}
+      ]
+    },
+    {
+      "path": "satori/intelligence/evolution/epistemic_inhabitation_and_society.smt2",
+      "sha256": "d58af10ef19aa5ae258952fa43032719d69442bc4ac5f42846d3fb05d12d84dc",
+      "checks": [
+        {"name": "CHECK_1_EPISTEMIC_INHABITATION_BACK_TRANSLATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_2_SEPARATE_AGENTS_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_COLLECTIVE_SOCIETY_EMERGENCE_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "step0=P, step1=Q, step2=R"},
+        {"name": "CHECK_4_STRATIFIED_BOOTSTRAP_SOUNDNESS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_5_STRATIFIED_BOOTSTRAP_FAIL_CLOSED_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_6_STRATIFIED_BOOTSTRAP_CONCRETE_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "st1=some 23, st2=some 50, out3=some 38, broken_out2=none, broken_out3=none"}
       ]
     }
   ]

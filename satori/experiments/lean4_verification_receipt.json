@@ -1,19 +1,19 @@
 {
-  "receipt_id": "satori-lean4-verification-2026-12-31-phase2",
+  "receipt_id": "satori-lean4-verification-2026-12-31-phase3-storms",
   "prover": "lean4",
   "binary": "lean",
   "lake_binary": "lake",
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
   "command": "./scripts/verify-lean.sh",
-  "timestamp_utc": "2026-12-31T21:44:37Z",
+  "timestamp_utc": "2026-12-31T22:08:35Z",
   "exit_code": 0,
   "status": "lean4-4.14.0-verified",
   "summary": {
-    "modules_built": 5,
-    "theorems_verified": 36,
-    "corpus_theorems_queried": 308,
-    "corpus_proved_outright": 308,
+    "modules_built": 7,
+    "theorems_verified": 59,
+    "corpus_theorems_queried": 331,
+    "corpus_proved_outright": 331,
     "corpus_resting_on_axioms": 0,
     "sorry_count": 0,
     "custom_axiom_count": 0,
@@ -87,6 +87,41 @@
         {"name": "Satori.CategoryTopology.witt_isotropic_null_vector_exists", "axioms": []},
         {"name": "Satori.CategoryTopology.split_polarization_identity", "axioms": ["propext", "Quot.sound"]},
         {"name": "Satori.CategoryTopology.witt_null_cone_characterization", "axioms": ["propext", "Quot.sound"]}
+      ]
+    },
+    {
+      "path": "lean/Satori/HypergeometricCSG.lean",
+      "sha256": "d8162eedfe14855fc795a9ef545a9bb8e08330c3f394048e1a18eb6d96d2ec62",
+      "theorems": [
+        {"name": "Satori.HypergeometricCSG.csg_union_comm", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_union_assoc", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_union_idem", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_intersect_comm", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_intersect_assoc", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_demorgan_union", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_demorgan_intersect", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_union_preserves_membership", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_intersect_exact_overlap", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_diff_exact_membership", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_conformal_ball_membership", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HypergeometricCSG.csg_conformal_two_ball_union_witness", "axioms": []}
+      ]
+    },
+    {
+      "path": "lean/Satori/ArtificialSociety.lean",
+      "sha256": "94006c0dd7e6766fb1818c4dfece655afc8c5152bd55c7125332da2710a26ed7",
+      "theorems": [
+        {"name": "Satori.ArtificialSociety.epistemic_inhabitation_back_translation", "axioms": []},
+        {"name": "Satori.ArtificialSociety.epistemic_lens_comp_sound", "axioms": []},
+        {"name": "Satori.ArtificialSociety.epistemic_lens_roundtrip_validity", "axioms": []},
+        {"name": "Satori.ArtificialSociety.society_compose_preserves_individual", "axioms": ["propext"]},
+        {"name": "Satori.ArtificialSociety.formalist_cannot_derive_R", "axioms": ["propext"]},
+        {"name": "Satori.ArtificialSociety.geometer_cannot_derive_R", "axioms": ["propext"]},
+        {"name": "Satori.ArtificialSociety.emergent_collective_epistemology", "axioms": ["propext"]},
+        {"name": "Satori.ArtificialSociety.bootstrap_state_induction", "axioms": ["propext"]},
+        {"name": "Satori.ArtificialSociety.stratified_bootstrap_soundness", "axioms": ["propext"]},
+        {"name": "Satori.ArtificialSociety.bootstrap_locked_without_key", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.ArtificialSociety.bootstrap_concrete_packet_witness", "axioms": []}
       ]
     }
   ]

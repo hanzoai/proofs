@@ -1,7 +1,7 @@
 # Zen 8 / Satori — Formal Proofs Workspace (`proofs.hanzo.ai`)
 
-Canonical formalization workspace implementing **Phase I–II** of the
-Zen 8 / Satori Collective Recursive Intelligence Research Program.
+Canonical formalization workspace implementing **Phase I–III** of the
+Zen 8 / Satori Collective Recursive Intelligence & Mathematical Storms Research Program.
 
 ## Epistemic Discipline
 

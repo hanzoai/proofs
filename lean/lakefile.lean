@@ -103,5 +103,7 @@ lean_lib Satori where
     `Satori.CayleyDickson,
     `Satori.HornDescent,
     `Satori.NetworkEvolution,
-    `Satori.CategoryTopology
+    `Satori.CategoryTopology,
+    `Satori.HypergeometricCSG,
+    `Satori.ArtificialSociety
   ]
