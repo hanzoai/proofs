@@ -94,3 +94,12 @@ lean_lib CRDT where
     `CRDT.Commutativity,
     `CRDT.Anchor
   ]
+
+@[default_target]
+lean_lib Satori where
+  srcDir := "."
+  roots := #[
+    `Satori.WitnessEncoding,
+    `Satori.CayleyDickson,
+    `Satori.HornDescent
+  ]

@@ -1,0 +1,103 @@
+id: semantic-reconstruction-001
+title: Witness-Augmented Semantic Reconstruction 2-Horn & 3-Cube Lifting Problem
+version: "0.1.0"
+status: partially_verified
+created: "2026-12-31"
+program: zen8-satori
+spec_sections:
+  - "§4 Witness-Augmented Encoding"
+  - "§6 Horn-Filling Problem"
+  - "§8 Mathematical Obstructions"
+  - "§14 Collective Horn Registry"
+
+source_universe:
+  name: FiniteSemanticLexicon
+  symbol: L_4
+  representation: "4-dimensional rational semantic vectors Q^4 (abstractly Lexicon in Cubical Agda)"
+
+target_universe:
+  name: ProjectedGeometricPlusResidualFiber
+  symbol: G_2 x W_2
+  representation: "2D geometric projection E(x) = (x0+x1, x2+x3) paired with off-shell residual witness W(x) = (x0-x1, x2-x3)"
+
+horn:
+  dimension: 2
+  higher_coherence_dimension: 3
+  missing_face: 1
+  simplex_notation: "Lambda^2_1 -> X (with higher 3-cube open box Horn3)"
+  preserve_full_residuals: true
+  cubical_boundary_artifact: satori/horns/definitions/SemanticReconstruction001.agda
+
+research_questions:
+  existence:
+    status: verified_finite_and_abstract
+    evidence:
+      - lean/Satori/HornDescent.lean#constructive_horn_filler
+      - satori/horns/fillers/finite_horn_filler_and_obstruction.smt2#CHECK_1
+  constructivity:
+    status: verified_explicit_witness
+    evidence:
+      - lean/Satori/HornDescent.lean#composeEdge
+      - satori/horns/definitions/SemanticReconstruction001.agda#canonical-filler2
+  coherence:
+    status: verified_dim2_specified_dim3
+    evidence:
+      - lean/Satori/HornDescent.lean#horn_filler_unique
+      - satori/horns/definitions/SemanticReconstruction001.agda#Filler3
+  tractability:
+    status: open_research_obligation
+    notes: "O(d) closed-form for linear fibers; general nonlinear CGA/Cayley-Dickson complexity remains open."
+  boundedness:
+    status: bounded_linear_witness
+    notes: "Linear witness doubles coordinate dimensionality (2d -> 2d); nonlinear residual compression bounds open."
+  semantic_fidelity:
+    status: verified_exact_retraction
+    evidence:
+      - lean/Satori/WitnessEncoding.lean#witness_retraction
+      - satori/horns/fillers/finite_horn_filler_and_obstruction.smt2#CHECK_3
+
+obstructions_cataloged:
+  - id: obs-lossy-non-injectivity
+    kind: non_injectivity
+    statement: "Discarding residual witness W(x) prevents any decoder D0 : Q^2 -> Q^4 from inverting E."
+    verified_by:
+      - lean/Satori/WitnessEncoding.lean#lossy_non_injectivity_obstruction
+      - satori/witnesses/reconstruction/witness_retraction.smt2#CHECK_4
+  - id: obs-incompatible-semantic-constraint
+    kind: incompatible_semantic_constraints
+    statement: "Geometric boundary forcing delta02.u0 = 4 is unsatisfiable under policy constraint delta02.u0 <= 2."
+    verified_by:
+      - lean/Satori/HornDescent.lean#incompatible_constraint_obstruction
+      - satori/horns/fillers/finite_horn_filler_and_obstruction.smt2#CHECK_4
+
+objectives:
+  maximize:
+    - semantic_fidelity
+    - verified_reconstruction_coverage
+    - witness_completeness
+    - compositional_coherence
+  minimize:
+    - unresolved_proof_obligations
+    - unaccounted_information_loss
+  hard_constraints:
+    - preserve_full_residuals
+    - verifier_immutability_separation
+
+provers:
+  primary:
+    name: cubical-agda
+    artifact: satori/horns/definitions/SemanticReconstruction001.agda
+    checker_status: cubical-agda-ci-pending
+  independent_reviews:
+    - name: lean4
+      artifact: lean/Satori/HornDescent.lean
+      checker_version: "Lean 4.14.0"
+      checker_status: lean4-4.14.0-verified
+    - name: z3
+      artifact: satori/horns/fillers/finite_horn_filler_and_obstruction.smt2
+      checker_version: "Z3 5.5.0"
+      checker_status: z3-5.5.0-verified
+
+linked_receipts:
+  - satori/experiments/z3_verification_receipt.json
+  - satori/experiments/lean4_verification_receipt.json

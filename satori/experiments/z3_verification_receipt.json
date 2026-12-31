@@ -1,0 +1,66 @@
+{
+  "receipt_id": "satori-z3-verification-2026-12-31",
+  "prover": "z3",
+  "binary": "/opt/homebrew/bin/z3",
+  "version": "Z3 version 5.5.0 - 64 bit",
+  "command": "./scripts/verify-z3.sh",
+  "timestamp_utc": "2026-12-31T21:05:00Z",
+  "exit_code": 0,
+  "status": "z3-5.5.0-verified",
+  "summary": {
+    "files_checked": 5,
+    "obligations_checked": 19,
+    "failures": 0
+  },
+  "artifacts": [
+    {
+      "path": "satori/witnesses/reconstruction/witness_retraction.smt2",
+      "sha256": "f0b62601ed5f423b2703577272b8f111d48142ced73a833f3f7496a577c86a7c",
+      "checks": [
+        {"name": "CHECK_1_EXACT_RETRACTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_2_AUGMENTED_INJECTIVITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_LOSSY_NON_INJECTIVITY_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "x=(1,0,0,0), y=(0,1,0,0), encode=(1,0), witness_x=(1,0), witness_y=(-1,0)"},
+        {"name": "CHECK_4_LOSSY_RETRACTION_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+      ]
+    },
+    {
+      "path": "satori/geometry/cayley-dickson/sedenion_zero_divisor.smt2",
+      "sha256": "f4b8c7286659fade6be58df690962192bac36e127cd2f6f9f2a295e48435e76b",
+      "checks": [
+        {"name": "CHECK_1_OCTONION_NON_ASSOCIATIVITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_2_SEDENION_CANONICAL_ZERO_DIVISOR_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_SEDENION_ZERO_DIVISOR_SYNTHESIS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "p=1, q=-1, r=-1, t=-1, norm2(a)=2, norm2(b)=2"},
+        {"name": "CHECK_4_QUATERNION_NONCOMM_AND_ASSOC_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+      ]
+    },
+    {
+      "path": "satori/horns/fillers/finite_horn_filler_and_obstruction.smt2",
+      "sha256": "7a755dd3065530e6cc320004f8c91b1500348f0637e1df0886b4af11dce34b8f",
+      "checks": [
+        {"name": "CHECK_1_CONSTRUCTIVE_HORN_FILLER_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "f02=(delta=(4,0), res=(2,6))"},
+        {"name": "CHECK_2_FILLER_UNIQUENESS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_UNIVERSAL_SEMANTIC_FIDELITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_4_INCOMPATIBLE_CONSTRAINT_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+      ]
+    },
+    {
+      "path": "satori/witnesses/transport/federated_descent_gluing.smt2",
+      "sha256": "5585be765052cfe85045d2766418bec387534bd2ed57adf8069541a29e3d7b37",
+      "checks": [
+        {"name": "CHECK_1_CONSTRUCTIVE_SHEAF_GLUING_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "G=((3,-1),(5,1),(7,2),(9,-3))"},
+        {"name": "CHECK_2_SHEAF_LOCALITY_UNIQUENESS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_UNIVERSAL_DESCENT_GLUING_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_4_OVERLAP_MISMATCH_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+      ]
+    },
+    {
+      "path": "satori/safety/transitions/invariant_preservation.smt2",
+      "sha256": "72e86ddc9cfe6229d57d9dba3a7fad8875ab3ce5603bb52c99e7b1e69aef41cc",
+      "checks": [
+        {"name": "CHECK_1_INDUCTIVE_INVARIANT_PRESERVATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_2_ANTI_SELF_RELAXATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_NON_VACUOUS_CAPABILITY_IMPROVEMENT_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "capability 100->101, drift=0, witness_valid=true, verifier_root=96369, human_authorized=false"}
+      ]
+    }
+  ]
+}

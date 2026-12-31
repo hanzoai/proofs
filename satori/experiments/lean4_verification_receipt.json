@@ -1,0 +1,58 @@
+{
+  "receipt_id": "satori-lean4-verification-2026-12-31",
+  "prover": "lean4",
+  "binary": "/Users/z/.elan/bin/lean",
+  "lake_binary": "/Users/z/.elan/bin/lake",
+  "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
+  "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
+  "command": "./scripts/verify-lean.sh",
+  "timestamp_utc": "2026-12-31T21:10:00Z",
+  "exit_code": 0,
+  "status": "lean4-4.14.0-verified",
+  "summary": {
+    "modules_built": 3,
+    "theorems_verified": 19,
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "ambient_axioms_allowed": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "artifacts": [
+    {
+      "path": "lean/Satori/WitnessEncoding.lean",
+      "sha256": "4d1736ee73c7148dbf2295308ec63c559adf8a0137a1531679d20c6c76b206d5",
+      "theorems": [
+        {"name": "Satori.WitnessEncoding.witnessed_encoding_injective", "axioms": []},
+        {"name": "Satori.WitnessEncoding.witness_retraction", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+        {"name": "Satori.WitnessEncoding.lossy_non_injectivity_obstruction", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+        {"name": "Satori.WitnessEncoding.admissible_preserves_invariant", "axioms": ["propext"]},
+        {"name": "Satori.WitnessEncoding.conditional_invariant_preservation", "axioms": ["propext"]},
+        {"name": "Satori.WitnessEncoding.verifier_immutability_separation", "axioms": ["propext"]},
+        {"name": "Satori.WitnessEncoding.anti_self_relaxation", "axioms": ["propext"]}
+      ]
+    },
+    {
+      "path": "lean/Satori/CayleyDickson.lean",
+      "sha256": "3b54b8f76947a9654ab1c0ccb3876dd42d0495825f54dd3d8e848cc62a9946f9",
+      "theorems": [
+        {"name": "Satori.CayleyDickson.quat_mul_assoc", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.CayleyDickson.quat_non_commutative", "axioms": []},
+        {"name": "Satori.CayleyDickson.oct_not_associative", "axioms": []},
+        {"name": "Satori.CayleyDickson.sedenion_zero_divisor_explicit", "axioms": []},
+        {"name": "Satori.CayleyDickson.sedenion_zero_divisor_obstruction", "axioms": []},
+        {"name": "Satori.CayleyDickson.sedenion_norm_not_multiplicative", "axioms": []}
+      ]
+    },
+    {
+      "path": "lean/Satori/HornDescent.lean",
+      "sha256": "861ec5dddcb2db6bdc8b95b2ecbbaa704d1dc3ff8ffc5d725b9dbecdc72b8b80",
+      "theorems": [
+        {"name": "Satori.HornDescent.constructive_horn_filler", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+        {"name": "Satori.HornDescent.horn_filler_unique", "axioms": ["propext"]},
+        {"name": "Satori.HornDescent.incompatible_constraint_obstruction", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+        {"name": "Satori.HornDescent.sheaf_locality", "axioms": ["propext"]},
+        {"name": "Satori.HornDescent.sheaf_gluing_existence", "axioms": ["propext"]},
+        {"name": "Satori.HornDescent.descent_overlap_obstruction", "axioms": ["propext", "Classical.choice", "Quot.sound"]}
+      ]
+    }
+  ]
+}
