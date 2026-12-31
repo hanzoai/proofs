@@ -64,9 +64,12 @@ export interface SatoriSuiteConfig {
   leanModules: number
   leanTheorems: number
   z3Version: string
+  z3Files: number
   z3Obligations: number
   agdaModules: number
   graphNodes: number
+  zipSpecs: string[]
+  hipSpecs: string[]
   specs: string[]
   graphUrl: string
   satoriDirUrl: string
@@ -106,15 +109,36 @@ export const siteConfig: SiteConfig = {
   satoriSuite: {
     title: 'Satori Formal Verification Suite',
     subtitle:
-      'Cayley-Dickson zero-divisor obstructions, Cl(4,1) Witt null cones, witness-augmented retraction D(E(x), W(x)) = x, simplicial 2-horn sheaf descent, and natural-transformation substrate evolution.',
+      'Cayley-Dickson zero-divisor obstructions, Cl(4,1) Witt null cones and conformal CSG signed distance fields, witness-augmented retraction D(E(x), W(x)) = x, simplicial 2-horn sheaf descent, epistemic lenses & artificial society, stratified symbolic packets, and natural-transformation substrate evolution.',
     leanVersion: '4.14.0',
-    leanModules: 5,
-    leanTheorems: 36,
+    leanModules: 7,
+    leanTheorems: 59,
     z3Version: '5.5.0',
-    z3Obligations: 29,
+    z3Files: 9,
+    z3Obligations: 40,
     agdaModules: 3,
-    graphNodes: 60,
-    specs: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    graphNodes: 80,
+    zipSpecs: [
+      'ZIP-0903',
+      'ZIP-0904',
+      'ZIP-0905',
+      'ZIP-0906',
+      'ZIP-0907',
+      'ZIP-0908',
+      'ZIP-0909',
+    ],
+    hipSpecs: ['HIP-1518', 'HIP-1519'],
+    specs: [
+      'ZIP-0903',
+      'ZIP-0904',
+      'ZIP-0905',
+      'ZIP-0906',
+      'ZIP-0907',
+      'ZIP-0908',
+      'ZIP-0909',
+      'HIP-1518',
+      'HIP-1519',
+    ],
     graphUrl: `${corpus.repository}/blob/main/graph/dependency-graph.json`,
     satoriDirUrl: `${corpus.repository}/tree/main/satori`,
     witnessPath: '/witness',

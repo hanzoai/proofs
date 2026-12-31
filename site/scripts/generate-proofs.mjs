@@ -370,7 +370,7 @@ const MODULE_METADATA = {
     title: 'Satori Witness-Augmented Encoding & Invariant Safety',
     subtitle: 'Fibered Retraction D(E(x), W(x)) = x, Lossy Obstruction & Anti-Self-Relaxation',
     category: 'Satori & Hypergeometry',
-    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    hips: ['ZIP-0903', 'ZIP-0905', 'HIP-1518', 'HIP-1519'],
     tags: ['Satori', 'Witness Encoding', 'Retraction', 'Safety'],
     abstract:
       'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of augmented injectivity, exact constructive witness retraction, lossy non-injectivity obstruction without off-shell residuals, conditional invariant preservation, verifier immutability separation, and non-vacuous capability improvement.',
@@ -379,7 +379,7 @@ const MODULE_METADATA = {
     title: 'Cayley–Dickson Tower & Sedenion Zero-Divisor Obstruction',
     subtitle: 'Exact Doubling Z -> C -> H -> O -> S, Non-Associativity & Zero Divisors',
     category: 'Satori & Hypergeometry',
-    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    hips: ['ZIP-0903', 'ZIP-0905', 'HIP-1518', 'HIP-1519'],
     tags: ['Cayley-Dickson', 'Octonions', 'Sedenions', 'Zero Divisors'],
     abstract:
       'Machine-checked recursive Cayley-Dickson doubling tower over integers proving universal quaternion associativity, quaternion non-commutativity, octonion non-associativity, explicit sedenion zero divisor (e3 + e10) * (e6 - e15) = 0, and failure of norm multiplicativity at dimension 16.',
@@ -388,7 +388,7 @@ const MODULE_METADATA = {
     title: 'Simplicial 2-Horn Fillers & Federated Sheaf Descent',
     subtitle: 'Constructive Lambda^2_1 Fillers, Overlap Gluing & Incompatible-Constraint Obstruction',
     category: 'Satori & Hypergeometry',
-    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    hips: ['ZIP-0903', 'ZIP-0906', 'HIP-1518', 'HIP-1519'],
     tags: ['Horn Filling', 'Sheaf Descent', 'Cocycle', 'Satori'],
     abstract:
       'Proves constructive 2-simplex horn filling by witness-carrying cocycle composition, filler uniqueness, universal semantic fidelity across composed morphisms, incompatible-constraint obstructions, and collective sheaf-like descent gluing over overlapping federated covers.',
@@ -397,7 +397,7 @@ const MODULE_METADATA = {
     title: 'Natural-Transformation Network Substrate Co-Evolution',
     subtitle: 'Zero-Loss Live Representation Upgrades v1 -> v2 -> v3 & Heterogeneous Interop',
     category: 'Satori & Hypergeometry',
-    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    hips: ['ZIP-0903', 'ZIP-0909', 'HIP-1518', 'HIP-1519'],
     tags: ['Natural Transformation', 'Substrate Evolution', 'Functoriality', 'Satori'],
     abstract:
       'Proves zero-loss live representation substrate upgrades via certified natural-transformation migrations D2 o eta = D1, functorial composition across arbitrary version chains, heterogeneous multi-version node interoperability, and uncertified lossy downgrade corruption.',
@@ -406,10 +406,28 @@ const MODULE_METADATA = {
     title: 'Pushout Knowledge Editing, Hopf Twisted Cocycles & Witt Null Cone',
     subtitle: 'Universal Pushout Merges, Global Section Obstruction & Split-Signature Isotropic Basis',
     category: 'Satori & Hypergeometry',
-    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    hips: ['ZIP-0903', 'ZIP-0906', 'HIP-1518', 'HIP-1519'],
     tags: ['Pushout', 'Hopf Cocycle', 'Witt Null Cone', 'Cl(4,1)'],
     abstract:
       'Proves the universal property and conflict obstruction for pushout knowledge editing over partial semantic lexicons, Hopf twisted-cocycle local-section existence vs global-section obstruction, and split-signature Witt isotropic null-cone degeneracy in Conformal Geometric Algebra.',
+  },
+  'Satori/HypergeometricCSG.lean': {
+    title: 'Hypergeometric Conformal CSG & Signed Distance Field Lexicons',
+    subtitle: 'Exact SDF CSG Lattice, De Morgan Laws, Lexicon Unioning & Cl(n+1,1) Conformal Balls',
+    category: 'Satori & Hypergeometry',
+    hips: ['ZIP-0903', 'ZIP-0904', 'HIP-1518', 'HIP-1519'],
+    tags: ['Conformal CSG', 'Signed Distance Field', 'Cl(4,1)', 'Lexicon Union'],
+    abstract:
+      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of exact integer Signed Distance Field CSG lattice laws (commutativity, associativity, idempotency, De Morgan duality), 100% semantic membership preservation under geometric lexicon unioning, exact intersection and difference characterization, conformal ball containment |x - c|^2 <= r^2, and a concrete non-vacuous 2-ball lexicon union witness.',
+  },
+  'Satori/ArtificialSociety.lean': {
+    title: 'Epistemic Inhabitation, Artificial Society & Stratified Symbolic Packets',
+    subtitle: 'Hot-Loadable Semantic Lenses, Superadditive Collective Epistemology & Fail-Closed Bootstrapping',
+    category: 'Satori & Hypergeometry',
+    hips: ['ZIP-0903', 'ZIP-0907', 'ZIP-0908', 'HIP-1518', 'HIP-1519'],
+    tags: ['Epistemic Lenses', 'Artificial Society', 'Symbolic Packets', 'Satori'],
+    abstract:
+      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of hot-loadable epistemic lens inhabitation and valid back-translation, categorical lens composition, superadditive emergent collective epistemology where composed agents derive truths unreachable by either agent alone, and stratified self-bootstrapping symbolic packet soundness with fail-closed key locking.',
   },
 }
 

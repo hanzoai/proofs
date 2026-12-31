@@ -114,17 +114,31 @@ export default function Home() {
           <div className="rounded-xl border border-cyan-500/25 bg-gradient-to-br from-card via-card to-emerald-950/20 p-6">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
-                <div className="inline-flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <div className="inline-flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-semibold">
                     {satoriSuite.title}
                   </span>
-                  {satoriSuite.specs.map((spec) => (
+                  {satoriSuite.zipSpecs.map((spec) => (
                     <a
                       key={spec}
                       href={hipUrl(spec)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+                      title="Open Mathematical Primitive (Zoo Improvement Proposal)"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-emerald-500/30 bg-emerald-500/5 text-emerald-300/90 hover:text-emerald-200 hover:border-emerald-400/60 transition-colors"
+                    >
+                      {spec}
+                      <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  ))}
+                  {satoriSuite.hipSpecs.map((spec) => (
+                    <a
+                      key={spec}
+                      href={hipUrl(spec)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Hanzo ML & Cloud Verification Infrastructure (HIP)"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-cyan-500/35 bg-cyan-500/5 text-cyan-300/90 hover:text-cyan-200 hover:border-cyan-400/60 transition-colors"
                     >
                       {spec}
                       <ExternalLink className="h-2.5 w-2.5" />
@@ -133,7 +147,7 @@ export default function Home() {
                 </div>
 
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
-                  Cayley–Dickson Zero Divisors, Cl(4,1) Hypergeometry &amp; Off-Shell Witness Pullback
+                  Cayley–Dickson Zero Divisors, Cl(4,1) Hypergeometric CSG &amp; Off-Shell Witness Pullback
                 </h2>
 
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -144,9 +158,12 @@ export default function Home() {
                   <div className="rounded-md border border-border/70 bg-background/60 px-3 py-2">
                     <div className="text-lg font-bold font-mono text-foreground">
                       {satoriSuite.leanTheorems}
+                      <span className="text-xs font-normal text-muted-foreground">
+                        /{corpus.totalTheorems}
+                      </span>
                     </div>
                     <div className="text-[11px] font-mono text-muted-foreground">
-                      Zero-Axiom Lean {satoriSuite.leanVersion}
+                      Zero-Axiom Lean {satoriSuite.leanVersion} ({satoriSuite.leanModules} mods)
                     </div>
                   </div>
                   <div className="rounded-md border border-border/70 bg-background/60 px-3 py-2">
@@ -154,7 +171,7 @@ export default function Home() {
                       {satoriSuite.z3Obligations}
                     </div>
                     <div className="text-[11px] font-mono text-muted-foreground">
-                      Z3 {satoriSuite.z3Version} Obligations
+                      Z3 {satoriSuite.z3Version} Obligations ({satoriSuite.z3Files} files)
                     </div>
                   </div>
                   <div className="rounded-md border border-border/70 bg-background/60 px-3 py-2">
@@ -191,7 +208,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-border text-xs font-mono text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
                 >
-                  Inspect 60-Node Graph JSON
+                  Inspect {satoriSuite.graphNodes}-Node Graph JSON
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>

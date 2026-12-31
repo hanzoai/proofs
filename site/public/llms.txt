@@ -3,8 +3,8 @@
 > Machine-checked Lean 4.14.0 formal verification suite for Hanzo protocols, AI agents, ML runtimes, gateway, KMS, compute markets, and CRDTs.
 
 - Proof Assistant: Lean 4.14.0 (pure kernel, zero external dependencies)
-- Verified Modules: 42
-- Public Machine-Checked Theorems: 308 (374 total checked theorem/lemma declarations)
+- Verified Modules: 44
+- Public Machine-Checked Theorems: 331 (397 total checked theorem/lemma declarations)
 - Integrity: 0 sorry, 0 admit, 0 custom axioms (standard Lean kernel axioms only)
 - Machine-Readable Index: https://proofs.hanzo.ai/proofs.json
 - Source Repository: https://github.com/hanzoai/proofs
@@ -12,31 +12,43 @@
 
 ## Verified Lean 4 Modules
 
-### Cayley–Dickson Tower & Sedenion Zero-Divisor Obstruction [HIP-1518, HIP-1519, ZIP-0903]
+### Cayley–Dickson Tower & Sedenion Zero-Divisor Obstruction [ZIP-0903, ZIP-0905, HIP-1518, HIP-1519]
 - Module: `Satori.CayleyDickson` (6 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean
 - Summary: Machine-checked recursive Cayley-Dickson doubling tower over integers proving universal quaternion associativity, quaternion non-commutativity, octonion non-associativity, explicit sedenion zero divisor (e3 + e10) * (e6 - e15) = 0, and failure of norm multiplicativity at dimension 16.
 - Theorems: `quat_mul_assoc`, `quat_non_commutative`, `oct_not_associative`, `sedenion_zero_divisor_explicit`, `sedenion_zero_divisor_obstruction`, `sedenion_norm_not_multiplicative`
 
-### Natural-Transformation Network Substrate Co-Evolution [HIP-1518, HIP-1519, ZIP-0903]
+### Epistemic Inhabitation, Artificial Society & Stratified Symbolic Packets [ZIP-0903, ZIP-0907, ZIP-0908, HIP-1518, HIP-1519]
+- Module: `Satori.ArtificialSociety` (11 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean
+- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of hot-loadable epistemic lens inhabitation and valid back-translation, categorical lens composition, superadditive emergent collective epistemology where composed agents derive truths unreachable by either agent alone, and stratified self-bootstrapping symbolic packet soundness with fail-closed key locking.
+- Theorems: `epistemic_inhabitation_back_translation`, `epistemic_lens_comp_sound`, `epistemic_lens_roundtrip_validity`, `society_compose_preserves_individual`, `formalist_cannot_derive_R`, `geometer_cannot_derive_R`, `emergent_collective_epistemology`, `bootstrap_state_induction`, `stratified_bootstrap_soundness`, `bootstrap_locked_without_key`, `bootstrap_concrete_packet_witness`
+
+### Hypergeometric Conformal CSG & Signed Distance Field Lexicons [ZIP-0903, ZIP-0904, HIP-1518, HIP-1519]
+- Module: `Satori.HypergeometricCSG` (12 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean
+- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of exact integer Signed Distance Field CSG lattice laws (commutativity, associativity, idempotency, De Morgan duality), 100% semantic membership preservation under geometric lexicon unioning, exact intersection and difference characterization, conformal ball containment |x - c|^2 <= r^2, and a concrete non-vacuous 2-ball lexicon union witness.
+- Theorems: `csg_union_comm`, `csg_union_assoc`, `csg_union_idem`, `csg_intersect_comm`, `csg_intersect_assoc`, `csg_demorgan_union`, `csg_demorgan_intersect`, `csg_union_preserves_membership`, `csg_intersect_exact_overlap`, `csg_diff_exact_membership`, `csg_conformal_ball_membership`, `csg_conformal_two_ball_union_witness`
+
+### Natural-Transformation Network Substrate Co-Evolution [ZIP-0903, ZIP-0909, HIP-1518, HIP-1519]
 - Module: `Satori.NetworkEvolution` (7 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean
 - Summary: Proves zero-loss live representation substrate upgrades via certified natural-transformation migrations D2 o eta = D1, functorial composition across arbitrary version chains, heterogeneous multi-version node interoperability, and uncertified lossy downgrade corruption.
 - Theorems: `substrate_upgrade_preserves_knowledge`, `substrate_evolution_functorial`, `substrate_chain_decode_invariant`, `substrate_chain_evolution`, `heterogeneous_node_interoperability`, `uncertified_downgrade_corrupts_knowledge`, `non_vacuous_substrate_upgrade`
 
-### Pushout Knowledge Editing, Hopf Twisted Cocycles & Witt Null Cone [HIP-1518, HIP-1519, ZIP-0903]
+### Pushout Knowledge Editing, Hopf Twisted Cocycles & Witt Null Cone [ZIP-0903, ZIP-0906, HIP-1518, HIP-1519]
 - Module: `Satori.CategoryTopology` (9 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean
 - Summary: Proves the universal property and conflict obstruction for pushout knowledge editing over partial semantic lexicons, Hopf twisted-cocycle local-section existence vs global-section obstruction, and split-signature Witt isotropic null-cone degeneracy in Conformal Geometric Algebra.
 - Theorems: `pushout_edit_universal`, `pushout_conflict_obstruction`, `twisted_bundle_local_sections_exist`, `twisted_bundle_global_section_obstruction`, `twisted_cocycle_not_coboundary`, `untwisted_bundle_global_section_exists`, `witt_isotropic_null_vector_exists`, `split_polarization_identity`, `witt_null_cone_characterization`
 
-### Satori Witness-Augmented Encoding & Invariant Safety [HIP-1518, HIP-1519, ZIP-0903]
+### Satori Witness-Augmented Encoding & Invariant Safety [ZIP-0903, ZIP-0905, HIP-1518, HIP-1519]
 - Module: `Satori.WitnessEncoding` (8 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean
 - Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of augmented injectivity, exact constructive witness retraction, lossy non-injectivity obstruction without off-shell residuals, conditional invariant preservation, verifier immutability separation, and non-vacuous capability improvement.
 - Theorems: `witnessed_encoding_injective`, `witness_retraction`, `lossy_non_injectivity_obstruction`, `admissible_preserves_invariant`, `conditional_invariant_preservation`, `verifier_immutability_separation`, `anti_self_relaxation`, `non_vacuous_capability_improvement`
 
-### Simplicial 2-Horn Fillers & Federated Sheaf Descent [HIP-1518, HIP-1519, ZIP-0903]
+### Simplicial 2-Horn Fillers & Federated Sheaf Descent [ZIP-0903, ZIP-0906, HIP-1518, HIP-1519]
 - Module: `Satori.HornDescent` (6 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean
 - Summary: Proves constructive 2-simplex horn filling by witness-carrying cocycle composition, filler uniqueness, universal semantic fidelity across composed morphisms, incompatible-constraint obstructions, and collective sheaf-like descent gluing over overlapping federated covers.

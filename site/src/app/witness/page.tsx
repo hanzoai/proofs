@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 }
 
 export default function WitnessPage() {
-  const { satoriSuite } = siteConfig
+  const { corpus, satoriSuite } = siteConfig
 
   return (
     <div className="min-h-svh flex flex-col bg-background">
@@ -25,9 +25,15 @@ export default function WitnessPage() {
               <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
               <span className="text-foreground font-semibold">Satori Witness Visualizer</span>
               <span>·</span>
-              <span>{satoriSuite.leanTheorems} zero-axiom Lean 4.14.0 theorems</span>
+              <span>
+                {satoriSuite.leanTheorems} zero-axiom Lean {satoriSuite.leanVersion} theorems (
+                {corpus.totalTheorems} corpus)
+              </span>
               <span>·</span>
-              <span>{satoriSuite.z3Obligations} Z3 5.5.0 obligations</span>
+              <span>
+                {satoriSuite.z3Obligations} Z3 {satoriSuite.z3Version} obligations (
+                {satoriSuite.z3Files} files)
+              </span>
               <span>·</span>
               <span>{satoriSuite.agdaModules} Cubical Agda modules</span>
               <span>·</span>
@@ -38,17 +44,31 @@ export default function WitnessPage() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-            {satoriSuite.specs.map((spec) => (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+            {satoriSuite.zipSpecs.map((spec) => (
               <a
                 key={spec}
                 href={hipUrl(spec)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-border bg-card text-foreground hover:border-foreground/50 transition-colors"
+                title="Open Mathematical Primitive (Zoo Improvement Proposal)"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400 transition-colors"
               >
                 {spec}
-                <ExternalLink className="h-3 w-3" />
+                <ExternalLink className="h-2.5 w-2.5" />
+              </a>
+            ))}
+            {satoriSuite.hipSpecs.map((spec) => (
+              <a
+                key={spec}
+                href={hipUrl(spec)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Hanzo ML & Cloud Verification Infrastructure (HIP)"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-cyan-500/35 bg-cyan-500/10 text-cyan-300 hover:border-cyan-400 transition-colors"
+              >
+                {spec}
+                <ExternalLink className="h-2.5 w-2.5" />
               </a>
             ))}
             <a
@@ -58,7 +78,7 @@ export default function WitnessPage() {
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-border bg-card text-muted-foreground hover:text-foreground transition-colors"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
-              dependency-graph.json
+              {satoriSuite.graphNodes}-node graph
             </a>
           </div>
         </div>

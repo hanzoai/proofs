@@ -644,6 +644,9 @@ export function SatoriWitnessExplorer({
 
           <div className="hidden sm:block bg-[#04070d]/75 backdrop-blur-md border border-cyan-400/25 rounded-md px-2.5 py-1.5 font-mono text-[10.5px] leading-snug text-right">
             <div className="font-bold text-white">Cl(4,1) · Cayley–Dickson · D(E(x),W(x)) = x</div>
+            <div className="text-[10px] text-emerald-300/90">
+              59/331 Lean 4.14.0 · 40 Z3 5.5.0 · 80-node Graph · ZIP-0903..0909 · HIP-1518/1519
+            </div>
             <div className="text-[10px] text-slate-400">{fpsText}</div>
             <div className="text-[10px] text-slate-400">
               {dragMode === 'vortex'

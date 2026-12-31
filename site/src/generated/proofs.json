@@ -13,14 +13,14 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "totalModules": 42,
-  "totalTheorems": 308,
-  "totalCheckedDeclarations": 374,
+  "totalModules": 44,
+  "totalTheorems": 331,
+  "totalCheckedDeclarations": 397,
   "categories": [
     {
       "name": "Satori & Hypergeometry",
-      "moduleCount": 5,
-      "theoremCount": 36
+      "moduleCount": 7,
+      "theoremCount": 59
     },
     {
       "name": "Core Protocols",
@@ -66,9 +66,10 @@
       "tool": "lean4",
       "status": "proved",
       "hips": [
+        "ZIP-0903",
+        "ZIP-0905",
         "HIP-1518",
-        "HIP-1519",
-        "ZIP-0903"
+        "HIP-1519"
       ],
       "tags": [
         "Cayley-Dickson",
@@ -128,6 +129,232 @@
       "githubUrl": "https://github.com/hanzoai/proofs"
     },
     {
+      "id": "satori-artificial-society",
+      "moduleName": "Satori.ArtificialSociety",
+      "namespace": "Satori.ArtificialSociety",
+      "relativePath": "lean/Satori/ArtificialSociety.lean",
+      "title": "Epistemic Inhabitation, Artificial Society & Stratified Symbolic Packets",
+      "subtitle": "Hot-Loadable Semantic Lenses, Superadditive Collective Epistemology & Fail-Closed Bootstrapping",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of hot-loadable epistemic lens inhabitation and valid back-translation, categorical lens composition, superadditive emergent collective epistemology where composed agents derive truths unreachable by either agent alone, and stratified self-bootstrapping symbolic packet soundness with fail-closed key locking.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "ZIP-0903",
+        "ZIP-0907",
+        "ZIP-0908",
+        "HIP-1518",
+        "HIP-1519"
+      ],
+      "tags": [
+        "Epistemic Lenses",
+        "Artificial Society",
+        "Symbolic Packets",
+        "Satori"
+      ],
+      "theoremCount": 11,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 11,
+      "linesOfCode": 386,
+      "theorems": [
+        {
+          "name": "epistemic_inhabitation_back_translation",
+          "qualifiedName": "Satori.ArtificialSociety.epistemic_inhabitation_back_translation",
+          "kind": "theorem",
+          "line": 58,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L58"
+        },
+        {
+          "name": "epistemic_lens_comp_sound",
+          "qualifiedName": "Satori.ArtificialSociety.epistemic_lens_comp_sound",
+          "kind": "theorem",
+          "line": 69,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L69"
+        },
+        {
+          "name": "epistemic_lens_roundtrip_validity",
+          "qualifiedName": "Satori.ArtificialSociety.epistemic_lens_roundtrip_validity",
+          "kind": "theorem",
+          "line": 81,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L81"
+        },
+        {
+          "name": "society_compose_preserves_individual",
+          "qualifiedName": "Satori.ArtificialSociety.society_compose_preserves_individual",
+          "kind": "theorem",
+          "line": 132,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L132"
+        },
+        {
+          "name": "formalist_cannot_derive_R",
+          "qualifiedName": "Satori.ArtificialSociety.formalist_cannot_derive_R",
+          "kind": "theorem",
+          "line": 152,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L152"
+        },
+        {
+          "name": "geometer_cannot_derive_R",
+          "qualifiedName": "Satori.ArtificialSociety.geometer_cannot_derive_R",
+          "kind": "theorem",
+          "line": 169,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L169"
+        },
+        {
+          "name": "emergent_collective_epistemology",
+          "qualifiedName": "Satori.ArtificialSociety.emergent_collective_epistemology",
+          "kind": "theorem",
+          "line": 183,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L183"
+        },
+        {
+          "name": "bootstrap_state_induction",
+          "qualifiedName": "Satori.ArtificialSociety.bootstrap_state_induction",
+          "kind": "theorem",
+          "line": 265,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L265"
+        },
+        {
+          "name": "stratified_bootstrap_soundness",
+          "qualifiedName": "Satori.ArtificialSociety.stratified_bootstrap_soundness",
+          "kind": "theorem",
+          "line": 287,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L287"
+        },
+        {
+          "name": "bootstrap_locked_without_key",
+          "qualifiedName": "Satori.ArtificialSociety.bootstrap_locked_without_key",
+          "kind": "theorem",
+          "line": 307,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L307"
+        },
+        {
+          "name": "bootstrap_concrete_packet_witness",
+          "qualifiedName": "Satori.ArtificialSociety.bootstrap_concrete_packet_witness",
+          "kind": "theorem",
+          "line": 375,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean#L375"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "satori-hypergeometric-csg",
+      "moduleName": "Satori.HypergeometricCSG",
+      "namespace": "Satori.HypergeometricCSG",
+      "relativePath": "lean/Satori/HypergeometricCSG.lean",
+      "title": "Hypergeometric Conformal CSG & Signed Distance Field Lexicons",
+      "subtitle": "Exact SDF CSG Lattice, De Morgan Laws, Lexicon Unioning & Cl(n+1,1) Conformal Balls",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of exact integer Signed Distance Field CSG lattice laws (commutativity, associativity, idempotency, De Morgan duality), 100% semantic membership preservation under geometric lexicon unioning, exact intersection and difference characterization, conformal ball containment |x - c|^2 <= r^2, and a concrete non-vacuous 2-ball lexicon union witness.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "ZIP-0903",
+        "ZIP-0904",
+        "HIP-1518",
+        "HIP-1519"
+      ],
+      "tags": [
+        "Conformal CSG",
+        "Signed Distance Field",
+        "Cl(4,1)",
+        "Lexicon Union"
+      ],
+      "theoremCount": 12,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 12,
+      "linesOfCode": 220,
+      "theorems": [
+        {
+          "name": "csg_union_comm",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_union_comm",
+          "kind": "theorem",
+          "line": 68,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L68"
+        },
+        {
+          "name": "csg_union_assoc",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_union_assoc",
+          "kind": "theorem",
+          "line": 76,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L76"
+        },
+        {
+          "name": "csg_union_idem",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_union_idem",
+          "kind": "theorem",
+          "line": 84,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L84"
+        },
+        {
+          "name": "csg_intersect_comm",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_intersect_comm",
+          "kind": "theorem",
+          "line": 92,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L92"
+        },
+        {
+          "name": "csg_intersect_assoc",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_intersect_assoc",
+          "kind": "theorem",
+          "line": 100,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L100"
+        },
+        {
+          "name": "csg_demorgan_union",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_demorgan_union",
+          "kind": "theorem",
+          "line": 109,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L109"
+        },
+        {
+          "name": "csg_demorgan_intersect",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_demorgan_intersect",
+          "kind": "theorem",
+          "line": 118,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L118"
+        },
+        {
+          "name": "csg_union_preserves_membership",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_union_preserves_membership",
+          "kind": "theorem",
+          "line": 131,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L131"
+        },
+        {
+          "name": "csg_intersect_exact_overlap",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_intersect_exact_overlap",
+          "kind": "theorem",
+          "line": 147,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L147"
+        },
+        {
+          "name": "csg_diff_exact_membership",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_diff_exact_membership",
+          "kind": "theorem",
+          "line": 157,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L157"
+        },
+        {
+          "name": "csg_conformal_ball_membership",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_conformal_ball_membership",
+          "kind": "theorem",
+          "line": 185,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L185"
+        },
+        {
+          "name": "csg_conformal_two_ball_union_witness",
+          "qualifiedName": "Satori.HypergeometricCSG.csg_conformal_two_ball_union_witness",
+          "kind": "theorem",
+          "line": 204,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L204"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
       "id": "satori-network-evolution",
       "moduleName": "Satori.NetworkEvolution",
       "namespace": "Satori.NetworkEvolution",
@@ -139,9 +366,10 @@
       "tool": "lean4",
       "status": "proved",
       "hips": [
+        "ZIP-0903",
+        "ZIP-0909",
         "HIP-1518",
-        "HIP-1519",
-        "ZIP-0903"
+        "HIP-1519"
       ],
       "tags": [
         "Natural Transformation",
@@ -219,9 +447,10 @@
       "tool": "lean4",
       "status": "proved",
       "hips": [
+        "ZIP-0903",
+        "ZIP-0906",
         "HIP-1518",
-        "HIP-1519",
-        "ZIP-0903"
+        "HIP-1519"
       ],
       "tags": [
         "Pushout",
@@ -313,9 +542,10 @@
       "tool": "lean4",
       "status": "proved",
       "hips": [
+        "ZIP-0903",
+        "ZIP-0905",
         "HIP-1518",
-        "HIP-1519",
-        "ZIP-0903"
+        "HIP-1519"
       ],
       "tags": [
         "Satori",
@@ -400,9 +630,10 @@
       "tool": "lean4",
       "status": "proved",
       "hips": [
+        "ZIP-0903",
+        "ZIP-0906",
         "HIP-1518",
-        "HIP-1519",
-        "ZIP-0903"
+        "HIP-1519"
       ],
       "tags": [
         "Horn Filling",
