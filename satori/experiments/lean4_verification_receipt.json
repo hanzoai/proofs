@@ -1,19 +1,23 @@
 {
-  "receipt_id": "satori-lean4-verification-2026-12-31",
+  "receipt_id": "satori-lean4-verification-2026-12-31-phase2",
   "prover": "lean4",
   "binary": "lean",
   "lake_binary": "lake",
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
   "command": "./scripts/verify-lean.sh",
-  "timestamp_utc": "2026-12-31T21:32:00Z",
+  "timestamp_utc": "2026-12-31T21:44:37Z",
   "exit_code": 0,
   "status": "lean4-4.14.0-verified",
   "summary": {
-    "modules_built": 3,
-    "theorems_verified": 20,
+    "modules_built": 5,
+    "theorems_verified": 36,
+    "corpus_theorems_queried": 308,
+    "corpus_proved_outright": 308,
+    "corpus_resting_on_axioms": 0,
     "sorry_count": 0,
     "custom_axiom_count": 0,
+    "classical_choice_count": 0,
     "vacuous_declarations": 0,
     "zero_external_dependencies": true,
     "ambient_axioms_allowed": ["propext", "Quot.sound"]
@@ -55,6 +59,34 @@
         {"name": "Satori.HornDescent.sheaf_locality", "axioms": ["propext"]},
         {"name": "Satori.HornDescent.sheaf_gluing_existence", "axioms": ["propext"]},
         {"name": "Satori.HornDescent.descent_overlap_obstruction", "axioms": ["propext", "Quot.sound"]}
+      ]
+    },
+    {
+      "path": "lean/Satori/NetworkEvolution.lean",
+      "sha256": "8013d052d0fd919f52d8186ea7efca722f6b21b2329736be8c49d21a1ce4c49a",
+      "theorems": [
+        {"name": "Satori.NetworkEvolution.substrate_upgrade_preserves_knowledge", "axioms": []},
+        {"name": "Satori.NetworkEvolution.substrate_evolution_functorial", "axioms": []},
+        {"name": "Satori.NetworkEvolution.substrate_chain_decode_invariant", "axioms": []},
+        {"name": "Satori.NetworkEvolution.substrate_chain_evolution", "axioms": []},
+        {"name": "Satori.NetworkEvolution.heterogeneous_node_interoperability", "axioms": []},
+        {"name": "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.NetworkEvolution.non_vacuous_substrate_upgrade", "axioms": ["propext", "Quot.sound"]}
+      ]
+    },
+    {
+      "path": "lean/Satori/CategoryTopology.lean",
+      "sha256": "6e548c06cc6913e9f7247c0c6dae8e348f1dcc3b12d934347c8d9251e239520c",
+      "theorems": [
+        {"name": "Satori.CategoryTopology.pushout_edit_universal", "axioms": ["propext"]},
+        {"name": "Satori.CategoryTopology.pushout_conflict_obstruction", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.CategoryTopology.twisted_bundle_local_sections_exist", "axioms": []},
+        {"name": "Satori.CategoryTopology.twisted_bundle_global_section_obstruction", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.CategoryTopology.twisted_cocycle_not_coboundary", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.CategoryTopology.untwisted_bundle_global_section_exists", "axioms": []},
+        {"name": "Satori.CategoryTopology.witt_isotropic_null_vector_exists", "axioms": []},
+        {"name": "Satori.CategoryTopology.split_polarization_identity", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.CategoryTopology.witt_null_cone_characterization", "axioms": ["propext", "Quot.sound"]}
       ]
     }
   ]

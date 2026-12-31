@@ -8,7 +8,7 @@ Zen 8 / Satori Collective Recursive Intelligence Research Program.
 Every mathematical claim in this workspace carries an explicit prover
 target, checker version, and verification status:
 
-- **`z3-5.5.0-verified`**: Locally machine-checked by `/opt/homebrew/bin/z3`
+- **`z3-5.5.0-verified`**: Locally machine-checked by `z3`
   (Z3 5.5.0) via `./scripts/verify-z3.sh` with recorded verdict transcript.
 - **`lean4-4.14.0-verified`**: Locally machine-checked by Lean 4.14.0
   (`lake build Satori` in `lean/`) with zero `sorry`, zero `admit`, and

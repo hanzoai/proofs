@@ -29,13 +29,15 @@ fi
 # 2. Build all Satori modules
 (cd "$LEAN_DIR" && "$LAKE_BIN" build Satori)
 
-# 3. Kernel axiom audit across all 20 Satori theorems
+# 3. Kernel axiom audit across all 36 Satori theorems
 echo
 echo "=== Kernel #print axioms Audit ==="
 AUDIT_OUT="$(cd "$LEAN_DIR" && "$LAKE_BIN" env "$LEAN_BIN" --stdin <<'EOF'
 import Satori.WitnessEncoding
 import Satori.CayleyDickson
 import Satori.HornDescent
+import Satori.NetworkEvolution
+import Satori.CategoryTopology
 
 #print axioms Satori.WitnessEncoding.witnessed_encoding_injective
 #print axioms Satori.WitnessEncoding.witness_retraction
@@ -59,6 +61,24 @@ import Satori.HornDescent
 #print axioms Satori.HornDescent.sheaf_locality
 #print axioms Satori.HornDescent.sheaf_gluing_existence
 #print axioms Satori.HornDescent.descent_overlap_obstruction
+
+#print axioms Satori.NetworkEvolution.substrate_upgrade_preserves_knowledge
+#print axioms Satori.NetworkEvolution.substrate_evolution_functorial
+#print axioms Satori.NetworkEvolution.substrate_chain_decode_invariant
+#print axioms Satori.NetworkEvolution.substrate_chain_evolution
+#print axioms Satori.NetworkEvolution.heterogeneous_node_interoperability
+#print axioms Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge
+#print axioms Satori.NetworkEvolution.non_vacuous_substrate_upgrade
+
+#print axioms Satori.CategoryTopology.pushout_edit_universal
+#print axioms Satori.CategoryTopology.pushout_conflict_obstruction
+#print axioms Satori.CategoryTopology.twisted_bundle_local_sections_exist
+#print axioms Satori.CategoryTopology.twisted_bundle_global_section_obstruction
+#print axioms Satori.CategoryTopology.twisted_cocycle_not_coboundary
+#print axioms Satori.CategoryTopology.untwisted_bundle_global_section_exists
+#print axioms Satori.CategoryTopology.witt_isotropic_null_vector_exists
+#print axioms Satori.CategoryTopology.split_polarization_identity
+#print axioms Satori.CategoryTopology.witt_null_cone_characterization
 EOF
 )"
 
@@ -66,15 +86,15 @@ EOF
 AX_LINES="$(printf '%s\n' "$AUDIT_OUT" | grep "^'Satori\.")"
 printf '%s\n' "$AX_LINES"
 
-# Reject sorryAx, Lean.ofReduceBool, or any non-standard axiom
-if printf '%s\n' "$AX_LINES" | grep -E 'sorryAx|ofReduceBool|trustCompiler'; then
+# Reject sorryAx, Lean.ofReduceBool, Classical.choice, or any non-standard axiom
+if printf '%s\n' "$AX_LINES" | grep -E 'sorryAx|ofReduceBool|trustCompiler|Classical\.choice'; then
   echo "FAIL: disallowed kernel axiom detected" >&2
   exit 1
 fi
 
 COUNT="$(printf '%s\n' "$AX_LINES" | wc -l | tr -d ' ')"
-if [[ "$COUNT" -ne 20 ]]; then
-  echo "FAIL: expected 20 audited Satori theorems, got $COUNT" >&2
+if [[ "$COUNT" -ne 36 ]]; then
+  echo "FAIL: expected 36 audited Satori theorems, got $COUNT" >&2
   exit 1
 fi
 

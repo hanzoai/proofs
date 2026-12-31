@@ -1,15 +1,15 @@
 {
-  "receipt_id": "satori-z3-verification-2026-12-31",
+  "receipt_id": "satori-z3-verification-2026-12-31-phase2",
   "prover": "z3",
   "binary": "z3",
   "version": "Z3 version 5.5.0 - 64 bit",
   "command": "./scripts/verify-z3.sh",
-  "timestamp_utc": "2026-12-31T21:05:00Z",
+  "timestamp_utc": "2026-12-31T21:44:37Z",
   "exit_code": 0,
   "status": "z3-5.5.0-verified",
   "summary": {
-    "files_checked": 5,
-    "obligations_checked": 19,
+    "files_checked": 7,
+    "obligations_checked": 29,
     "failures": 0
   },
   "artifacts": [
@@ -60,6 +60,28 @@
         {"name": "CHECK_1_INDUCTIVE_INVARIANT_PRESERVATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
         {"name": "CHECK_2_ANTI_SELF_RELAXATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
         {"name": "CHECK_3_NON_VACUOUS_CAPABILITY_IMPROVEMENT_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "capability 100->101, drift=0, witness_valid=true, verifier_root=96369, human_authorized=false"}
+      ]
+    },
+    {
+      "path": "satori/intelligence/evolution/network_substrate_evolution.smt2",
+      "sha256": "52c6811ac4973cd0db140c020e56f386660bbaf5f063831f1c0237f95187accc",
+      "checks": [
+        {"name": "CHECK_1_V1_TO_V2_ZERO_LOSS_MIGRATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_2_FUNCTORIAL_V1_TO_V2_TO_V3_CHAIN_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_HETEROGENEOUS_NODE_INTEROPERABILITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_4_UNCERTIFIED_LOSSY_DOWNGRADE_CORRUPTION_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "x=(1,0,0,0), D1(E1(x))=(1,0,0,0), D1(lossy-downgrade(E1(x)))=(1/2,1/2,0,0)"}
+      ]
+    },
+    {
+      "path": "satori/horns/obstructions/hopf_twisted_cocycle_and_pushout.smt2",
+      "sha256": "1c0114530fb3b6a7dcba5535c0f468c4d9962789b2ddd0356d73343542915b3e",
+      "checks": [
+        {"name": "CHECK_1_PUSHOUT_EDIT_MERGE_EXISTENCE_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "P=lex3(some 7, some 10, some 20)"},
+        {"name": "CHECK_2_PUSHOUT_UNIVERSAL_PROPERTY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_3_PUSHOUT_CONFLICT_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_4_TWISTED_BUNDLE_LOCAL_SECTIONS_EXIST_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "sPlus=hemisec(1,1,1), sMinus=hemisec(1,1,1)"},
+        {"name": "CHECK_5_TWISTED_BUNDLE_GLOBAL_SECTION_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
+        {"name": "CHECK_6_WITT_ISOTROPIC_NULL_BASIS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "nPlus=(1,1), nMinus=(1,-1), Q(n+)=0, Q(n-)=0, B(n+,n-)=2"}
       ]
     }
   ]

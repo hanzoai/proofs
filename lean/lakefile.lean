@@ -101,5 +101,7 @@ lean_lib Satori where
   roots := #[
     `Satori.WitnessEncoding,
     `Satori.CayleyDickson,
-    `Satori.HornDescent
+    `Satori.HornDescent,
+    `Satori.NetworkEvolution,
+    `Satori.CategoryTopology
   ]

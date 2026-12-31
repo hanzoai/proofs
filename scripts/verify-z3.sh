@@ -6,19 +6,16 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-Z3_BIN="${Z3_BIN:-/opt/homebrew/bin/z3}"
+Z3_BIN="${Z3_BIN:-$(command -v z3 || true)}"
 
-if [[ ! -x "$Z3_BIN" ]]; then
-  Z3_BIN="$(command -v z3 || true)"
-fi
 if [[ -z "$Z3_BIN" || ! -x "$Z3_BIN" ]]; then
-  echo "ERROR: z3 binary not found (set Z3_BIN or install z3)" >&2
+  echo "ERROR: z3 binary not found in PATH (set Z3_BIN or install z3)" >&2
   exit 1
 fi
 
 Z3_VERSION="$("$Z3_BIN" --version)"
 echo "=== Zen 8 / Satori Z3 SMT-LIB2 Verification ==="
-echo "Binary : $Z3_BIN"
+echo "Binary : $(basename "$Z3_BIN")"
 echo "Version: $Z3_VERSION"
 echo
 
@@ -28,6 +25,8 @@ FILES=(
   "satori/horns/fillers/finite_horn_filler_and_obstruction.smt2"
   "satori/witnesses/transport/federated_descent_gluing.smt2"
   "satori/safety/transitions/invariant_preservation.smt2"
+  "satori/intelligence/evolution/network_substrate_evolution.smt2"
+  "satori/horns/obstructions/hopf_twisted_cocycle_and_pushout.smt2"
 )
 
 TOTAL_FILES=0
