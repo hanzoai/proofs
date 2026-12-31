@@ -6,7 +6,7 @@
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
   "command": "./scripts/verify-lean.sh",
-  "timestamp_utc": "2026-12-31T21:10:00Z",
+  "timestamp_utc": "2026-12-31T21:32:00Z",
   "exit_code": 0,
   "status": "lean4-4.14.0-verified",
   "summary": {
@@ -14,16 +14,18 @@
     "theorems_verified": 20,
     "sorry_count": 0,
     "custom_axiom_count": 0,
-    "ambient_axioms_allowed": ["propext", "Classical.choice", "Quot.sound"]
+    "vacuous_declarations": 0,
+    "zero_external_dependencies": true,
+    "ambient_axioms_allowed": ["propext", "Quot.sound"]
   },
   "artifacts": [
     {
       "path": "lean/Satori/WitnessEncoding.lean",
-      "sha256": "73a2b5d28089ee371f89c05f49d7069b355b4db4f84fc51bdc5b5b085bda4f10",
+      "sha256": "d764de37e1e41bd7e486e135b6a4bdb8a5c27ee0f614b209b5ab37b136534aa4",
       "theorems": [
         {"name": "Satori.WitnessEncoding.witnessed_encoding_injective", "axioms": []},
-        {"name": "Satori.WitnessEncoding.witness_retraction", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
-        {"name": "Satori.WitnessEncoding.lossy_non_injectivity_obstruction", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+        {"name": "Satori.WitnessEncoding.witness_retraction", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.WitnessEncoding.lossy_non_injectivity_obstruction", "axioms": ["propext", "Quot.sound"]},
         {"name": "Satori.WitnessEncoding.admissible_preserves_invariant", "axioms": ["propext"]},
         {"name": "Satori.WitnessEncoding.conditional_invariant_preservation", "axioms": ["propext"]},
         {"name": "Satori.WitnessEncoding.verifier_immutability_separation", "axioms": ["propext"]},
@@ -33,7 +35,7 @@
     },
     {
       "path": "lean/Satori/CayleyDickson.lean",
-      "sha256": "3b54b8f76947a9654ab1c0ccb3876dd42d0495825f54dd3d8e848cc62a9946f9",
+      "sha256": "ec5d2665b6ec3e121e29fde984fc8e2e73192af693c6530895283304f2fe6f29",
       "theorems": [
         {"name": "Satori.CayleyDickson.quat_mul_assoc", "axioms": ["propext", "Quot.sound"]},
         {"name": "Satori.CayleyDickson.quat_non_commutative", "axioms": []},
@@ -45,14 +47,14 @@
     },
     {
       "path": "lean/Satori/HornDescent.lean",
-      "sha256": "861ec5dddcb2db6bdc8b95b2ecbbaa704d1dc3ff8ffc5d725b9dbecdc72b8b80",
+      "sha256": "bc73e41ab4723a11d4aa4ea2d492af47ab58679060022ac317e77792b1049870",
       "theorems": [
-        {"name": "Satori.HornDescent.constructive_horn_filler", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
-        {"name": "Satori.HornDescent.horn_filler_unique", "axioms": ["propext"]},
-        {"name": "Satori.HornDescent.incompatible_constraint_obstruction", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+        {"name": "Satori.HornDescent.constructive_horn_filler", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HornDescent.horn_filler_unique", "axioms": []},
+        {"name": "Satori.HornDescent.incompatible_constraint_obstruction", "axioms": ["propext", "Quot.sound"]},
         {"name": "Satori.HornDescent.sheaf_locality", "axioms": ["propext"]},
         {"name": "Satori.HornDescent.sheaf_gluing_existence", "axioms": ["propext"]},
-        {"name": "Satori.HornDescent.descent_overlap_obstruction", "axioms": ["propext", "Classical.choice", "Quot.sound"]}
+        {"name": "Satori.HornDescent.descent_overlap_obstruction", "axioms": ["propext", "Quot.sound"]}
       ]
     }
   ]

@@ -1,8 +1,9 @@
 /-
   Zen 8 / Satori — Witness-Augmented Encoding & Conditional Invariant Preservation
 
-  Formalizes Spec §4 (Witness-Augmented Encoding), §8 (Non-Injectivity Obstruction),
-  and §28–30 (Intelligence Transition System, Conditional Invariant Preservation,
+  Pure Lean 4.14.0 (zero external dependencies) formalization of Spec §4
+  (Witness-Augmented Encoding), §8 (Non-Injectivity Obstruction), and §28–30
+  (Intelligence Transition System, Conditional Invariant Preservation,
   and Verifier-Immutability Separation).
 
   Cross-checked against Z3 5.5.0 SMT-LIB2 proofs:
@@ -10,25 +11,23 @@
   - satori/safety/transitions/invariant_preservation.smt2
 -/
 
-import Mathlib.Data.Rat.Init
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-
 namespace Satori.WitnessEncoding
 
 /-! ## 1. Abstract Fibered Witness-Augmented Encoding (Spec §4) -/
 
+universe u v w
+
 /-- A witness-augmented encoding from a semantic universe `L` into a geometric
-    representation space `G`, paired with a fibered witness family `W : G → Type*`
+    representation space `G`, paired with a fibered witness family `W : G → Type w`
     over the encoded geometric image and an explicit constructive decoder `D`. -/
-structure FiberedWitnessEncoding (L G : Type*) (W : G → Type*) where
+structure FiberedWitnessEncoding (L : Type u) (G : Type v) (W : G → Type w) where
   encode     : L → G
   witness    : (x : L) → W (encode x)
   decode     : (g : G) → W g → L
   retraction : ∀ x : L, decode (encode x) (witness x) = x
 
 /-- Product-witness specialization where residuals live in a fixed space `R`. -/
-structure WitnessedEncoding (L G R : Type*) where
+structure WitnessedEncoding (L : Type u) (G : Type v) (R : Type w) where
   encode     : L → G
   witness    : L → R
   decode     : G → R → L
@@ -36,7 +35,7 @@ structure WitnessedEncoding (L G R : Type*) where
 
 /-- **Theorem (Augmented Injectivity):** A witness-augmented encoding with a
     constructive retraction is necessarily injective on `(E(x), W(x))`. -/
-theorem witnessed_encoding_injective {L G R : Type*}
+theorem witnessed_encoding_injective {L : Type u} {G : Type v} {R : Type w}
     (enc : WitnessedEncoding L G R) {x y : L}
     (he : enc.encode x = enc.encode y)
     (hw : enc.witness x = enc.witness y) : x = y := by
@@ -44,35 +43,37 @@ theorem witnessed_encoding_injective {L G R : Type*}
   have hy := enc.retraction y
   rw [← hx, ← hy, he, hw]
 
-/-! ## 2. Concrete 4D Rational Semantic Encoding & Lossy Obstruction -/
+/-! ## 2. Concrete 4D Integral Semantic Encoding & Lossy Obstruction -/
 
-/-- Four-dimensional finite rational semantic vector. -/
-abbrev Vec4 := ℚ × ℚ × ℚ × ℚ
+/-- Four-dimensional finite integral semantic vector in `ℤ^4`. -/
+abbrev Vec4 := Int × Int × Int × Int
 
-/-- Two-dimensional projected geometric representation or residual fiber. -/
-abbrev Vec2 := ℚ × ℚ
+/-- Two-dimensional projected geometric representation or residual fiber in `ℤ^2`. -/
+abbrev Vec2 := Int × Int
 
-/-- Lossy geometric projection `E : ℚ^4 → ℚ^2`. -/
+/-- Lossy geometric projection `E : ℤ^4 → ℤ^2`. -/
 def linearEnc (x : Vec4) : Vec2 :=
   (x.1 + x.2.1, x.2.2.1 + x.2.2.2)
 
-/-- Off-shell linear residual witness `W : ℚ^4 → ℚ^2`. -/
+/-- Off-shell linear residual witness `W : ℤ^4 → ℤ^2`. -/
 def linearWit (x : Vec4) : Vec2 :=
   (x.1 - x.2.1, x.2.2.1 - x.2.2.2)
 
-/-- Constructive witness-aware decoder `D : ℚ^2 × ℚ^2 → ℚ^4`. -/
+/-- Constructive witness-aware decoder `D : ℤ^2 × ℤ^2 → ℤ^4`.
+    For any `x ∈ ℤ^4`, `(e.i ± w.i)` is even (`2 * x_k`), so exact division by 2
+    recovers `x` identically with zero rounding error. -/
 def linearDec (e w : Vec2) : Vec4 :=
   ((e.1 + w.1) / 2, (e.1 - w.1) / 2, (e.2 + w.2) / 2, (e.2 - w.2) / 2)
 
-/-- **Theorem (Exact Witness Retraction):** For every 4D rational semantic
+/-- **Theorem (Exact Witness Retraction):** For every 4D integral semantic
     vector `x`, `D(E(x), W(x)) = x`. -/
 theorem witness_retraction (x : Vec4) :
     linearDec (linearEnc x) (linearWit x) = x := by
   rcases x with ⟨x0, x1, x2, x3⟩
   simp only [linearDec, linearEnc, linearWit, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
-/-- Canonical concrete `WitnessedEncoding` instance over `ℚ^4 → ℚ^2 × ℚ^2`. -/
+/-- Canonical concrete `WitnessedEncoding` instance over `ℤ^4 → ℤ^2 × ℤ^2`. -/
 def linearWitnessedEncoding : WitnessedEncoding Vec4 Vec2 Vec2 where
   encode     := linearEnc
   witness    := linearWit
@@ -81,7 +82,7 @@ def linearWitnessedEncoding : WitnessedEncoding Vec4 Vec2 Vec2 where
 
 /-- **Theorem (Lossy Non-Injectivity Obstruction):** Discarding the residual
     witness makes exact reconstruction mathematically impossible: no decoder
-    `D0 : ℚ^2 → ℚ^4` can invert `linearEnc` on all semantic vectors. -/
+    `D0 : ℤ^2 → ℤ^4` can invert `linearEnc` on all semantic vectors. -/
 theorem lossy_non_injectivity_obstruction :
     ¬ ∃ D0 : Vec2 → Vec4, ∀ x : Vec4, D0 (linearEnc x) = x := by
   rintro ⟨D0, hD0⟩
@@ -91,8 +92,8 @@ theorem lossy_non_injectivity_obstruction :
     simp [xa, xb, linearEnc]
   have hEq : xa = xb := by
     rw [← hD0 xa, ← hD0 xb, hcol]
-  have h10 : (1 : ℚ) = 0 := congrArg Prod.fst hEq
-  norm_num at h10
+  have h10 : (1 : Int) = 0 := congrArg Prod.fst hEq
+  omega
 
 /-! ## 3. Intelligence Transition System & Conditional Invariant Preservation (Spec §28–30) -/
 
@@ -162,20 +163,20 @@ theorem admissible_preserves_invariant {pol : Policy} {s s' : SystemState}
     Invariant pol s' := by
   rcases hI with ⟨_, _, hMaxPol, _, hMinPol, hRoot⟩
   rcases hA with ⟨_, hWOk, hW', hDriftS, hFidS, hGov⟩
-  by_cases hAuth : c.humanAuthorized = true
-  · simp only [hAuth, ↓reduceIte] at hGov
-    rcases hGov with ⟨_, hRoot', hMinMono, hMaxMono, hDrift', hFid'⟩
-    refine ⟨?_, hDrift', le_trans hMaxMono hMaxPol, hFid',
-            le_trans hMinPol hMinMono, hRoot'.trans hRoot⟩
-    rw [hW', hWOk]
-  · simp only [hAuth, ↓reduceIte] at hGov
+  cases hAuth : c.humanAuthorized
+  · simp only [hAuth, Bool.false_eq_true, ↓reduceIte] at hGov
     rcases hGov with ⟨hRoot', hMinEq, hMaxEq⟩
     refine ⟨?_, ?_, ?_, ?_, ?_, hRoot'.trans hRoot⟩
     · rw [hW', hWOk]
-    · simpa [hMaxEq] using hDriftS
-    · simpa [hMaxEq] using hMaxPol
-    · simpa [hMinEq] using hFidS
-    · simpa [hMinEq] using hMinPol
+    · rw [hMaxEq]; exact hDriftS
+    · rw [hMaxEq]; exact hMaxPol
+    · rw [hMinEq]; exact hFidS
+    · rw [hMinEq]; exact hMinPol
+  · simp only [hAuth, ↓reduceIte] at hGov
+    rcases hGov with ⟨_, hRoot', hMinMono, hMaxMono, hDrift', hFid'⟩
+    refine ⟨?_, hDrift', Nat.le_trans hMaxMono hMaxPol, hFid',
+            Nat.le_trans hMinPol hMinMono, hRoot'.trans hRoot⟩
+    rw [hW', hWOk]
 
 /-- **Theorem (Conditional Invariant Preservation by Induction on Trace Length):**
     If `I(s₀)` holds at initialization, then every state `s_n` reachable in `n`
@@ -209,11 +210,11 @@ theorem anti_self_relaxation {s s' : SystemState} {c : TransitionCert}
     s.minFidelity ≤ s'.minFidelity ∧
     s'.maxDrift ≤ s.maxDrift := by
   rcases hA with ⟨_, _, _, _, _, hGov⟩
-  by_cases hAuth : c.humanAuthorized = true
+  cases hAuth : c.humanAuthorized
+  · simp only [hAuth, Bool.false_eq_true, ↓reduceIte] at hGov
+    exact ⟨hGov.1, Nat.le_of_eq hGov.2.1.symm, Nat.le_of_eq hGov.2.2⟩
   · simp only [hAuth, ↓reduceIte] at hGov
     exact ⟨hGov.2.1, hGov.2.2.1, hGov.2.2.2.1⟩
-  · simp only [hAuth, ↓reduceIte] at hGov
-    exact ⟨hGov.1, le_of_eq hGov.2.1.symm, le_of_eq hGov.2.2⟩
 
 /-- **Lemma (Non-Vacuity of Safe Recursive Capability Improvement):**
     There exists a pinned policy, valid initial state, and admissible autonomous

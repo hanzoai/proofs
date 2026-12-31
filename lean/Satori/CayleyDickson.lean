@@ -1,26 +1,24 @@
 /-
   Zen 8 / Satori — Cayley–Dickson Tower & Exact Sedenion Zero-Divisor Obstruction
 
-  Formalizes Spec §3 & §8:
+  Pure Lean 4.14.0 (zero external dependencies) formalization of Spec §3 & §8:
     - Exact recursive Cayley–Dickson doubling over `Int`:
         (a, b) * (c, d) = (a * c - conj(d) * b, d * a + b * conj(c))
         conj(a, b)      = (conj(a), -b)
         normSq(a, b)    = normSq(a) + normSq(b)
     - Tower: Int (dim 1) → ComplexZ (dim 2) → QuatZ (dim 4)
              → OctZ (dim 8) → SedZ (dim 16)
-    - Machine-checked theorems (complete proofs, no custom axioms):
-        1. `quat_mul_assoc`               : universal associativity in H
-        2. `quat_non_commutative`         : i * j ≠ j * i in H
-        3. `oct_not_associative`          : (e1 * e2) * e4 ≠ e1 * (e2 * e4) in O
-        4. `sedenion_zero_divisor_explicit`: (e3 + e10) * (e6 - e15) = 0 with normSq = 2
-        5. `sedenion_zero_divisor_obstruction`: ∃ a b, normSq a > 0 ∧ normSq b > 0 ∧ a * b = 0
-        6. `sedenion_norm_not_multiplicative` : ∃ a b, normSq (a * b) ≠ normSq a * normSq b
+    - Machine-checked theorems (complete proofs, zero external dependencies):
+        1. `quat_mul_assoc`                    : universal associativity in H
+        2. `quat_non_commutative`              : i * j ≠ j * i in H
+        3. `oct_not_associative`               : (e1 * e2) * e4 ≠ e1 * (e2 * e4) in O
+        4. `sedenion_zero_divisor_explicit`    : (e3 + e10) * (e6 - e15) = 0 with normSq = 2
+        5. `sedenion_zero_divisor_obstruction` : ∃ a b, normSq a > 0 ∧ normSq b > 0 ∧ a * b = 0
+        6. `sedenion_norm_not_multiplicative`  : ∃ a b, normSq (a * b) ≠ normSq a * normSq b
 
   Cross-checked against Z3 5.5.0 SMT-LIB2 proof:
     satori/geometry/cayley-dickson/sedenion_zero_divisor.smt2
 -/
-
-import Mathlib.Tactic.Ring
 
 namespace Satori.CayleyDickson
 
@@ -99,6 +97,23 @@ def sedZeroDivA : SedZ := CDAlg.add sE3 sE10
 /-- Canonical sedenion zero-divisor factor `b = e6 - e15`. -/
 def sedZeroDivB : SedZ := CDAlg.sub sE6 sE15
 
+/-! ## Pure-Kernel Integer Monomial Normalizers for Quaternion Associativity -/
+
+private theorem m_yzx (x y z : Int) : y * (z * x) = x * (y * z) := by
+  rw [Int.mul_comm z x, ← Int.mul_assoc, Int.mul_comm y x, Int.mul_assoc]
+
+private theorem m_zxy (x y z : Int) : z * (x * y) = x * (y * z) := by
+  rw [Int.mul_comm z (x * y), Int.mul_assoc]
+
+private theorem m_zyx (x y z : Int) : z * (y * x) = x * (y * z) := by
+  rw [Int.mul_comm y x, Int.mul_comm z (x * y), Int.mul_assoc]
+
+private theorem m_xzy (x y z : Int) : x * (z * y) = x * (y * z) := by
+  rw [Int.mul_comm z y]
+
+private theorem m_yxz (x y z : Int) : y * (x * z) = x * (y * z) := by
+  rw [← Int.mul_assoc, Int.mul_comm y x, Int.mul_assoc]
+
 /-! ## Machine-Checked Algebraic Tower Properties & Obstructions -/
 
 /-- **Theorem (Quaternion Associativity):** Multiplication in `QuatZ` is
@@ -108,8 +123,19 @@ theorem quat_mul_assoc (x y z : QuatZ) :
   rcases x with ⟨⟨x0, x1⟩, ⟨x2, x3⟩⟩
   rcases y with ⟨⟨y0, y1⟩, ⟨y2, y3⟩⟩
   rcases z with ⟨⟨z0, z1⟩, ⟨z2, z3⟩⟩
-  simp only [CDAlg.mul, CDAlg.add, CDAlg.sub, CDAlg.neg, CDAlg.conj, id, CD.mk.injEq]
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> ring
+  simp only [CDAlg.mul, CDAlg.add, CDAlg.sub, CDAlg.neg, CDAlg.conj, id, CD.mk.injEq,
+    Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.neg_mul, Int.mul_neg,
+    Int.neg_neg, Int.mul_assoc]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  all_goals
+    simp only [
+      m_yzx x0, m_yzx x1, m_yzx x2, m_yzx x3,
+      m_zxy x0, m_zxy x1, m_zxy x2, m_zxy x3,
+      m_zyx x0, m_zyx x1, m_zyx x2, m_zyx x3,
+      m_xzy x0, m_xzy x1, m_xzy x2, m_xzy x3,
+      m_yxz x0, m_yxz x1, m_yxz x2, m_yxz x3
+    ]
+    omega
 
 /-- **Theorem (Quaternion Non-Commutativity):** `i * j ≠ j * i` in `QuatZ`. -/
 theorem quat_non_commutative :

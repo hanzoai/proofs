@@ -1,17 +1,15 @@
 /-
   Zen 8 / Satori — Finite 2-Simplex Horn Fillers & Sheaf-Like Collective Descent
 
-  Formalizes Spec §6 (Horn-Filling Problem), §8 (Incompatible-Constraint Obstruction),
-  and §16 (Collective Witness Assembly / Sheaf Gluing over Overlapping Covers).
+  Pure Lean 4.14.0 (zero external dependencies) formalization of Spec §6
+  (Horn-Filling Problem), §8 (Incompatible-Constraint Obstruction), and §16
+  (Collective Witness Assembly / Sheaf Gluing over Overlapping Covers).
 
   Cross-checked against Z3 5.5.0 SMT-LIB2 proofs:
   - satori/horns/fillers/finite_horn_filler_and_obstruction.smt2
   - satori/witnesses/transport/federated_descent_gluing.smt2
 -/
 
-import Mathlib.Data.Rat.Init
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 import Satori.WitnessEncoding
 
 namespace Satori.HornDescent
@@ -65,11 +63,11 @@ theorem constructive_horn_filler {x0 x1 x2 : Vec4} {f01 f12 : Edge}
   have he : v2Add (linearEnc x0) (v2Add f01.delta f12.delta) = linearEnc x2 := by
     rw [← he12, ← he01]
     simp only [v2Add, Prod.mk.injEq]
-    constructor <;> ring
+    constructor <;> omega
   have hw : v2Add (linearWit x0) (v2Add f01.res f12.res) = linearWit x2 := by
     rw [← hw12, ← hw01]
     simp only [v2Add, Prod.mk.injEq]
-    constructor <;> ring
+    constructor <;> omega
   simp only [composeEdge, he, hw]
   exact witness_retraction x2
 
@@ -101,13 +99,13 @@ theorem incompatible_constraint_obstruction :
   have hd : f02.delta.1 = 4 := by
     have hEq := congrArg Prod.fst hFill.2.2.1
     simp only [f01, f12, x0, x1, x2, linearEnc, v2Add, v2Sub] at hEq
-    linarith
-  linarith
+    omega
+  omega
 
 /-! ## 2. Collective Witness Assembly: 3-Chart Sheaf Descent & Gluing (Spec §16) -/
 
 /-- A witness-paired slot datum `(encoded, residual)`. -/
-abbrev SlotPair := ℚ × ℚ
+abbrev SlotPair := Int × Int
 
 /-- Global 4-slot semantic witness state over `{0, 1, 2, 3}`. -/
 structure Global4 where
@@ -191,8 +189,8 @@ theorem descent_overlap_obstruction :
   rintro ⟨G, h1, h2, _⟩
   have hg1_a : G.g1 = (5, 1) := congrArg SecU1.u1_1 h1
   have hg1_b : G.g1 = (5, -1) := congrArg SecU2.u2_1 h2
-  have hEq : ((5 : ℚ), (1 : ℚ)) = (5, -1) := hg1_a.symm.trans hg1_b
-  have h1m1 : (1 : ℚ) = -1 := congrArg Prod.snd hEq
-  norm_num at h1m1
+  have hEq : ((5 : Int), (1 : Int)) = (5, -1) := hg1_a.symm.trans hg1_b
+  have h1m1 : (1 : Int) = -1 := congrArg Prod.snd hEq
+  omega
 
 end Satori.HornDescent
