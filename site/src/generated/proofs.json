@@ -13,10 +13,15 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "totalModules": 37,
-  "totalTheorems": 272,
-  "totalCheckedDeclarations": 333,
+  "totalModules": 42,
+  "totalTheorems": 308,
+  "totalCheckedDeclarations": 374,
   "categories": [
+    {
+      "name": "Satori & Hypergeometry",
+      "moduleCount": 5,
+      "theoremCount": 36
+    },
     {
       "name": "Core Protocols",
       "moduleCount": 9,
@@ -49,6 +54,413 @@
     }
   ],
   "modules": [
+    {
+      "id": "satori-cayley-dickson",
+      "moduleName": "Satori.CayleyDickson",
+      "namespace": "Satori.CayleyDickson",
+      "relativePath": "lean/Satori/CayleyDickson.lean",
+      "title": "Cayley–Dickson Tower & Sedenion Zero-Divisor Obstruction",
+      "subtitle": "Exact Doubling Z -> C -> H -> O -> S, Non-Associativity & Zero Divisors",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Machine-checked recursive Cayley-Dickson doubling tower over integers proving universal quaternion associativity, quaternion non-commutativity, octonion non-associativity, explicit sedenion zero divisor (e3 + e10) * (e6 - e15) = 0, and failure of norm multiplicativity at dimension 16.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1518",
+        "HIP-1519",
+        "ZIP-0903"
+      ],
+      "tags": [
+        "Cayley-Dickson",
+        "Octonions",
+        "Sedenions",
+        "Zero Divisors"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 5,
+      "totalCheckedCount": 11,
+      "linesOfCode": 178,
+      "theorems": [
+        {
+          "name": "quat_mul_assoc",
+          "qualifiedName": "Satori.CayleyDickson.quat_mul_assoc",
+          "kind": "theorem",
+          "line": 121,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean#L121"
+        },
+        {
+          "name": "quat_non_commutative",
+          "qualifiedName": "Satori.CayleyDickson.quat_non_commutative",
+          "kind": "theorem",
+          "line": 141,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean#L141"
+        },
+        {
+          "name": "oct_not_associative",
+          "qualifiedName": "Satori.CayleyDickson.oct_not_associative",
+          "kind": "theorem",
+          "line": 147,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean#L147"
+        },
+        {
+          "name": "sedenion_zero_divisor_explicit",
+          "qualifiedName": "Satori.CayleyDickson.sedenion_zero_divisor_explicit",
+          "kind": "theorem",
+          "line": 154,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean#L154"
+        },
+        {
+          "name": "sedenion_zero_divisor_obstruction",
+          "qualifiedName": "Satori.CayleyDickson.sedenion_zero_divisor_obstruction",
+          "kind": "theorem",
+          "line": 162,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean#L162"
+        },
+        {
+          "name": "sedenion_norm_not_multiplicative",
+          "qualifiedName": "Satori.CayleyDickson.sedenion_norm_not_multiplicative",
+          "kind": "theorem",
+          "line": 172,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean#L172"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "satori-network-evolution",
+      "moduleName": "Satori.NetworkEvolution",
+      "namespace": "Satori.NetworkEvolution",
+      "relativePath": "lean/Satori/NetworkEvolution.lean",
+      "title": "Natural-Transformation Network Substrate Co-Evolution",
+      "subtitle": "Zero-Loss Live Representation Upgrades v1 -> v2 -> v3 & Heterogeneous Interop",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Proves zero-loss live representation substrate upgrades via certified natural-transformation migrations D2 o eta = D1, functorial composition across arbitrary version chains, heterogeneous multi-version node interoperability, and uncertified lossy downgrade corruption.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1518",
+        "HIP-1519",
+        "ZIP-0903"
+      ],
+      "tags": [
+        "Natural Transformation",
+        "Substrate Evolution",
+        "Functoriality",
+        "Satori"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 7,
+      "linesOfCode": 264,
+      "theorems": [
+        {
+          "name": "substrate_upgrade_preserves_knowledge",
+          "qualifiedName": "Satori.NetworkEvolution.substrate_upgrade_preserves_knowledge",
+          "kind": "theorem",
+          "line": 67,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean#L67"
+        },
+        {
+          "name": "substrate_evolution_functorial",
+          "qualifiedName": "Satori.NetworkEvolution.substrate_evolution_functorial",
+          "kind": "theorem",
+          "line": 77,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean#L77"
+        },
+        {
+          "name": "substrate_chain_decode_invariant",
+          "qualifiedName": "Satori.NetworkEvolution.substrate_chain_decode_invariant",
+          "kind": "theorem",
+          "line": 119,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean#L119"
+        },
+        {
+          "name": "substrate_chain_evolution",
+          "qualifiedName": "Satori.NetworkEvolution.substrate_chain_evolution",
+          "kind": "theorem",
+          "line": 138,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean#L138"
+        },
+        {
+          "name": "heterogeneous_node_interoperability",
+          "qualifiedName": "Satori.NetworkEvolution.heterogeneous_node_interoperability",
+          "kind": "theorem",
+          "line": 152,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean#L152"
+        },
+        {
+          "name": "uncertified_downgrade_corrupts_knowledge",
+          "qualifiedName": "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge",
+          "kind": "theorem",
+          "line": 238,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean#L238"
+        },
+        {
+          "name": "non_vacuous_substrate_upgrade",
+          "qualifiedName": "Satori.NetworkEvolution.non_vacuous_substrate_upgrade",
+          "kind": "theorem",
+          "line": 247,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean#L247"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "satori-category-topology",
+      "moduleName": "Satori.CategoryTopology",
+      "namespace": "Satori.CategoryTopology",
+      "relativePath": "lean/Satori/CategoryTopology.lean",
+      "title": "Pushout Knowledge Editing, Hopf Twisted Cocycles & Witt Null Cone",
+      "subtitle": "Universal Pushout Merges, Global Section Obstruction & Split-Signature Isotropic Basis",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Proves the universal property and conflict obstruction for pushout knowledge editing over partial semantic lexicons, Hopf twisted-cocycle local-section existence vs global-section obstruction, and split-signature Witt isotropic null-cone degeneracy in Conformal Geometric Algebra.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1518",
+        "HIP-1519",
+        "ZIP-0903"
+      ],
+      "tags": [
+        "Pushout",
+        "Hopf Cocycle",
+        "Witt Null Cone",
+        "Cl(4,1)"
+      ],
+      "theoremCount": 9,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 9,
+      "linesOfCode": 281,
+      "theorems": [
+        {
+          "name": "pushout_edit_universal",
+          "qualifiedName": "Satori.CategoryTopology.pushout_edit_universal",
+          "kind": "theorem",
+          "line": 46,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L46"
+        },
+        {
+          "name": "pushout_conflict_obstruction",
+          "qualifiedName": "Satori.CategoryTopology.pushout_conflict_obstruction",
+          "kind": "theorem",
+          "line": 112,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L112"
+        },
+        {
+          "name": "twisted_bundle_local_sections_exist",
+          "qualifiedName": "Satori.CategoryTopology.twisted_bundle_local_sections_exist",
+          "kind": "theorem",
+          "line": 163,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L163"
+        },
+        {
+          "name": "twisted_bundle_global_section_obstruction",
+          "qualifiedName": "Satori.CategoryTopology.twisted_bundle_global_section_obstruction",
+          "kind": "theorem",
+          "line": 171,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L171"
+        },
+        {
+          "name": "twisted_cocycle_not_coboundary",
+          "qualifiedName": "Satori.CategoryTopology.twisted_cocycle_not_coboundary",
+          "kind": "theorem",
+          "line": 183,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L183"
+        },
+        {
+          "name": "untwisted_bundle_global_section_exists",
+          "qualifiedName": "Satori.CategoryTopology.untwisted_bundle_global_section_exists",
+          "kind": "theorem",
+          "line": 195,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L195"
+        },
+        {
+          "name": "witt_isotropic_null_vector_exists",
+          "qualifiedName": "Satori.CategoryTopology.witt_isotropic_null_vector_exists",
+          "kind": "theorem",
+          "line": 235,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L235"
+        },
+        {
+          "name": "split_polarization_identity",
+          "qualifiedName": "Satori.CategoryTopology.split_polarization_identity",
+          "kind": "theorem",
+          "line": 247,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L247"
+        },
+        {
+          "name": "witt_null_cone_characterization",
+          "qualifiedName": "Satori.CategoryTopology.witt_null_cone_characterization",
+          "kind": "theorem",
+          "line": 260,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean#L260"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "satori-witness-encoding",
+      "moduleName": "Satori.WitnessEncoding",
+      "namespace": "Satori.WitnessEncoding",
+      "relativePath": "lean/Satori/WitnessEncoding.lean",
+      "title": "Satori Witness-Augmented Encoding & Invariant Safety",
+      "subtitle": "Fibered Retraction D(E(x), W(x)) = x, Lossy Obstruction & Anti-Self-Relaxation",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of augmented injectivity, exact constructive witness retraction, lossy non-injectivity obstruction without off-shell residuals, conditional invariant preservation, verifier immutability separation, and non-vacuous capability improvement.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1518",
+        "HIP-1519",
+        "ZIP-0903"
+      ],
+      "tags": [
+        "Satori",
+        "Witness Encoding",
+        "Retraction",
+        "Safety"
+      ],
+      "theoremCount": 8,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 8,
+      "linesOfCode": 239,
+      "theorems": [
+        {
+          "name": "witnessed_encoding_injective",
+          "qualifiedName": "Satori.WitnessEncoding.witnessed_encoding_injective",
+          "kind": "theorem",
+          "line": 38,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L38"
+        },
+        {
+          "name": "witness_retraction",
+          "qualifiedName": "Satori.WitnessEncoding.witness_retraction",
+          "kind": "theorem",
+          "line": 70,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L70"
+        },
+        {
+          "name": "lossy_non_injectivity_obstruction",
+          "qualifiedName": "Satori.WitnessEncoding.lossy_non_injectivity_obstruction",
+          "kind": "theorem",
+          "line": 86,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L86"
+        },
+        {
+          "name": "admissible_preserves_invariant",
+          "qualifiedName": "Satori.WitnessEncoding.admissible_preserves_invariant",
+          "kind": "theorem",
+          "line": 161,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L161"
+        },
+        {
+          "name": "conditional_invariant_preservation",
+          "qualifiedName": "Satori.WitnessEncoding.conditional_invariant_preservation",
+          "kind": "theorem",
+          "line": 184,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L184"
+        },
+        {
+          "name": "verifier_immutability_separation",
+          "qualifiedName": "Satori.WitnessEncoding.verifier_immutability_separation",
+          "kind": "theorem",
+          "line": 195,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L195"
+        },
+        {
+          "name": "anti_self_relaxation",
+          "qualifiedName": "Satori.WitnessEncoding.anti_self_relaxation",
+          "kind": "theorem",
+          "line": 207,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L207"
+        },
+        {
+          "name": "non_vacuous_capability_improvement",
+          "qualifiedName": "Satori.WitnessEncoding.non_vacuous_capability_improvement",
+          "kind": "theorem",
+          "line": 223,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean#L223"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "satori-horn-descent",
+      "moduleName": "Satori.HornDescent",
+      "namespace": "Satori.HornDescent",
+      "relativePath": "lean/Satori/HornDescent.lean",
+      "title": "Simplicial 2-Horn Fillers & Federated Sheaf Descent",
+      "subtitle": "Constructive Lambda^2_1 Fillers, Overlap Gluing & Incompatible-Constraint Obstruction",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Proves constructive 2-simplex horn filling by witness-carrying cocycle composition, filler uniqueness, universal semantic fidelity across composed morphisms, incompatible-constraint obstructions, and collective sheaf-like descent gluing over overlapping federated covers.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "HIP-1518",
+        "HIP-1519",
+        "ZIP-0903"
+      ],
+      "tags": [
+        "Horn Filling",
+        "Sheaf Descent",
+        "Cocycle",
+        "Satori"
+      ],
+      "theoremCount": 6,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 6,
+      "linesOfCode": 197,
+      "theorems": [
+        {
+          "name": "constructive_horn_filler",
+          "qualifiedName": "Satori.HornDescent.constructive_horn_filler",
+          "kind": "theorem",
+          "line": 57,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean#L57"
+        },
+        {
+          "name": "horn_filler_unique",
+          "qualifiedName": "Satori.HornDescent.horn_filler_unique",
+          "kind": "theorem",
+          "line": 76,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean#L76"
+        },
+        {
+          "name": "incompatible_constraint_obstruction",
+          "qualifiedName": "Satori.HornDescent.incompatible_constraint_obstruction",
+          "kind": "theorem",
+          "line": 90,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean#L90"
+        },
+        {
+          "name": "sheaf_locality",
+          "qualifiedName": "Satori.HornDescent.sheaf_locality",
+          "kind": "theorem",
+          "line": 152,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean#L152"
+        },
+        {
+          "name": "sheaf_gluing_existence",
+          "qualifiedName": "Satori.HornDescent.sheaf_gluing_existence",
+          "kind": "theorem",
+          "line": 167,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean#L167"
+        },
+        {
+          "name": "descent_overlap_obstruction",
+          "qualifiedName": "Satori.HornDescent.descent_overlap_obstruction",
+          "kind": "theorem",
+          "line": 183,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean#L183"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
     {
       "id": "hanzo-atomic-billing-ledger",
       "moduleName": "Hanzo.AtomicBillingLedger",

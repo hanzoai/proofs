@@ -57,6 +57,22 @@ export interface ProofCorpus {
   modules: ProofModule[]
 }
 
+export interface SatoriSuiteConfig {
+  title: string
+  subtitle: string
+  leanVersion: string
+  leanModules: number
+  leanTheorems: number
+  z3Version: string
+  z3Obligations: number
+  agdaModules: number
+  graphNodes: number
+  specs: string[]
+  graphUrl: string
+  satoriDirUrl: string
+  witnessPath: string
+}
+
 export interface SiteConfig {
   name: string
   fullName: string
@@ -69,6 +85,7 @@ export interface SiteConfig {
   zooProofsUrl: string
   luxProofsUrl: string
   corpus: ProofCorpus
+  satoriSuite: SatoriSuiteConfig
 }
 
 const corpus = generatedProofs as ProofCorpus
@@ -77,7 +94,7 @@ export const siteConfig: SiteConfig = {
   name: 'Hanzo AI',
   fullName: 'Hanzo AI Research',
   description:
-    'Machine-checked Lean 4 formal verification suite for Hanzo protocols, cryptographic transports, blind egress custody, atomic credit ledgers, HA consensus, memory banks, orthogonal projection, and AI compute markets.',
+    'Machine-checked Lean 4 formal verification suite for Hanzo protocols, Satori Cayley-Dickson & Cl(4,1) witness encoding, cryptographic transports, blind egress custody, atomic credit ledgers, HA consensus, memory banks, orthogonal projection, and AI compute markets.',
   website: 'https://hanzo.ai',
   github: 'https://github.com/hanzoai',
   proofsRepo: corpus.repository,
@@ -86,9 +103,29 @@ export const siteConfig: SiteConfig = {
   zooProofsUrl: 'https://proofs.zoo.ngo',
   luxProofsUrl: 'https://proofs.lux.network',
   corpus,
+  satoriSuite: {
+    title: 'Satori Formal Verification Suite',
+    subtitle:
+      'Cayley-Dickson zero-divisor obstructions, Cl(4,1) Witt null cones, witness-augmented retraction D(E(x), W(x)) = x, simplicial 2-horn sheaf descent, and natural-transformation substrate evolution.',
+    leanVersion: '4.14.0',
+    leanModules: 5,
+    leanTheorems: 36,
+    z3Version: '5.5.0',
+    z3Obligations: 29,
+    agdaModules: 3,
+    graphNodes: 60,
+    specs: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    graphUrl: `${corpus.repository}/blob/main/graph/dependency-graph.json`,
+    satoriDirUrl: `${corpus.repository}/tree/main/satori`,
+    witnessPath: '/witness',
+  },
 }
 
-export function hipUrl(hip: string): string {
-  const num = hip.replace(/^HIP-0*/i, '')
+export function hipUrl(spec: string): string {
+  if (/^ZIP-/i.test(spec)) {
+    const num = spec.replace(/^ZIP-0*/i, '')
+    return `https://zips.zoo.ngo/zip-${num.padStart(4, '0')}`
+  }
+  const num = spec.replace(/^HIP-0*/i, '')
   return `https://hips.hanzo.ai/hip-${num.padStart(4, '0')}`
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { Moon, Sun } from 'lucide-react'
+import { Moon, Sparkles, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import type { SiteConfig } from '@/config/proofs'
 
@@ -27,7 +27,14 @@ export function Header({ config }: HeaderProps) {
             </div>
           </a>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <a
+              href={config.satoriSuite.witnessPath}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 text-xs font-mono text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-400 transition-colors"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Witness Explorer</span>
+            </a>
             <nav className="hidden md:flex items-center gap-5 text-sm">
               <a
                 href={config.papersUrl}

@@ -366,9 +366,55 @@ const MODULE_METADATA = {
     abstract:
       'Proves strict height advancement for anchored Merkle roots, deterministic rejection of retroactive heights <= latest, immediate read-after-write visibility, and full state isolation across independent applications.',
   },
+  'Satori/WitnessEncoding.lean': {
+    title: 'Satori Witness-Augmented Encoding & Invariant Safety',
+    subtitle: 'Fibered Retraction D(E(x), W(x)) = x, Lossy Obstruction & Anti-Self-Relaxation',
+    category: 'Satori & Hypergeometry',
+    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    tags: ['Satori', 'Witness Encoding', 'Retraction', 'Safety'],
+    abstract:
+      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of augmented injectivity, exact constructive witness retraction, lossy non-injectivity obstruction without off-shell residuals, conditional invariant preservation, verifier immutability separation, and non-vacuous capability improvement.',
+  },
+  'Satori/CayleyDickson.lean': {
+    title: 'Cayley–Dickson Tower & Sedenion Zero-Divisor Obstruction',
+    subtitle: 'Exact Doubling Z -> C -> H -> O -> S, Non-Associativity & Zero Divisors',
+    category: 'Satori & Hypergeometry',
+    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    tags: ['Cayley-Dickson', 'Octonions', 'Sedenions', 'Zero Divisors'],
+    abstract:
+      'Machine-checked recursive Cayley-Dickson doubling tower over integers proving universal quaternion associativity, quaternion non-commutativity, octonion non-associativity, explicit sedenion zero divisor (e3 + e10) * (e6 - e15) = 0, and failure of norm multiplicativity at dimension 16.',
+  },
+  'Satori/HornDescent.lean': {
+    title: 'Simplicial 2-Horn Fillers & Federated Sheaf Descent',
+    subtitle: 'Constructive Lambda^2_1 Fillers, Overlap Gluing & Incompatible-Constraint Obstruction',
+    category: 'Satori & Hypergeometry',
+    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    tags: ['Horn Filling', 'Sheaf Descent', 'Cocycle', 'Satori'],
+    abstract:
+      'Proves constructive 2-simplex horn filling by witness-carrying cocycle composition, filler uniqueness, universal semantic fidelity across composed morphisms, incompatible-constraint obstructions, and collective sheaf-like descent gluing over overlapping federated covers.',
+  },
+  'Satori/NetworkEvolution.lean': {
+    title: 'Natural-Transformation Network Substrate Co-Evolution',
+    subtitle: 'Zero-Loss Live Representation Upgrades v1 -> v2 -> v3 & Heterogeneous Interop',
+    category: 'Satori & Hypergeometry',
+    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    tags: ['Natural Transformation', 'Substrate Evolution', 'Functoriality', 'Satori'],
+    abstract:
+      'Proves zero-loss live representation substrate upgrades via certified natural-transformation migrations D2 o eta = D1, functorial composition across arbitrary version chains, heterogeneous multi-version node interoperability, and uncertified lossy downgrade corruption.',
+  },
+  'Satori/CategoryTopology.lean': {
+    title: 'Pushout Knowledge Editing, Hopf Twisted Cocycles & Witt Null Cone',
+    subtitle: 'Universal Pushout Merges, Global Section Obstruction & Split-Signature Isotropic Basis',
+    category: 'Satori & Hypergeometry',
+    hips: ['HIP-1518', 'HIP-1519', 'ZIP-0903'],
+    tags: ['Pushout', 'Hopf Cocycle', 'Witt Null Cone', 'Cl(4,1)'],
+    abstract:
+      'Proves the universal property and conflict obstruction for pushout knowledge editing over partial semantic lexicons, Hopf twisted-cocycle local-section existence vs global-section obstruction, and split-signature Witt isotropic null-cone degeneracy in Conformal Geometric Algebra.',
+  },
 }
 
 const CATEGORY_ORDER = [
+  'Satori & Hypergeometry',
   'Core Protocols',
   'Agents & Alignment',
   'ML & Inference',
@@ -553,6 +599,11 @@ function main() {
     <loc>${SITE_URL}/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}/witness/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>${SITE_URL}/proofs.json</loc>
