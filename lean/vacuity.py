@@ -2,7 +2,7 @@
 from __future__ import annotations
 """Report declarations that carry less than they appear to.
 
-Four ways a corpus can look larger than it is, all invisible to a build:
+Five ways a corpus can look larger than it is, all invisible to a build:
 
 `... True`. `axiom mlwe_b_hard : forall (rp : RingParams), True` asserts nothing
 — `True` is provable by `trivial`, so it constrains no model and a theorem
@@ -17,7 +17,10 @@ about P.
 
 An absent proof. `sorry` and `admit` close a goal by assertion. Both compile.
 
-Lean accepts all four, `lake build` goes green, and an axiom count looks like
+A declared `axiom`, which is believed rather than proved, whether or not a
+theorem rests on it yet.
+
+Lean accepts all five, `lake build` goes green, and an axiom count looks like
 honest bookkeeping. So all are counted here, next to the build that cannot see
 them, and counted over comment-stripped source — the naive grep for `sorry`
 matches the word in prose and reports a corpus as unfinished when it is not.
@@ -39,14 +42,34 @@ DECL = re.compile(
     r"(?:private |protected |noncomputable |partial |unsafe |scoped |local |nonrec )*"
     r"(axiom|theorem|lemma|def)\s+([A-Za-z_][A-Za-z0-9_.'!?]*)"
 )
-BLOCK = re.compile(r"/-.*?-/", re.S)
+# What can change the reading: outside a block comment a string, the char '"',
+# a line comment or an opener; inside one only an opener or a closer.
+CODE = re.compile(r""""(?:\\.|[^"\\])*"|'"'|--[^\n]*|/-""", re.S)
+COMMENT = re.compile(r"/-|-/")
 
 
 def strip(text: str) -> str:
-    """Remove block and line comments, then blank lines."""
-    text = BLOCK.sub(" ", text)
-    lines = (re.sub(r"--.*$", "", ln) for ln in text.splitlines())
-    return "\n".join(ln for ln in lines if ln.strip())
+    """Remove line and nested block comments, then blank lines.
+
+    One pass, so a `/-` inside a line comment opens nothing.
+    """
+    kept, depth, pos = [], 0, 0
+    while m := (COMMENT if depth else CODE).search(text, pos):
+        token = m.group()
+        if not depth:
+            kept.append(text[pos:m.start()])
+        if token == "/-":
+            depth += 1
+        elif token == "-/":
+            depth -= 1
+            if not depth:
+                kept.append(" ")
+        elif not token.startswith("--"):
+            kept.append(token)
+        pos = m.end()
+    if not depth:
+        kept.append(text[pos:])
+    return "\n".join(ln for ln in "".join(kept).splitlines() if ln.strip())
 
 
 def declarations(path: Path):
@@ -109,7 +132,7 @@ def vacuous(body: str, kind: str) -> str | None:
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     strict = "--strict" in sys.argv
-    found, open_goals = [], []
+    found, open_goals, axioms = [], [], []
     for path in sorted(root.rglob("*.lean")):
         # .lake holds the fetched dependencies. Counting Mathlib's declarations
         # as ours inflates every number here, and only after a build — so the
@@ -124,6 +147,8 @@ def main() -> int:
         for n, text in enumerate(strip(source).splitlines(), 1):
             if re.search(r"\b(sorry|admit)\b", text):
                 open_goals.append((rel, n, text.strip()))
+            if re.search(r"\baxiom\b", text):
+                axioms.append((rel, text.strip()))
 
     by_kind = {}
     for _, _, kind, _, _ in found:
@@ -133,6 +158,8 @@ def main() -> int:
         print(f"{path}:{line}: {kind} {name} {why}")
     for path, line, text in open_goals:
         print(f"{path}:{line}: unproved goal: {text}")
+    for path, text in axioms:
+        print(f"{path}: declared axiom: {text}")
 
     print(f"\nvacuous declarations: {len(found)}", end="")
     if by_kind:
@@ -140,8 +167,9 @@ def main() -> int:
     else:
         print()
     print(f"unproved goals:       {len(open_goals)}")
+    print(f"declared axioms:      {len(axioms)}")
 
-    return 1 if (strict and (found or open_goals)) else 0
+    return 1 if (strict and (found or open_goals or axioms)) else 0
 
 
 if __name__ == "__main__":
