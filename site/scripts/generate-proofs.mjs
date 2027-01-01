@@ -465,6 +465,15 @@ const MODULE_METADATA = {
     abstract:
       'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of checked witness spaces W(p) = {w | V(p,w)=true}, associative unital witness monoids (W, w_id, *), the witnessed morphism category (f, w_f) with checked composition (g o f, w_g * w_f), Goguen-Burstall logical institutions (Sign, Sen, Mod, |=), and sound witness-carrying institution translations preserving entailment across distinct foundational logics, each backed by explicit negative controls and non-vacuity witnesses.',
   },
+  'Satori/HopfSymbolicDynamics.lean': {
+    title: 'Hopf Fibration (S³ → S²), Symbolic Dynamics & Lexicon Soundness',
+    subtitle: 'Exact Quaternion Hopf Map, S¹ Fiber Invariance, Double-Cover Antipodality & Orbit Word Equivariance',
+    category: 'Satori & Hypergeometry',
+    hips: ['ZIP-0903', 'ZIP-0904', 'HIP-1518', 'HIP-1519'],
+    tags: ['Hopf Fibration', 'Quaternions', 'Symbolic Dynamics', 'Lexicon', 'Satori'],
+    abstract:
+      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) over exact integral quaternions proving the Hopf map matches q · i · q̄, preserves spherical norm ||hopfMap q||² = (||q||²)², is invariant under arbitrary unit S¹ phase rotors (c² + s² = 1) and antipodal negation (-q), guarantees zero discrete ambiguity for arbitrary spherical lexicon partitions, and lifts inductively to arbitrary finite symbolic-dynamics orbit words with an explicit non-vacuity 8-octant witness.',
+  },
 }
 
 const CATEGORY_ORDER = [

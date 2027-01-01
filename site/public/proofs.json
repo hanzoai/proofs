@@ -13,14 +13,14 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "totalModules": 46,
-  "totalTheorems": 373,
-  "totalCheckedDeclarations": 439,
+  "totalModules": 47,
+  "totalTheorems": 380,
+  "totalCheckedDeclarations": 453,
   "categories": [
     {
       "name": "Satori & Hypergeometry",
-      "moduleCount": 9,
-      "theoremCount": 101
+      "moduleCount": 10,
+      "theoremCount": 108
     },
     {
       "name": "Core Protocols",
@@ -236,6 +236,88 @@
         }
       ],
       "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "satori-hopf-symbolic-dynamics",
+      "moduleName": "Satori.HopfSymbolicDynamics",
+      "namespace": "Satori.HopfSymbolicDynamics",
+      "relativePath": "lean/Satori/HopfSymbolicDynamics.lean",
+      "title": "Hopf Fibration (S³ → S²), Symbolic Dynamics & Lexicon Soundness",
+      "subtitle": "Exact Quaternion Hopf Map, S¹ Fiber Invariance, Double-Cover Antipodality & Orbit Word Equivariance",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) over exact integral quaternions proving the Hopf map matches q · i · q̄, preserves spherical norm ||hopfMap q||² = (||q||²)², is invariant under arbitrary unit S¹ phase rotors (c² + s² = 1) and antipodal negation (-q), guarantees zero discrete ambiguity for arbitrary spherical lexicon partitions, and lifts inductively to arbitrary finite symbolic-dynamics orbit words with an explicit non-vacuity 8-octant witness.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "ZIP-0903",
+        "ZIP-0904",
+        "HIP-1518",
+        "HIP-1519"
+      ],
+      "tags": [
+        "Hopf Fibration",
+        "Quaternions",
+        "Symbolic Dynamics",
+        "Lexicon",
+        "Satori"
+      ],
+      "theoremCount": 7,
+      "helperLemmaCount": 7,
+      "totalCheckedCount": 14,
+      "linesOfCode": 288,
+      "theorems": [
+        {
+          "name": "hopf_eq_quat_conjugation",
+          "qualifiedName": "Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation",
+          "kind": "theorem",
+          "line": 145,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean#L145"
+        },
+        {
+          "name": "hopf_sphere_norm",
+          "qualifiedName": "Satori.HopfSymbolicDynamics.hopf_sphere_norm",
+          "kind": "theorem",
+          "line": 170,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean#L170"
+        },
+        {
+          "name": "hopf_fiber_invariance",
+          "qualifiedName": "Satori.HopfSymbolicDynamics.hopf_fiber_invariance",
+          "kind": "theorem",
+          "line": 183,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean#L183"
+        },
+        {
+          "name": "hopf_antipodal_invariance",
+          "qualifiedName": "Satori.HopfSymbolicDynamics.hopf_antipodal_invariance",
+          "kind": "theorem",
+          "line": 203,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean#L203"
+        },
+        {
+          "name": "symbolic_partition_fiber_soundness",
+          "qualifiedName": "Satori.HopfSymbolicDynamics.symbolic_partition_fiber_soundness",
+          "kind": "theorem",
+          "line": 213,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean#L213"
+        },
+        {
+          "name": "symbolic_word_fiber_equivariance",
+          "qualifiedName": "Satori.HopfSymbolicDynamics.symbolic_word_fiber_equivariance",
+          "kind": "theorem",
+          "line": 240,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean#L240"
+        },
+        {
+          "name": "hopf_symbolic_nonvacuous_witness",
+          "qualifiedName": "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness",
+          "kind": "theorem",
+          "line": 272,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean#L272"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean",
       "githubUrl": "https://github.com/hanzoai/proofs"
     },
     {

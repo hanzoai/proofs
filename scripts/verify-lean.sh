@@ -42,6 +42,7 @@ import Satori.HypergeometricCSG
 import Satori.ArtificialSociety
 import Satori.CertifiedEvolution
 import Satori.WitnessAlgebra
+import Satori.HopfSymbolicDynamics
 
 #print axioms Satori.WitnessEncoding.witnessed_encoding_injective
 #print axioms Satori.WitnessEncoding.witness_retraction
@@ -152,6 +153,14 @@ import Satori.WitnessAlgebra
 #print axioms Satori.WitnessAlgebra.institution_translation_comp_preserves_satisfaction
 #print axioms Satori.WitnessAlgebra.institution_negative_control_unsound_rejected
 #print axioms Satori.WitnessAlgebra.institution_concrete_nonvacuous
+
+#print axioms Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation
+#print axioms Satori.HopfSymbolicDynamics.hopf_sphere_norm
+#print axioms Satori.HopfSymbolicDynamics.hopf_fiber_invariance
+#print axioms Satori.HopfSymbolicDynamics.hopf_antipodal_invariance
+#print axioms Satori.HopfSymbolicDynamics.symbolic_partition_fiber_soundness
+#print axioms Satori.HopfSymbolicDynamics.symbolic_word_fiber_equivariance
+#print axioms Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness
 EOF
 )"
 
@@ -166,8 +175,8 @@ if printf '%s\n' "$AX_LINES" | grep -E 'sorryAx|ofReduceBool|trustCompiler|Class
 fi
 
 COUNT="$(printf '%s\n' "$AX_LINES" | wc -l | tr -d ' ')"
-if [[ "$COUNT" -ne 101 ]]; then
-  echo "FAIL: expected 101 audited Satori theorems, got $COUNT" >&2
+if [[ "$COUNT" -ne 108 ]]; then
+  echo "FAIL: expected 108 audited Satori theorems, got $COUNT" >&2
   exit 1
 fi
 

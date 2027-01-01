@@ -1,21 +1,21 @@
 {
-  "receipt_id": "satori-lean4-verification-2027-01-01-away-referee-complete",
+  "receipt_id": "satori-lean4-verification-2027-01-01-hopf-symdyn",
   "prover": "lean4",
   "binary": "lean",
   "lake_binary": "lake",
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
   "command": "./scripts/verify-lean.sh",
-  "timestamp_utc": "2027-01-01T00:26:00Z",
+  "timestamp_utc": "2027-01-01T01:14:00Z",
   "exit_code": 0,
   "status": "lean4-4.14.0-verified",
   "summary": {
-    "modules_built": 9,
-    "theorems_verified": 101,
-    "corpus_modules_built": 46,
-    "corpus_theorems_queried": 373,
-    "corpus_proved_outright": 373,
-    "corpus_checked_declarations": 439,
+    "modules_built": 10,
+    "theorems_verified": 108,
+    "corpus_modules_built": 47,
+    "corpus_theorems_queried": 380,
+    "corpus_proved_outright": 380,
+    "corpus_checked_declarations": 453,
     "corpus_resting_on_axioms": 0,
     "sorry_count": 0,
     "custom_axiom_count": 0,
@@ -178,6 +178,19 @@
         {"name": "Satori.WitnessAlgebra.institution_translation_comp_preserves_satisfaction", "axioms": []},
         {"name": "Satori.WitnessAlgebra.institution_negative_control_unsound_rejected", "axioms": []},
         {"name": "Satori.WitnessAlgebra.institution_concrete_nonvacuous", "axioms": []}
+      ]
+    },
+    {
+      "path": "lean/Satori/HopfSymbolicDynamics.lean",
+      "sha256": "5c9be61c4f0f821b3bfba314709bd77fd748fb80a1e35a45a3384638a7f79794",
+      "theorems": [
+        {"name": "Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HopfSymbolicDynamics.hopf_sphere_norm", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HopfSymbolicDynamics.hopf_fiber_invariance", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HopfSymbolicDynamics.hopf_antipodal_invariance", "axioms": ["propext"]},
+        {"name": "Satori.HopfSymbolicDynamics.symbolic_partition_fiber_soundness", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HopfSymbolicDynamics.symbolic_word_fiber_equivariance", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness", "axioms": []}
       ]
     }
   ]

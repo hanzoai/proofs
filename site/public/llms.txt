@@ -3,8 +3,8 @@
 > Machine-checked Lean 4.14.0 formal verification suite for Hanzo protocols, AI agents, ML runtimes, gateway, KMS, compute markets, and CRDTs.
 
 - Proof Assistant: Lean 4.14.0 (pure kernel, zero external dependencies)
-- Verified Modules: 46
-- Public Machine-Checked Theorems: 373 (439 total checked theorem/lemma declarations)
+- Verified Modules: 47
+- Public Machine-Checked Theorems: 380 (453 total checked theorem/lemma declarations)
 - Integrity: 0 sorry, 0 admit, 0 custom axioms (standard Lean kernel axioms only)
 - Machine-Readable Index: https://proofs.hanzo.ai/proofs.json
 - Source Repository: https://github.com/hanzoai/proofs
@@ -23,6 +23,12 @@
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean
 - Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of hot-loadable epistemic lens inhabitation and valid back-translation, categorical lens composition, superadditive emergent collective epistemology where composed agents derive truths unreachable by either agent alone, and stratified self-bootstrapping symbolic packet soundness with fail-closed key locking.
 - Theorems: `epistemic_inhabitation_back_translation`, `epistemic_lens_comp_sound`, `epistemic_lens_roundtrip_validity`, `society_compose_preserves_individual`, `formalist_cannot_derive_R`, `geometer_cannot_derive_R`, `emergent_collective_epistemology`, `bootstrap_state_induction`, `stratified_bootstrap_soundness`, `bootstrap_locked_without_key`, `bootstrap_concrete_packet_witness`
+
+### Hopf Fibration (S³ → S²), Symbolic Dynamics & Lexicon Soundness [ZIP-0903, ZIP-0904, HIP-1518, HIP-1519]
+- Module: `Satori.HopfSymbolicDynamics` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean
+- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) over exact integral quaternions proving the Hopf map matches q · i · q̄, preserves spherical norm ||hopfMap q||² = (||q||²)², is invariant under arbitrary unit S¹ phase rotors (c² + s² = 1) and antipodal negation (-q), guarantees zero discrete ambiguity for arbitrary spherical lexicon partitions, and lifts inductively to arbitrary finite symbolic-dynamics orbit words with an explicit non-vacuity 8-octant witness.
+- Theorems: `hopf_eq_quat_conjugation`, `hopf_sphere_norm`, `hopf_fiber_invariance`, `hopf_antipodal_invariance`, `symbolic_partition_fiber_soundness`, `symbolic_word_fiber_equivariance`, `hopf_symbolic_nonvacuous_witness`
 
 ### Hypergeometric Conformal CSG & Signed Distance Field Lexicons [ZIP-0903, ZIP-0904, HIP-1518, HIP-1519]
 - Module: `Satori.HypergeometricCSG` (12 theorems)
