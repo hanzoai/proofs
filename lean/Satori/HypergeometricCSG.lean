@@ -28,9 +28,12 @@ universe u
 
 /-! ## 1. Signed Distance Field & CSG Algebra Definitions -/
 
-/-- Exact integer-valued Signed Distance Field over ambient space `X`.
+/-- Exact integer-valued algebraic signed implicit field over ambient space `X`.
     Convention: `f x ≤ 0` denotes semantic membership (`< 0` interior,
-    `= 0` boundary, `> 0` exterior). -/
+    `= 0` boundary, `> 0` exterior). Note that pointwise `min`/`max` CSG
+    preserves exact sign / set-membership semantics (and 1-Lipschitz bounds
+    on unit-gradient Euclidean SDFs, though exact Euclidean distance can break
+    at interior/exterior corners). -/
 abbrev SDF (X : Type u) := X → Int
 
 /-- Semantic region membership: `x` lies inside or on the boundary of `f`. -/
@@ -173,9 +176,11 @@ structure Point2 where
 def distSq2 (p c : Point2) : Int :=
   (p.x - c.x) * (p.x - c.x) + (p.y - c.y) * (p.y - c.y)
 
-/-- Exact conformal ball Signed Distance Field `|p - c|^2 - r^2`, matching the
-    conformal inner-product test `-2 (P · S)` in `Cl(3, 1)` without square-root
-    or floating-point approximation. -/
+/-- Exact algebraic signed implicit field `|p - c|^2 - r^2` for a conformal
+    ball, matching `-2 (P · S)` in `Cl(3, 1)` without square-root or
+    floating-point approximation. Preserves exact zero-level-set and sign
+    semantics (unit-gradient Euclidean SDF holds after radial normalization
+    `|p - c| - r`). -/
 def conformalBallSDF (c : Point2) (r : Int) : SDF Point2 :=
   fun p => distSq2 p c - r * r
 

@@ -454,7 +454,16 @@ const MODULE_METADATA = {
       'Meta-Topos',
     ],
     abstract:
-      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of the Level III safe evolutionary category I_safe and inductive lineage preservation, non-aggregated hard-gate conjunction rejecting any invariant violation regardless of quality/efficiency scores, root kernel K0 verifier refinement soundness/transitivity and fail-closed untrusted policy mutation blocking, 4-state horn filling semantics separating Unresolved from ProvenObstruction, explicit certificate-bound WitnessedMemory promotion, and glued local meta-topos epistemic optics preserving global readout adequacy.',
+      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of the Level III safe evolutionary category I_safe (including active-boundary acceptance closure) and inductive lineage preservation, non-aggregated hard-gate conjunction rejecting any invariant violation regardless of quality/efficiency scores, root kernel K0 verifier refinement soundness/transitivity (with explicit counterexample distinguishing soundness from monotonic acceptance-set inclusion) and fail-closed untrusted policy mutation blocking, 4-state horn filling semantics separating Unresolved from ProvenObstruction, explicit certificate-bound WitnessedMemory promotion, and glued local meta-topos epistemic optics preserving global readout adequacy.',
+  },
+  'Satori/WitnessAlgebra.lean': {
+    title: 'Witnessed Morphism Category & Goguen–Burstall Witnessed Institutions',
+    subtitle: 'Checked Witness Monoid Composition (⋆), Negative Controls & Cross-Institution Satisfaction Preservation',
+    category: 'Satori & Hypergeometry',
+    hips: ['ZIP-0903', 'ZIP-0908', 'HIP-1518', 'HIP-1519'],
+    tags: ['Witness Algebra', 'Category', 'Institutions', 'Goguen-Burstall', 'Comorphism'],
+    abstract:
+      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of checked witness spaces W(p) = {w | V(p,w)=true}, associative unital witness monoids (W, w_id, *), the witnessed morphism category (f, w_f) with checked composition (g o f, w_g * w_f), Goguen-Burstall logical institutions (Sign, Sen, Mod, |=), and sound witness-carrying institution translations preserving entailment across distinct foundational logics, each backed by explicit negative controls and non-vacuity witnesses.',
   },
 }
 

@@ -29,7 +29,7 @@ fi
 # 2. Build all Satori modules
 (cd "$LEAN_DIR" && "$LAKE_BIN" build Satori)
 
-# 3. Kernel axiom audit across all 82 Satori theorems
+# 3. Kernel axiom audit across all 101 Satori theorems
 echo
 echo "=== Kernel #print axioms Audit ==="
 AUDIT_OUT="$(cd "$LEAN_DIR" && "$LAKE_BIN" env "$LEAN_BIN" --stdin <<'EOF'
@@ -41,6 +41,7 @@ import Satori.CategoryTopology
 import Satori.HypergeometricCSG
 import Satori.ArtificialSociety
 import Satori.CertifiedEvolution
+import Satori.WitnessAlgebra
 
 #print axioms Satori.WitnessEncoding.witnessed_encoding_injective
 #print axioms Satori.WitnessEncoding.witness_retraction
@@ -114,12 +115,20 @@ import Satori.CertifiedEvolution
 #print axioms Satori.CertifiedEvolution.id_right
 #print axioms Satori.CertifiedEvolution.lineage_preserves
 #print axioms Satori.CertifiedEvolution.lineage_append
+#print axioms Satori.CertifiedEvolution.admissible_compose_closed
+#print axioms Satori.CertifiedEvolution.admissible_compose_assoc
+#print axioms Satori.CertifiedEvolution.admissible_id_left
+#print axioms Satori.CertifiedEvolution.admissible_id_right
+#print axioms Satori.CertifiedEvolution.admissible_lineage_preserves
 #print axioms Satori.CertifiedEvolution.hard_gate_conjunction_rejects_any_violation
 #print axioms Satori.CertifiedEvolution.hard_gate_score_invariance
 #print axioms Satori.CertifiedEvolution.hard_gate_accepts_iff_all_true
 #print axioms Satori.CertifiedEvolution.verifier_refinement_sound
 #print axioms Satori.CertifiedEvolution.verifier_refinement_trans
 #print axioms Satori.CertifiedEvolution.untrusted_policy_mutation_blocked
+#print axioms Satori.CertifiedEvolution.sound_refinement_not_implies_inclusion
+#print axioms Satori.CertifiedEvolution.sound_and_monotone_compose
+#print axioms Satori.CertifiedEvolution.sound_and_monotone_lineage
 #print axioms Satori.CertifiedEvolution.unresolved_not_obstruction
 #print axioms Satori.CertifiedEvolution.valid_checked_not_obstruction
 #print axioms Satori.CertifiedEvolution.ambiguous_requires_disambiguation
@@ -131,6 +140,18 @@ import Satori.CertifiedEvolution
 #print axioms Satori.CertifiedEvolution.optician_adapter_preserves_adequacy
 #print axioms Satori.CertifiedEvolution.glued_local_optics_preserve_adequacy
 #print axioms Satori.CertifiedEvolution.certified_evolution_concrete_witness
+
+#print axioms Satori.WitnessAlgebra.witnessed_morphism_comp_valid
+#print axioms Satori.WitnessAlgebra.witnessed_morphism_id_left
+#print axioms Satori.WitnessAlgebra.witnessed_morphism_id_right
+#print axioms Satori.WitnessAlgebra.witnessed_morphism_assoc
+#print axioms Satori.WitnessAlgebra.witnessed_invalid_rejected
+#print axioms Satori.WitnessAlgebra.witnessed_morphism_concrete_nonvacuous
+#print axioms Satori.WitnessAlgebra.institution_translation_preserves_entailment
+#print axioms Satori.WitnessAlgebra.institution_witness_translation_sound
+#print axioms Satori.WitnessAlgebra.institution_translation_comp_preserves_satisfaction
+#print axioms Satori.WitnessAlgebra.institution_negative_control_unsound_rejected
+#print axioms Satori.WitnessAlgebra.institution_concrete_nonvacuous
 EOF
 )"
 
@@ -145,8 +166,8 @@ if printf '%s\n' "$AX_LINES" | grep -E 'sorryAx|ofReduceBool|trustCompiler|Class
 fi
 
 COUNT="$(printf '%s\n' "$AX_LINES" | wc -l | tr -d ' ')"
-if [[ "$COUNT" -ne 82 ]]; then
-  echo "FAIL: expected 82 audited Satori theorems, got $COUNT" >&2
+if [[ "$COUNT" -ne 101 ]]; then
+  echo "FAIL: expected 101 audited Satori theorems, got $COUNT" >&2
   exit 1
 fi
 

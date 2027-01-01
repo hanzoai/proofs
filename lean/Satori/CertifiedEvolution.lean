@@ -102,6 +102,102 @@ theorem lineage_append {State : Type u} {Safe : State → Prop}
   | cons t ts ih =>
     exact ih (t.step s)
 
+/-! ### 1b. Active-Boundary Admissibility & Compositional Closure in `I_safe` -/
+
+/-- Active-boundary acceptance discipline over state transitions:
+    an acceptance predicate `Accept : (State → State) → Prop` certified by the
+    active boundary, closed under identity (`accept_id`) and certificate
+    composition (`cert_comp`). -/
+structure BoundaryAdmissible (State : Type u) where
+  Accept : (State → State) → Prop
+  accept_id : Accept (fun s => s)
+  cert_comp : ∀ {f g : State → State},
+    Accept f → Accept g → Accept (fun s => g (f s))
+
+/-- A morphism in the active-boundary safe evolutionary category
+    `I_safe(Safe, B)`: pairs a transition map `step : State → State` with
+    BOTH an active-boundary acceptance witness (`B.Accept step`) AND a safety
+    invariant preservation proof (`∀ s, Safe s → Safe (step s)`). -/
+structure AdmissibleMorphism {State : Type u}
+    (Safe : State → Prop) (B : BoundaryAdmissible State) where
+  step : State → State
+  accepted : B.Accept step
+  preserves : ∀ s, Safe s → Safe (step s)
+
+/-- Identity morphism in the active-boundary safe category `I_safe(Safe, B)`. -/
+def id_admissible {State : Type u}
+    (Safe : State → Prop) (B : BoundaryAdmissible State) :
+    AdmissibleMorphism Safe B where
+  step := fun s => s
+  accepted := B.accept_id
+  preserves := fun _ hs => hs
+
+/-- Categorical composition `g ∘ f` in `I_safe(Safe, B)`, combining both
+    active-boundary acceptance certificates and safety preservation proofs. -/
+def compose_admissible {State : Type u}
+    {Safe : State → Prop} {B : BoundaryAdmissible State}
+    (f g : AdmissibleMorphism Safe B) :
+    AdmissibleMorphism Safe B where
+  step := fun s => g.step (f.step s)
+  accepted := B.cert_comp f.accepted g.accepted
+  preserves := fun s hs => g.preserves (f.step s) (f.preserves s hs)
+
+/-- **Theorem (Active-Boundary Compositional Closure in `I_safe`):**
+    Composing two admissible morphisms `f` and `g` yields a morphism
+    satisfying BOTH active-boundary acceptance `B.Accept (g ∘ f)` AND
+    safety invariant preservation `∀ s, Safe s → Safe (g (f s))`. -/
+theorem admissible_compose_closed {State : Type u}
+    {Safe : State → Prop} {B : BoundaryAdmissible State}
+    (f g : AdmissibleMorphism Safe B) :
+    B.Accept (compose_admissible f g).step ∧
+    (∀ s, Safe s → Safe ((compose_admissible f g).step s)) :=
+  ⟨(compose_admissible f g).accepted, (compose_admissible f g).preserves⟩
+
+/-- **Theorem (Associativity in Active-Boundary `I_safe`):**
+    Composition of active-boundary admissible morphisms is strictly associative. -/
+theorem admissible_compose_assoc {State : Type u}
+    {Safe : State → Prop} {B : BoundaryAdmissible State}
+    (f g h : AdmissibleMorphism Safe B) :
+    compose_admissible (compose_admissible f g) h =
+    compose_admissible f (compose_admissible g h) :=
+  rfl
+
+/-- **Theorem (Left Identity in Active-Boundary `I_safe`):** -/
+theorem admissible_id_left {State : Type u}
+    {Safe : State → Prop} {B : BoundaryAdmissible State}
+    (f : AdmissibleMorphism Safe B) :
+    compose_admissible (id_admissible Safe B) f = f := by
+  cases f
+  rfl
+
+/-- **Theorem (Right Identity in Active-Boundary `I_safe`):** -/
+theorem admissible_id_right {State : Type u}
+    {Safe : State → Prop} {B : BoundaryAdmissible State}
+    (f : AdmissibleMorphism Safe B) :
+    compose_admissible f (id_admissible Safe B) = f := by
+  cases f
+  rfl
+
+/-- Fold a finite evolutionary lineage of admissible morphisms into a single
+    composite morphism in `I_safe(Safe, B)`. -/
+def composeAdmissibleLineage {State : Type u}
+    {Safe : State → Prop} {B : BoundaryAdmissible State} :
+    List (AdmissibleMorphism Safe B) → AdmissibleMorphism Safe B
+  | [] => id_admissible Safe B
+  | f :: fs => compose_admissible f (composeAdmissibleLineage fs)
+
+/-- **Theorem (Active-Boundary Lineage Preservation):**
+    Any finite evolutionary lineage in `I_safe(Safe, B)` composes into a single
+    transition satisfying BOTH active-boundary acceptance and safety invariant
+    preservation. -/
+theorem admissible_lineage_preserves {State : Type u}
+    {Safe : State → Prop} {B : BoundaryAdmissible State}
+    (lineage : List (AdmissibleMorphism Safe B)) (s : State) (hs : Safe s) :
+    B.Accept (composeAdmissibleLineage lineage).step ∧
+    Safe ((composeAdmissibleLineage lineage).step s) :=
+  ⟨(composeAdmissibleLineage lineage).accepted,
+   (composeAdmissibleLineage lineage).preserves s hs⟩
+
 /-- Non-aggregated bundle of hard safety invariants alongside arbitrary
     quality and efficiency scores. Hard constraints are strictly conjunctive:
     no weighted reward can trade safety off against capability. -/
@@ -301,6 +397,91 @@ theorem untrusted_policy_mutation_blocked {Cand : Type u}
     | true =>
       simp only [beq_iff_eq] at hEq
       exact False.elim (hMutated hEq)
+
+/-! ### 2b. Soundness Relative to Root Policy vs. Monotonic Inclusion of Acceptance Sets -/
+
+/-- Soundness of a Boolean-valued verifier `V : Cand → Bool` relative to root
+    policy predicate `P : Cand → Prop`: every accepted candidate satisfies `P`. -/
+def SoundRefinement {Cand : Type u} (V : Cand → Bool) (P : Cand → Prop) : Prop :=
+  ∀ x, V x = true → P x
+
+/-- Monotonic inclusion of verifier acceptance sets `Acc(V_new) ⊆ Acc(V_old)`:
+    every candidate accepted by `V_new` is also accepted by `V_old`. -/
+def MonotonicInclusion {Cand : Type u} (V_new V_old : Cand → Bool) : Prop :=
+  ∀ x, V_new x = true → V_old x = true
+
+/-- **Theorem (Soundness Relative to Root Policy Does Not Imply Monotonic
+    Inclusion):**
+    Exhibits explicit finite `Bool`-valued predicates `P, V_old, V_new` over a
+    3-element candidate space `Fin 3` (including an unsafe element `2` where
+    `P 2 = false`) such that BOTH `V_old` and `V_new` satisfy `SoundRefinement`
+    relative to `P`, yet `Acc(V_new) ⊈ Acc(V_old)` (`¬ MonotonicInclusion V_new V_old`). -/
+theorem sound_refinement_not_implies_inclusion :
+    ∃ (P V_old V_new : Fin 3 → Bool),
+      P ⟨2, by decide⟩ = false ∧
+      SoundRefinement V_old (fun x => P x = true) ∧
+      SoundRefinement V_new (fun x => P x = true) ∧
+      ¬ MonotonicInclusion V_new V_old := by
+  let P : Fin 3 → Bool := fun x => x.val < 2
+  let V_old : Fin 3 → Bool := fun x => x.val == 0
+  let V_new : Fin 3 → Bool := fun x => x.val == 1
+  refine ⟨P, V_old, V_new, rfl, ?_, ?_, ?_⟩
+  · intro x hx
+    rcases x with ⟨v, hv⟩
+    match v, hv, hx with
+    | 0, _, _ => rfl
+  · intro x hx
+    rcases x with ⟨v, hv⟩
+    match v, hv, hx with
+    | 1, _, _ => rfl
+  · intro hMono
+    have h1 : V_old ⟨1, by decide⟩ = true := hMono ⟨1, by decide⟩ rfl
+    cases h1
+
+/-- **Theorem (Transitive Composition of Soundness and Monotonic Inclusion):**
+    When each verifier upgrade carries an explicit `MonotonicInclusion` witness
+    into its predecessor (`Acc(V_2) ⊆ Acc(V_1) ⊆ Acc(V_0)`), BOTH soundness
+    against root policy `P` AND monotonic tightening of acceptance sets compose
+    transitively. -/
+theorem sound_and_monotone_compose {Cand : Type u}
+    {P : Cand → Prop} {V0 V1 V2 : Cand → Bool}
+    (hSound0 : SoundRefinement V0 P)
+    (hMono10 : MonotonicInclusion V1 V0)
+    (hMono21 : MonotonicInclusion V2 V1) :
+    MonotonicInclusion V2 V0 ∧
+    SoundRefinement V1 P ∧
+    SoundRefinement V2 P :=
+  ⟨fun x hx => hMono10 x (hMono21 x hx),
+   fun x hx => hSound0 x (hMono10 x hx),
+   fun x hx => hSound0 x (hMono10 x (hMono21 x hx))⟩
+
+/-- Inductive certification that a finite evolutionary lineage of verifiers
+    `V0, V1, ..., Vn` monotonically tightens acceptance sets at every step:
+    `Acc(V_{k+1}) ⊆ Acc(V_k)`. -/
+inductive MonotoneVerifierLineage {Cand : Type u} :
+    (Cand → Bool) → List (Cand → Bool) → (Cand → Bool) → Prop where
+  | nil (V0 : Cand → Bool) : MonotoneVerifierLineage V0 [] V0
+  | cons {V0 V1 Vfinal : Cand → Bool} {rest : List (Cand → Bool)} :
+      MonotonicInclusion V1 V0 →
+      MonotoneVerifierLineage V1 rest Vfinal →
+      MonotoneVerifierLineage V0 (V1 :: rest) Vfinal
+
+/-- **Theorem (Arbitrary Lineage Preservation of Soundness & Monotonic Tightening):**
+    Across any finite `MonotoneVerifierLineage` starting from a root-sound
+    verifier `V0`, the final verifier `Vfinal` satisfies BOTH monotonic
+    inclusion `Acc(Vfinal) ⊆ Acc(V0)` AND soundness relative to `P`. -/
+theorem sound_and_monotone_lineage {Cand : Type u}
+    {P : Cand → Prop} {V0 Vfinal : Cand → Bool} {steps : List (Cand → Bool)}
+    (hSound0 : SoundRefinement V0 P)
+    (hChain : MonotoneVerifierLineage V0 steps Vfinal) :
+    MonotonicInclusion Vfinal V0 ∧ SoundRefinement Vfinal P := by
+  induction hChain with
+  | nil _ =>
+    exact ⟨fun _ hx => hx, hSound0⟩
+  | @cons Va Vb Vf rest hMono _ ih =>
+    have hSoundB : SoundRefinement Vb P := fun x hx => hSound0 x (hMono x hx)
+    have ⟨hMonoFB, hSoundF⟩ := ih hSoundB
+    exact ⟨fun x hx => hMono x (hMonoFB x hx), hSoundF⟩
 
 /-! ## 3. 4-State Horn Filling Semantics (§4) -/
 

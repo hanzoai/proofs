@@ -13,14 +13,14 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "totalModules": 45,
-  "totalTheorems": 354,
-  "totalCheckedDeclarations": 420,
+  "totalModules": 46,
+  "totalTheorems": 373,
+  "totalCheckedDeclarations": 439,
   "categories": [
     {
       "name": "Satori & Hypergeometry",
-      "moduleCount": 8,
-      "theoremCount": 82
+      "moduleCount": 9,
+      "theoremCount": 101
     },
     {
       "name": "Core Protocols",
@@ -264,91 +264,91 @@
       "theoremCount": 12,
       "helperLemmaCount": 0,
       "totalCheckedCount": 12,
-      "linesOfCode": 220,
+      "linesOfCode": 225,
       "theorems": [
         {
           "name": "csg_union_comm",
           "qualifiedName": "Satori.HypergeometricCSG.csg_union_comm",
           "kind": "theorem",
-          "line": 68,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L68"
+          "line": 71,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L71"
         },
         {
           "name": "csg_union_assoc",
           "qualifiedName": "Satori.HypergeometricCSG.csg_union_assoc",
           "kind": "theorem",
-          "line": 76,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L76"
+          "line": 79,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L79"
         },
         {
           "name": "csg_union_idem",
           "qualifiedName": "Satori.HypergeometricCSG.csg_union_idem",
           "kind": "theorem",
-          "line": 84,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L84"
+          "line": 87,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L87"
         },
         {
           "name": "csg_intersect_comm",
           "qualifiedName": "Satori.HypergeometricCSG.csg_intersect_comm",
           "kind": "theorem",
-          "line": 92,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L92"
+          "line": 95,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L95"
         },
         {
           "name": "csg_intersect_assoc",
           "qualifiedName": "Satori.HypergeometricCSG.csg_intersect_assoc",
           "kind": "theorem",
-          "line": 100,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L100"
+          "line": 103,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L103"
         },
         {
           "name": "csg_demorgan_union",
           "qualifiedName": "Satori.HypergeometricCSG.csg_demorgan_union",
           "kind": "theorem",
-          "line": 109,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L109"
+          "line": 112,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L112"
         },
         {
           "name": "csg_demorgan_intersect",
           "qualifiedName": "Satori.HypergeometricCSG.csg_demorgan_intersect",
           "kind": "theorem",
-          "line": 118,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L118"
+          "line": 121,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L121"
         },
         {
           "name": "csg_union_preserves_membership",
           "qualifiedName": "Satori.HypergeometricCSG.csg_union_preserves_membership",
           "kind": "theorem",
-          "line": 131,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L131"
+          "line": 134,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L134"
         },
         {
           "name": "csg_intersect_exact_overlap",
           "qualifiedName": "Satori.HypergeometricCSG.csg_intersect_exact_overlap",
           "kind": "theorem",
-          "line": 147,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L147"
+          "line": 150,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L150"
         },
         {
           "name": "csg_diff_exact_membership",
           "qualifiedName": "Satori.HypergeometricCSG.csg_diff_exact_membership",
           "kind": "theorem",
-          "line": 157,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L157"
+          "line": 160,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L160"
         },
         {
           "name": "csg_conformal_ball_membership",
           "qualifiedName": "Satori.HypergeometricCSG.csg_conformal_ball_membership",
           "kind": "theorem",
-          "line": 185,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L185"
+          "line": 190,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L190"
         },
         {
           "name": "csg_conformal_two_ball_union_witness",
           "qualifiedName": "Satori.HypergeometricCSG.csg_conformal_two_ball_union_witness",
           "kind": "theorem",
-          "line": 204,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L204"
+          "line": 209,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean#L209"
         }
       ],
       "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean",
@@ -362,7 +362,7 @@
       "title": "Level III Certified Evolution, Root Kernel K0 & Meta-Topos Optometry",
       "subtitle": "Safe Category I_safe, Hard-Gate Conjunction, Verifier Refinement, 4-State Horns & Epistemic Memory",
       "category": "Satori & Hypergeometry",
-      "abstract": "Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of the Level III safe evolutionary category I_safe and inductive lineage preservation, non-aggregated hard-gate conjunction rejecting any invariant violation regardless of quality/efficiency scores, root kernel K0 verifier refinement soundness/transitivity and fail-closed untrusted policy mutation blocking, 4-state horn filling semantics separating Unresolved from ProvenObstruction, explicit certificate-bound WitnessedMemory promotion, and glued local meta-topos epistemic optics preserving global readout adequacy.",
+      "abstract": "Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of the Level III safe evolutionary category I_safe (including active-boundary acceptance closure) and inductive lineage preservation, non-aggregated hard-gate conjunction rejecting any invariant violation regardless of quality/efficiency scores, root kernel K0 verifier refinement soundness/transitivity (with explicit counterexample distinguishing soundness from monotonic acceptance-set inclusion) and fail-closed untrusted policy mutation blocking, 4-state horn filling semantics separating Unresolved from ProvenObstruction, explicit certificate-bound WitnessedMemory promotion, and glued local meta-topos epistemic optics preserving global readout adequacy.",
       "tool": "lean4",
       "status": "proved",
       "hips": [
@@ -385,10 +385,10 @@
         "Epistemic Memory",
         "Meta-Topos"
       ],
-      "theoremCount": 23,
+      "theoremCount": 31,
       "helperLemmaCount": 0,
-      "totalCheckedCount": 23,
-      "linesOfCode": 693,
+      "totalCheckedCount": 31,
+      "linesOfCode": 874,
       "theorems": [
         {
           "name": "compose_preserves",
@@ -433,123 +433,179 @@
           "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L96"
         },
         {
+          "name": "admissible_compose_closed",
+          "qualifiedName": "Satori.CertifiedEvolution.admissible_compose_closed",
+          "kind": "theorem",
+          "line": 149,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L149"
+        },
+        {
+          "name": "admissible_compose_assoc",
+          "qualifiedName": "Satori.CertifiedEvolution.admissible_compose_assoc",
+          "kind": "theorem",
+          "line": 158,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L158"
+        },
+        {
+          "name": "admissible_id_left",
+          "qualifiedName": "Satori.CertifiedEvolution.admissible_id_left",
+          "kind": "theorem",
+          "line": 166,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L166"
+        },
+        {
+          "name": "admissible_id_right",
+          "qualifiedName": "Satori.CertifiedEvolution.admissible_id_right",
+          "kind": "theorem",
+          "line": 174,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L174"
+        },
+        {
+          "name": "admissible_lineage_preserves",
+          "qualifiedName": "Satori.CertifiedEvolution.admissible_lineage_preserves",
+          "kind": "theorem",
+          "line": 193,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L193"
+        },
+        {
           "name": "hard_gate_conjunction_rejects_any_violation",
           "qualifiedName": "Satori.CertifiedEvolution.hard_gate_conjunction_rejects_any_violation",
           "kind": "theorem",
-          "line": 127,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L127"
+          "line": 223,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L223"
         },
         {
           "name": "hard_gate_score_invariance",
           "qualifiedName": "Satori.CertifiedEvolution.hard_gate_score_invariance",
           "kind": "theorem",
-          "line": 147,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L147"
+          "line": 243,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L243"
         },
         {
           "name": "hard_gate_accepts_iff_all_true",
           "qualifiedName": "Satori.CertifiedEvolution.hard_gate_accepts_iff_all_true",
           "kind": "theorem",
-          "line": 155,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L155"
+          "line": 251,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L251"
         },
         {
           "name": "verifier_refinement_sound",
           "qualifiedName": "Satori.CertifiedEvolution.verifier_refinement_sound",
           "kind": "theorem",
-          "line": 239,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L239"
+          "line": 335,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L335"
         },
         {
           "name": "verifier_refinement_trans",
           "qualifiedName": "Satori.CertifiedEvolution.verifier_refinement_trans",
           "kind": "theorem",
-          "line": 249,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L249"
+          "line": 345,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L345"
         },
         {
           "name": "untrusted_policy_mutation_blocked",
           "qualifiedName": "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked",
           "kind": "theorem",
-          "line": 283,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L283"
+          "line": 379,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L379"
+        },
+        {
+          "name": "sound_refinement_not_implies_inclusion",
+          "qualifiedName": "Satori.CertifiedEvolution.sound_refinement_not_implies_inclusion",
+          "kind": "theorem",
+          "line": 419,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L419"
+        },
+        {
+          "name": "sound_and_monotone_compose",
+          "qualifiedName": "Satori.CertifiedEvolution.sound_and_monotone_compose",
+          "kind": "theorem",
+          "line": 446,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L446"
+        },
+        {
+          "name": "sound_and_monotone_lineage",
+          "qualifiedName": "Satori.CertifiedEvolution.sound_and_monotone_lineage",
+          "kind": "theorem",
+          "line": 473,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L473"
         },
         {
           "name": "unresolved_not_obstruction",
           "qualifiedName": "Satori.CertifiedEvolution.unresolved_not_obstruction",
           "kind": "theorem",
-          "line": 358,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L358"
+          "line": 539,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L539"
         },
         {
           "name": "valid_checked_not_obstruction",
           "qualifiedName": "Satori.CertifiedEvolution.valid_checked_not_obstruction",
           "kind": "theorem",
-          "line": 369,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L369"
+          "line": 550,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L550"
         },
         {
           "name": "ambiguous_requires_disambiguation",
           "qualifiedName": "Satori.CertifiedEvolution.ambiguous_requires_disambiguation",
           "kind": "theorem",
-          "line": 380,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L380"
+          "line": 561,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L561"
         },
         {
           "name": "unproved_empty_search_is_unresolved",
           "qualifiedName": "Satori.CertifiedEvolution.unproved_empty_search_is_unresolved",
           "kind": "theorem",
-          "line": 391,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L391"
+          "line": 572,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L572"
         },
         {
           "name": "conjecture_cannot_self_promote_without_certificate",
           "qualifiedName": "Satori.CertifiedEvolution.conjecture_cannot_self_promote_without_certificate",
           "kind": "theorem",
-          "line": 462,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L462"
+          "line": 643,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L643"
         },
         {
           "name": "invalid_signature_rejected",
           "qualifiedName": "Satori.CertifiedEvolution.invalid_signature_rejected",
           "kind": "theorem",
-          "line": 477,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L477"
+          "line": 658,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L658"
         },
         {
           "name": "contradiction_blocks_promotion",
           "qualifiedName": "Satori.CertifiedEvolution.contradiction_blocks_promotion",
           "kind": "theorem",
-          "line": 497,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L497"
+          "line": 678,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L678"
         },
         {
           "name": "valid_certificate_promotes_conjecture",
           "qualifiedName": "Satori.CertifiedEvolution.valid_certificate_promotes_conjecture",
           "kind": "theorem",
-          "line": 516,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L516"
+          "line": 697,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L697"
         },
         {
           "name": "optician_adapter_preserves_adequacy",
           "qualifiedName": "Satori.CertifiedEvolution.optician_adapter_preserves_adequacy",
           "kind": "theorem",
-          "line": 555,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L555"
+          "line": 736,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L736"
         },
         {
           "name": "glued_local_optics_preserve_adequacy",
           "qualifiedName": "Satori.CertifiedEvolution.glued_local_optics_preserve_adequacy",
           "kind": "theorem",
-          "line": 585,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L585"
+          "line": 766,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L766"
         },
         {
           "name": "certified_evolution_concrete_witness",
           "qualifiedName": "Satori.CertifiedEvolution.certified_evolution_concrete_witness",
           "kind": "theorem",
-          "line": 661,
-          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L661"
+          "line": 842,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean#L842"
         }
       ],
       "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean",
@@ -891,6 +947,116 @@
         }
       ],
       "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean",
+      "githubUrl": "https://github.com/hanzoai/proofs"
+    },
+    {
+      "id": "satori-witness-algebra",
+      "moduleName": "Satori.WitnessAlgebra",
+      "namespace": "Satori.WitnessAlgebra",
+      "relativePath": "lean/Satori/WitnessAlgebra.lean",
+      "title": "Witnessed Morphism Category & Goguen–Burstall Witnessed Institutions",
+      "subtitle": "Checked Witness Monoid Composition (⋆), Negative Controls & Cross-Institution Satisfaction Preservation",
+      "category": "Satori & Hypergeometry",
+      "abstract": "Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of checked witness spaces W(p) = {w | V(p,w)=true}, associative unital witness monoids (W, w_id, *), the witnessed morphism category (f, w_f) with checked composition (g o f, w_g * w_f), Goguen-Burstall logical institutions (Sign, Sen, Mod, |=), and sound witness-carrying institution translations preserving entailment across distinct foundational logics, each backed by explicit negative controls and non-vacuity witnesses.",
+      "tool": "lean4",
+      "status": "proved",
+      "hips": [
+        "ZIP-0903",
+        "ZIP-0908",
+        "HIP-1518",
+        "HIP-1519"
+      ],
+      "tags": [
+        "Witness Algebra",
+        "Category",
+        "Institutions",
+        "Goguen-Burstall",
+        "Comorphism"
+      ],
+      "theoremCount": 11,
+      "helperLemmaCount": 0,
+      "totalCheckedCount": 11,
+      "linesOfCode": 355,
+      "theorems": [
+        {
+          "name": "witnessed_morphism_comp_valid",
+          "qualifiedName": "Satori.WitnessAlgebra.witnessed_morphism_comp_valid",
+          "kind": "theorem",
+          "line": 89,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L89"
+        },
+        {
+          "name": "witnessed_morphism_id_left",
+          "qualifiedName": "Satori.WitnessAlgebra.witnessed_morphism_id_left",
+          "kind": "theorem",
+          "line": 97,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L97"
+        },
+        {
+          "name": "witnessed_morphism_id_right",
+          "qualifiedName": "Satori.WitnessAlgebra.witnessed_morphism_id_right",
+          "kind": "theorem",
+          "line": 107,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L107"
+        },
+        {
+          "name": "witnessed_morphism_assoc",
+          "qualifiedName": "Satori.WitnessAlgebra.witnessed_morphism_assoc",
+          "kind": "theorem",
+          "line": 117,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L117"
+        },
+        {
+          "name": "witnessed_invalid_rejected",
+          "qualifiedName": "Satori.WitnessAlgebra.witnessed_invalid_rejected",
+          "kind": "theorem",
+          "line": 155,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L155"
+        },
+        {
+          "name": "witnessed_morphism_concrete_nonvacuous",
+          "qualifiedName": "Satori.WitnessAlgebra.witnessed_morphism_concrete_nonvacuous",
+          "kind": "theorem",
+          "line": 166,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L166"
+        },
+        {
+          "name": "institution_translation_preserves_entailment",
+          "qualifiedName": "Satori.WitnessAlgebra.institution_translation_preserves_entailment",
+          "kind": "theorem",
+          "line": 241,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L241"
+        },
+        {
+          "name": "institution_witness_translation_sound",
+          "qualifiedName": "Satori.WitnessAlgebra.institution_witness_translation_sound",
+          "kind": "theorem",
+          "line": 255,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L255"
+        },
+        {
+          "name": "institution_translation_comp_preserves_satisfaction",
+          "qualifiedName": "Satori.WitnessAlgebra.institution_translation_comp_preserves_satisfaction",
+          "kind": "theorem",
+          "line": 269,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L269"
+        },
+        {
+          "name": "institution_negative_control_unsound_rejected",
+          "qualifiedName": "Satori.WitnessAlgebra.institution_negative_control_unsound_rejected",
+          "kind": "theorem",
+          "line": 333,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L333"
+        },
+        {
+          "name": "institution_concrete_nonvacuous",
+          "qualifiedName": "Satori.WitnessAlgebra.institution_concrete_nonvacuous",
+          "kind": "theorem",
+          "line": 346,
+          "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean#L346"
+        }
+      ],
+      "sourceUrl": "https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean",
       "githubUrl": "https://github.com/hanzoai/proofs"
     },
     {

@@ -106,5 +106,6 @@ lean_lib Satori where
     `Satori.CategoryTopology,
     `Satori.HypergeometricCSG,
     `Satori.ArtificialSociety,
-    `Satori.CertifiedEvolution
+    `Satori.CertifiedEvolution,
+    `Satori.WitnessAlgebra
   ]

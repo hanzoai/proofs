@@ -1,19 +1,21 @@
 {
-  "receipt_id": "satori-lean4-verification-2026-12-31-level3-certified-evolution",
+  "receipt_id": "satori-lean4-verification-2027-01-01-away-referee-complete",
   "prover": "lean4",
   "binary": "lean",
   "lake_binary": "lake",
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
   "command": "./scripts/verify-lean.sh",
-  "timestamp_utc": "2026-12-31T22:48:34Z",
+  "timestamp_utc": "2027-01-01T00:26:00Z",
   "exit_code": 0,
   "status": "lean4-4.14.0-verified",
   "summary": {
-    "modules_built": 8,
-    "theorems_verified": 82,
-    "corpus_theorems_queried": 354,
-    "corpus_proved_outright": 354,
+    "modules_built": 9,
+    "theorems_verified": 101,
+    "corpus_modules_built": 46,
+    "corpus_theorems_queried": 373,
+    "corpus_proved_outright": 373,
+    "corpus_checked_declarations": 439,
     "corpus_resting_on_axioms": 0,
     "sorry_count": 0,
     "custom_axiom_count": 0,
@@ -91,7 +93,7 @@
     },
     {
       "path": "lean/Satori/HypergeometricCSG.lean",
-      "sha256": "d8162eedfe14855fc795a9ef545a9bb8e08330c3f394048e1a18eb6d96d2ec62",
+      "sha256": "565c542897321fa4ee6abd76517527393747000f4b535c222343a34331cb8f17",
       "theorems": [
         {"name": "Satori.HypergeometricCSG.csg_union_comm", "axioms": ["propext", "Quot.sound"]},
         {"name": "Satori.HypergeometricCSG.csg_union_assoc", "axioms": ["propext", "Quot.sound"]},
@@ -126,7 +128,7 @@
     },
     {
       "path": "lean/Satori/CertifiedEvolution.lean",
-      "sha256": "b1bb48f129ef6acff9a7d8b2245933d4f20e84a4f44d8cf57a85b116f713460d",
+      "sha256": "c1c3ed02d518ef385d2c3bf67f3f18330f84eefd01595b57582293c809bb7072",
       "theorems": [
         {"name": "Satori.CertifiedEvolution.compose_preserves", "axioms": []},
         {"name": "Satori.CertifiedEvolution.compose_assoc", "axioms": []},
@@ -134,12 +136,20 @@
         {"name": "Satori.CertifiedEvolution.id_right", "axioms": []},
         {"name": "Satori.CertifiedEvolution.lineage_preserves", "axioms": []},
         {"name": "Satori.CertifiedEvolution.lineage_append", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.admissible_compose_closed", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.admissible_compose_assoc", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.admissible_id_left", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.admissible_id_right", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.admissible_lineage_preserves", "axioms": []},
         {"name": "Satori.CertifiedEvolution.hard_gate_conjunction_rejects_any_violation", "axioms": ["propext"]},
         {"name": "Satori.CertifiedEvolution.hard_gate_score_invariance", "axioms": []},
         {"name": "Satori.CertifiedEvolution.hard_gate_accepts_iff_all_true", "axioms": ["propext"]},
         {"name": "Satori.CertifiedEvolution.verifier_refinement_sound", "axioms": []},
         {"name": "Satori.CertifiedEvolution.verifier_refinement_trans", "axioms": []},
         {"name": "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.CertifiedEvolution.sound_refinement_not_implies_inclusion", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.sound_and_monotone_compose", "axioms": []},
+        {"name": "Satori.CertifiedEvolution.sound_and_monotone_lineage", "axioms": []},
         {"name": "Satori.CertifiedEvolution.unresolved_not_obstruction", "axioms": []},
         {"name": "Satori.CertifiedEvolution.valid_checked_not_obstruction", "axioms": []},
         {"name": "Satori.CertifiedEvolution.ambiguous_requires_disambiguation", "axioms": []},
@@ -151,6 +161,23 @@
         {"name": "Satori.CertifiedEvolution.optician_adapter_preserves_adequacy", "axioms": []},
         {"name": "Satori.CertifiedEvolution.glued_local_optics_preserve_adequacy", "axioms": ["propext"]},
         {"name": "Satori.CertifiedEvolution.certified_evolution_concrete_witness", "axioms": ["propext", "Quot.sound"]}
+      ]
+    },
+    {
+      "path": "lean/Satori/WitnessAlgebra.lean",
+      "sha256": "395254052f4d0d3bcd429c2a5afa82de09e18004deb6d4569df583ff07d5fed1",
+      "theorems": [
+        {"name": "Satori.WitnessAlgebra.witnessed_morphism_comp_valid", "axioms": []},
+        {"name": "Satori.WitnessAlgebra.witnessed_morphism_id_left", "axioms": ["propext"]},
+        {"name": "Satori.WitnessAlgebra.witnessed_morphism_id_right", "axioms": ["propext"]},
+        {"name": "Satori.WitnessAlgebra.witnessed_morphism_assoc", "axioms": ["propext"]},
+        {"name": "Satori.WitnessAlgebra.witnessed_invalid_rejected", "axioms": ["propext", "Quot.sound"]},
+        {"name": "Satori.WitnessAlgebra.witnessed_morphism_concrete_nonvacuous", "axioms": ["propext"]},
+        {"name": "Satori.WitnessAlgebra.institution_translation_preserves_entailment", "axioms": []},
+        {"name": "Satori.WitnessAlgebra.institution_witness_translation_sound", "axioms": []},
+        {"name": "Satori.WitnessAlgebra.institution_translation_comp_preserves_satisfaction", "axioms": []},
+        {"name": "Satori.WitnessAlgebra.institution_negative_control_unsound_rejected", "axioms": []},
+        {"name": "Satori.WitnessAlgebra.institution_concrete_nonvacuous", "axioms": []}
       ]
     }
   ]
