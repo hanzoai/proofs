@@ -1,0 +1,11 @@
+[package]
+name = "hanzo-witness-abi"
+version = "0.1.0"
+edition = "2021"
+description = "Universal multi-prover Witness ABI, Goguen-Burstall Institution translations, and fail-closed witness composition (HIP-1519)"
+license = "Apache-2.0 OR MIT"
+
+[dependencies]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
