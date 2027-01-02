@@ -9,8 +9,22 @@ on:
     branches: [main]
     paths:
       - 'lean/**'
+      - 'scripts/**'
+      - 'manifest/**'
+      - 'satori/**/*.smt2'
+      - '.hanzo/workflows/proofs.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lean/**'
+      - 'scripts/**'
+      - 'manifest/**'
+      - 'satori/**/*.smt2'
       - '.hanzo/workflows/proofs.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: proofs-${{ github.ref }}
@@ -62,7 +76,12 @@ jobs:
         run: |
           set -euo pipefail
           python3 vacuity.py . --strict
-          if grep -rn '\bsorry\b\|\badmit\b\|\baxiom\b' --include='*.lean' --exclude-dir=.lake .; then
-            echo "Found forbidden sorry/admit/axiom token"
-            exit 1
-          fi
+
+      - name: Reconcile Satori theorem inventory and strict dependency allowlist
+        run: bash scripts/verify-lean.sh
+
+      - name: Check SMT obligations with the pinned solver
+        run: |
+          set -euo pipefail
+          python3 -m pip install --target "${RUNNER_TEMP:-/tmp}/solver" z3-solver==5.5.0.0
+          Z3_BIN="${RUNNER_TEMP:-/tmp}/solver/bin/z3" bash scripts/verify-z3.sh

@@ -1,23 +1,24 @@
 # Machine-Checked Theorem-to-Artifact Manifest for:
-#   "A Witness Is All You Need: Mathematical Foundations of Recursive Superintelligence"
+#   "A Witness Is All You Need: Mathematical and Architectural Foundations for Witnessed Intelligence"
 #
 # Verified by Lean 4.14.0 (pure kernel, zero external dependencies, strict transitive
 # axiom allowlist {propext, Quot.sound}, 0 custom axioms, 0 Classical.choice,
-# 0 sorry, 0 admit) across all 10 Satori modules (114 Satori theorems; 47 corpus
-# modules, 386 corpus theorems) and cross-checked with Z3 5.5.0 (48 SMT-LIB2
+# 0 sorry, 0 admit) across all 13 Satori modules (144 Satori theorems; 50 corpus
+# modules, 416 corpus theorems) and cross-checked with Z3 5.5.0 (52 SMT-LIB2
 # obligations across 10 files).
 
 schema_version: "1.0.0"
-paper_title: "A Witness Is All You Need: Mathematical Foundations of Recursive Superintelligence"
+paper_title: "A Witness Is All You Need: Mathematical and Architectural Foundations for Witnessed Intelligence"
 prover:
   lean_version: "4.14.0"
   z3_version: "5.5.0"
   verify_command: "./scripts/verify-lean.sh && ./scripts/verify-z3.sh"
-  satori_modules: 10
-  satori_theorems_verified: 114
-  corpus_modules: 47
-  corpus_theorems_verified: 386
-  z3_obligations_verified: 48
+  satori_modules: 13
+  satori_theorems_verified: 144
+  corpus_modules: 50
+  corpus_theorems_verified: 416
+  z3_obligations_verified: 52
+  cross_repo_check: "./scripts/verify-witness-parity.py --engine ../engine"
   axiom_allowlist:
     - "propext"
     - "Quot.sound"
@@ -27,61 +28,70 @@ prover:
   admit_count: 0
 
 satori_module_inventory:
-  - module: "Satori.WitnessEncoding"
-    file: "lean/Satori/WitnessEncoding.lean"
-    theorems: 11
-  - module: "Satori.CayleyDickson"
-    file: "lean/Satori/CayleyDickson.lean"
-    theorems: 6
-  - module: "Satori.HornDescent"
-    file: "lean/Satori/HornDescent.lean"
-    theorems: 8
-  - module: "Satori.NetworkEvolution"
-    file: "lean/Satori/NetworkEvolution.lean"
-    theorems: 7
-  - module: "Satori.CategoryTopology"
-    file: "lean/Satori/CategoryTopology.lean"
-    theorems: 9
-  - module: "Satori.HypergeometricCSG"
-    file: "lean/Satori/HypergeometricCSG.lean"
-    theorems: 12
   - module: "Satori.ArtificialSociety"
     file: "lean/Satori/ArtificialSociety.lean"
     theorems: 11
+  - module: "Satori.CategoryTopology"
+    file: "lean/Satori/CategoryTopology.lean"
+    theorems: 9
+  - module: "Satori.CayleyDickson"
+    file: "lean/Satori/CayleyDickson.lean"
+    theorems: 6
   - module: "Satori.CertifiedEvolution"
     file: "lean/Satori/CertifiedEvolution.lean"
-    theorems: 32
-  - module: "Satori.WitnessAlgebra"
-    file: "lean/Satori/WitnessAlgebra.lean"
-    theorems: 11
+    theorems: 35
   - module: "Satori.HopfSymbolicDynamics"
     file: "lean/Satori/HopfSymbolicDynamics.lean"
     theorems: 7
+  - module: "Satori.HornDescent"
+    file: "lean/Satori/HornDescent.lean"
+    theorems: 8
+  - module: "Satori.HypergeometricCSG"
+    file: "lean/Satori/HypergeometricCSG.lean"
+    theorems: 12
+  - module: "Satori.Measurement"
+    file: "lean/Satori/Measurement.lean"
+    theorems: 11
+  - module: "Satori.NetworkEvolution"
+    file: "lean/Satori/NetworkEvolution.lean"
+    theorems: 7
+  - module: "Satori.RuntimeSimulation"
+    file: "lean/Satori/RuntimeSimulation.lean"
+    theorems: 7
+  - module: "Satori.WitnessAlgebra"
+    file: "lean/Satori/WitnessAlgebra.lean"
+    theorems: 11
+  - module: "Satori.WitnessCapacity"
+    file: "lean/Satori/WitnessCapacity.lean"
+    theorems: 9
+  - module: "Satori.WitnessEncoding"
+    file: "lean/Satori/WitnessEncoding.lean"
+    theorems: 11
 
 release_gate_8point:
   - id: G1
-    check: "Zero sorry / admit across all 10 Satori and 47 corpus Lean 4.14.0 modules"
+    check: "Zero sorry / admit across all 13 Satori and 50 corpus Lean 4.14.0 modules"
     status: pass
   - id: G2
     check: "Strict transitive kernel #print axioms allowlist {propext, Quot.sound} only (zero Classical.choice, zero sorryAx, zero ofReduceBool/trustCompiler, zero custom axioms)"
     status: pass
   - id: G3
-    check: "1-to-1 symbol correspondence between every numbered theorem (AWAY-1.1..5.5) and Lean 4 declarations across all 10 Satori modules (114 theorems)"
+    check: "Many-to-many claim map and complete audited declaration inventory, including supporting lemmas"
     status: pass
   - id: G4
     check: "Negative controls proving forged/invalid witnesses, policy mutations, single-gate vetoes, fiber bit-width violations, and conflicts fail closed"
     status: pass
   - id: G5
-    check: "Constructive non-vacuity witnesses inhabiting every major structure and counterexample"
+    check: "Constructive examples of reconstruction, upgrade admission, gate veto, and finite collective derivation"
     status: pass
   - id: G6
-    check: "Independent Z3 5.5.0 SMT-LIB2 cross-check (48/48 obligations across 10 files)"
+    check: "Independent Z3 5.5.0 SMT-LIB2 cross-check (52/52 obligations across 10 files)"
     status: pass
   - id: G7
     check: "Strict separation of proven theorems vs. empirical finite-domain observations vs. conjectures"
     status: pass
   - id: G8
-    check: "Reproducible offline build (`lake build`) and deterministic SHA-256 receipt regeneration"
+    check: "Offline Lean build with the pinned toolchain (`lake build`)"
     status: pass
 
 theorems:
@@ -147,7 +157,7 @@ theorems:
 
   - id: AWAY-3.1
     section: 3
-    title: "Active-Boundary Closed Safe Category I_safe & Lineage Induction"
+    title: "Safe lineage induction under an explicitly composition-closed boundary"
     file: "lean/Satori/CertifiedEvolution.lean"
     lean_symbols:
       - "Satori.CertifiedEvolution.admissible_compose_closed"
@@ -180,6 +190,9 @@ theorems:
     lean_symbols:
       - "Satori.CertifiedEvolution.sound_and_monotone_compose"
       - "Satori.CertifiedEvolution.sound_and_monotone_lineage"
+      - "Satori.CertifiedEvolution.admission_implies_root_soundness"
+      - "Satori.CertifiedEvolution.upgrade_requires_checked_evidence"
+      - "Satori.CertifiedEvolution.authorized_sound_upgrade_exists"
       - "Satori.CertifiedEvolution.verifier_refinement_sound"
       - "Satori.CertifiedEvolution.verifier_refinement_trans"
       - "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked"
@@ -203,7 +216,7 @@ theorems:
 
   - id: AWAY-3.5
     section: 3
-    title: "Explicit Epistemic Memory Promotion Guards"
+    title: "Epistemic memory promotion metadata guards"
     file: "lean/Satori/CertifiedEvolution.lean"
     lean_symbols:
       - "Satori.CertifiedEvolution.conjecture_cannot_self_promote_without_certificate"
@@ -272,7 +285,7 @@ theorems:
 
   - id: AWAY-4.4
     section: 4
-    title: "Discrete Mobius/Hopf Z2 Twisted-Cocycle Obstruction & Glued Meta-Topos Optics"
+    title: "Discrete Z2 obstruction and tagged local optic selection"
     file: "lean/Satori/CategoryTopology.lean"
     secondary_file: "lean/Satori/CertifiedEvolution.lean"
     lean_symbols:
@@ -289,7 +302,7 @@ theorems:
 
   - id: AWAY-4.5
     section: 4
-    title: "Hopf Fibration (S^3 -> S^2) Symbolic Dynamics & S^1 Lexicon Fiber Invariance"
+    title: "Polynomial Hopf identities and integral unit phase invariance"
     file: "lean/Satori/HopfSymbolicDynamics.lean"
     lean_symbols:
       - "Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation"
@@ -344,7 +357,7 @@ theorems:
 
   - id: AWAY-5.4
     section: 5
-    title: "Superadditive Emergent Collective Epistemology & Stratified Symbolic Packets"
+    title: "Collective derivability examples and stratified symbolic packets"
     file: "lean/Satori/ArtificialSociety.lean"
     lean_symbols:
       - "Satori.ArtificialSociety.emergent_collective_epistemology"
@@ -359,7 +372,7 @@ theorems:
 
   - id: AWAY-5.5
     section: 5
-    title: "Natural-Transformation Zero-Loss Substrate Co-Evolution"
+    title: "Decoder-commuting migrations and finite composition"
     file: "lean/Satori/NetworkEvolution.lean"
     lean_symbols:
       - "Satori.NetworkEvolution.substrate_upgrade_preserves_knowledge"
@@ -370,3 +383,103 @@ theorems:
     admitted: 0
     negative_control: "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge"
     non_vacuity: "Satori.NetworkEvolution.non_vacuous_substrate_upgrade"
+
+  - id: AWAY-5.6
+    section: 5
+    title: "An uncertified downgrade can lose meaning"
+    file: "lean/Satori/NetworkEvolution.lean"
+    lean_symbols:
+      - "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge"
+    custom_axioms: 0
+    admitted: 0
+
+  - id: AWAY-6.1
+    section: 6
+    title: "Exact semantic capacity with enumerated reachable fibers"
+    file: "lean/Satori/WitnessCapacity.lean"
+    lean_symbols:
+      - "Satori.WitnessCapacity.exact_bits_iff_fiber_bound"
+      - "Satori.WitnessCapacity.semantic_collision_obstruction"
+      - "Satori.WitnessCapacity.loss_of_tag_preserves_meaning"
+    custom_axioms: 0
+    admitted: 0
+
+  - id: AWAY-6.2
+    section: 6
+    title: "Approximate reconstruction iff a decidable codebook cover exists"
+    file: "lean/Satori/WitnessCapacity.lean"
+    lean_symbols:
+      - "Satori.WitnessCapacity.realizable_iff_covered"
+      - "Satori.WitnessCapacity.approximate_bits_iff_cover"
+    custom_axioms: 0
+    admitted: 0
+
+  - id: AWAY-6.3
+    section: 6
+    title: "Strict packing lower bound for a shared projection"
+    file: "lean/Satori/WitnessCapacity.lean"
+    lean_symbols:
+      - "Satori.WitnessCapacity.skipCode_injective"
+      - "Satori.WitnessCapacity.injection_bound"
+      - "Satori.WitnessCapacity.separated_fiber_bound"
+      - "Satori.WitnessCapacity.approximate_packing_bound"
+    custom_axioms: 0
+    admitted: 0
+
+  - id: AWAY-6.4
+    section: 6
+    title: "Conditional forward simulation and verifier, commit, rollback projection"
+    file: "lean/Satori/RuntimeSimulation.lean"
+    lean_symbols:
+      - "Satori.RuntimeSimulation.simulate_trace"
+      - "Satori.RuntimeSimulation.trace_preserves"
+      - "Satori.RuntimeSimulation.runtime_safety"
+      - "Satori.RuntimeSimulation.step_preserves"
+      - "Satori.RuntimeSimulation.changed_commit_requires_gates"
+      - "Satori.RuntimeSimulation.projected_runtime_safe"
+      - "Satori.RuntimeSimulation.unmodeled_write_breaks_observation"
+    custom_axioms: 0
+    admitted: 0
+
+  - id: AWAY-6.5
+    section: 6
+    title: "Integer margins, scalarization and synthetic collective derivations"
+    file: "lean/Satori/Measurement.lean"
+    lean_symbols:
+      - "Satori.Measurement.scalarization_gap"
+      - "Satori.Measurement.accumulated_error"
+      - "Satori.Measurement.checkMargin_sound"
+      - "Satori.Measurement.checkMargin_unresolved_iff"
+      - "Satori.Measurement.certified_run_decision"
+      - "Satori.Measurement.closed_sound"
+      - "Satori.Measurement.pool_preserves_individual"
+      - "Satori.Measurement.certified_emergence"
+      - "Satori.Measurement.two_premise_emergence"
+      - "Satori.Measurement.alternative_solo_proof_blocks_emergence"
+      - "Satori.Measurement.four_agent_example"
+    custom_axioms: 0
+    admitted: 0
+
+# Audited support results without a separate numbered claim.
+supporting_symbols:
+  - "Satori.ArtificialSociety.epistemic_lens_roundtrip_validity"
+  - "Satori.ArtificialSociety.society_compose_preserves_individual"
+  - "Satori.ArtificialSociety.formalist_cannot_derive_R"
+  - "Satori.ArtificialSociety.geometer_cannot_derive_R"
+  - "Satori.ArtificialSociety.bootstrap_state_induction"
+  - "Satori.CategoryTopology.split_polarization_identity"
+  - "Satori.CertifiedEvolution.compose_assoc"
+  - "Satori.CertifiedEvolution.id_left"
+  - "Satori.CertifiedEvolution.id_right"
+  - "Satori.CertifiedEvolution.lineage_append"
+  - "Satori.HypergeometricCSG.csg_union_comm"
+  - "Satori.HypergeometricCSG.csg_union_assoc"
+  - "Satori.HypergeometricCSG.csg_union_idem"
+  - "Satori.HypergeometricCSG.csg_intersect_comm"
+  - "Satori.HypergeometricCSG.csg_intersect_assoc"
+  - "Satori.HypergeometricCSG.csg_diff_exact_membership"
+  - "Satori.NetworkEvolution.substrate_chain_decode_invariant"
+  - "Satori.WitnessEncoding.admissible_preserves_invariant"
+  - "Satori.WitnessEncoding.conditional_invariant_preservation"
+  - "Satori.WitnessEncoding.verifier_immutability_separation"
+  - "Satori.WitnessEncoding.anti_self_relaxation"

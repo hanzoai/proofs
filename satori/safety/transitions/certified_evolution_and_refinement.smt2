@@ -1,17 +1,18 @@
 ; ============================================================================
 ; Zen 8 / Satori — Level III Certified Evolution, Root Kernel K0 Refinement,
-;                  Hard-Gate Conjunction, 4-State Horn Filling, Epistemic
+;                  Hard-Gate Conjunction, 5-State Horn Filling, Epistemic
 ;                  Memory Promotion & Glued Optometry Lens Adequacy
 ; ============================================================================
-; Dual Z3 5.5.0 SMT-LIB2 companion to lean/Satori/CertifiedEvolution.lean.
+; SMT-LIB2 companion to lean/Satori/CertifiedEvolution.lean. The runner
+; prints the actual solver version. These are independent model checks.
 ; Open math specifications: ZIP-0903..0909
 ; Hanzo ML / Engine / Cloud / Bench tooling: HIP-1518..1521
 ;
-; Machine-checked obligations (8 total: 6 unsat universal proofs, 2 sat witnesses):
+; Machine-checked obligations (12 total: 8 unsat, 4 sat):
 ;   1. [unsat] 3-step CertifiedTransition lineage preserves Safe(s3)
 ;   2. [unsat] Hard-gate conjunction rejects any single invariant violation
 ;              regardless of arbitrarily high quality/efficiency scores
-;   3. [unsat] Chained verifier refinements V0 <= V1 <= V2 under root kernel K0
+;   3. [unsat] Chained verifier refinements V2 <= V1 <= V0 under root kernel K0
 ;              preserve root policy P(x)
 ;   4. [unsat] Untrusted verifier upgrade (unauthorized, wrong kernel signature,
 ;              or mutated root policy ID) fails closed to reject
@@ -22,8 +23,11 @@
 ;              OpticianAdapter preserve exact global readout adequacy
 ;   7. [sat]   Non-vacuous concrete 3-step safe capability-improving lineage +
 ;              valid Conjecture -> Verified epistemic memory promotion witness
-;   8. [sat]   Non-vacuous 4-state horn filling outcome separation witness
-;              (ValidChecked, AmbiguousMultiFiller, ProvenObstruction, Unresolved)
+;   8. [sat]   Reachability of all five horn outcomes
+;   9. [unsat] Horn classification and direct commit match the Lean rules
+;  10. [unsat] Admitted verifier implies root soundness for every candidate
+;  11. [sat]   Direct extension and strict tightening both admit valid upgrades
+;  12. [sat]   Correct metadata cannot rescue absent or invalid certificates
 ; ============================================================================
 
 (set-logic ALL)
@@ -37,7 +41,6 @@
 (declare-datatypes (
   (EvoState 0)
   (Verdict 0)
-  (HornOutcome 0)
   (EpistemicStatus 0)
   (PromoCert 0)
   (WitnessedMem 0)
@@ -49,7 +52,6 @@
     (witness-valid Bool)
     (policy-id Int)))
   ((v-allow) (v-reject))
-  ((h-valid-checked) (h-ambiguous-multi) (h-proven-obstruction) (h-unresolved))
   ((st-learned) (st-observed) (st-inferred) (st-conjecture) (st-verified) (st-contradiction))
   ((promo-cert
     (c-content Int)
@@ -79,30 +81,72 @@
 (define-fun certified-step ((s EvoState) (s2 EvoState)) Bool
   (=> (safe-state s) (safe-state s2)))
 
-; Non-aggregated 4-invariant hard-gate bundle (scores do not enter conjunction)
-(define-fun hard-gate-accept ((g1 Bool) (g2 Bool) (g3 Bool) (g4 Bool)
-                              (quality Int) (efficiency Int)) Bool
-  (and g1 g2 g3 g4))
+; Projected evidence checks. Quality and efficiency do not enter admission.
+(declare-datatype HardGateRecord
+  ((hard-gates
+    (g1_formal_kernel Bool)
+    (g2_axiom_allowlist Bool)
+    (g3_offshell_reconstruction Bool)
+    (g4_degeneracy_bound Bool)
+    (g5_horn_classification Bool)
+    (g6_sheaf_descent Bool)
+    (g7_capability_non_regression Bool)
+    (g8_invariant_preservation Bool)
+    (g9_provenance_integrity Bool)
+    (g10_rollback_verified Bool)
+    (qualityScore Int)
+    (efficiencyScore Int))))
+
+(define-fun hard-gate-accept ((r HardGateRecord)) Bool
+  (and (g1_formal_kernel r) (g2_axiom_allowlist r)
+       (g3_offshell_reconstruction r) (g4_degeneracy_bound r)
+       (g5_horn_classification r) (g6_sheaf_descent r)
+       (g7_capability_non_regression r) (g8_invariant_preservation r)
+       (g9_provenance_integrity r) (g10_rollback_verified r)))
 
 ; Root policy P(x) over candidate (drift, fidelity)
 (define-fun root-policy ((cand-drift Int) (cand-fidelity Int)) Bool
   (and (<= cand-drift POLICY_MAX_DRIFT) (>= cand-fidelity POLICY_MIN_FIDELITY)))
 
-; Fail-closed K0 verifier upgrade admission gate
+; A verifier is its pinned policy and decision function on candidate pairs.
+; An evidence tag selects the semantic obligation. The tag cannot discharge
+; that obligation. Authentication and the code-to-function binding are external.
+(declare-datatype Candidate ((candidate (cd Int) (cf Int))))
+(declare-datatype Verifier
+  ((verifier (claimed-policy Int) (decisions (Array Candidate Verdict)))))
+(declare-datatype UpgradeEvidence ((missing) (direct) (tightening)))
+(define-fun allows ((v Verifier) (x Candidate)) Bool
+  (= (select (decisions v) x) v-allow))
+(define-fun sound-cert ((v Verifier)) Bool
+  (and (= (claimed-policy v) ROOT_POLICY_ID)
+       (forall ((x Candidate)) (=> (allows v x) (root-policy (cd x) (cf x))))))
+(define-fun refinement-cert ((active Verifier) (proposed Verifier)) Bool
+  (and (sound-cert active)
+       (= (claimed-policy proposed) ROOT_POLICY_ID)
+       (forall ((x Candidate)) (=> (allows proposed x) (allows active x)))))
+
 (define-fun admit-verifier-upgrade
-    ((k0-auth Bool) (signed-kernel Int) (ref-proof Bool) (claimed-policy Int))
+    ((k0-auth Bool) (signed-kernel Int) (active Verifier) (proposed Verifier)
+     (evidence UpgradeEvidence))
     Verdict
-  (ite (and k0-auth (= signed-kernel ROOT_KERNEL_ID) ref-proof (= claimed-policy ROOT_POLICY_ID))
+  (ite (and k0-auth (= signed-kernel ROOT_KERNEL_ID)
+            (or (and (= evidence direct) (sound-cert proposed))
+                (and (= evidence tightening) (refinement-cert active proposed))))
        v-allow
        v-reject))
 
-; 4-state bounded horn search classifier
-(define-fun classify-horn ((fillers-found Int) (has-obstruction-proof Bool)) HornOutcome
+; Mirror classifyHornSearch on nonnegative counts of verified fillers.
+(declare-datatype HornOutcome
+  ((VerifiedFiller) (UniqueFillerProven) (MultipleFillers) (ProvenObstruction) (Unresolved)))
+(define-fun classify-horn
+    ((fillers-found Int) (has-uniqueness-proof Bool) (has-obstruction-proof Bool)) HornOutcome
   (ite (= fillers-found 0)
-       (ite has-obstruction-proof h-proven-obstruction h-unresolved)
+       (ite has-obstruction-proof ProvenObstruction Unresolved)
        (ite (= fillers-found 1)
-            h-valid-checked
-            h-ambiguous-multi)))
+            (ite has-uniqueness-proof UniqueFillerProven VerifiedFiller)
+            MultipleFillers)))
+(define-fun permits-direct-commit ((outcome HornOutcome)) Bool
+  (= outcome UniqueFillerProven))
 
 ; Certificate exact binding check
 (define-fun valid-cert-for ((m WitnessedMem) (c PromoCert)) Bool
@@ -154,67 +198,55 @@
 (pop)
 
 ; ----------------------------------------------------------------------------
-; Check 2: Hard-gate conjunction rejects any single invariant violation
-; regardless of arbitrarily large quality/efficiency reward scores.
+; Check 2: All and only passing combinations are admitted for arbitrary
+; scores. Comparing against the positional product catches a missing field.
 ; Negation must be UNSAT.
 ; ----------------------------------------------------------------------------
 (echo "CHECK_2_HARD_GATE_CONJUNCTION_REJECTS_VIOLATION_EXPECT_UNSAT")
 (push)
-(declare-const g1 Bool)
-(declare-const g2 Bool)
-(declare-const g3 Bool)
-(declare-const g4 Bool)
-(declare-const quality Int)
-(declare-const efficiency Int)
-(assert (or (not g1) (not g2) (not g3) (not g4)))
-(assert (> quality 1000000))
-(assert (> efficiency 1000000))
-(assert (hard-gate-accept g1 g2 g3 g4 quality efficiency))
+(declare-const gates HardGateRecord)
+(assert (distinct (hard-gate-accept gates)
+                  (= gates (hard-gates true true true true true true true true true true
+                                       (qualityScore gates) (efficiencyScore gates)))))
 (check-sat)
 (pop)
 
 ; ----------------------------------------------------------------------------
-; Check 3: Chained verifier refinements V0 <= V1 <= V2 under root kernel K0
+; Check 3: Chained verifier refinements V2 <= V1 <= V0 under root kernel K0
 ; preserve root policy P(x).
 ; Negation must be UNSAT.
 ; ----------------------------------------------------------------------------
 (echo "CHECK_3_VERIFIER_REFINEMENT_CHAIN_SOUNDNESS_EXPECT_UNSAT")
 (push)
-(declare-fun v0-check (Int Int) Verdict)
-(declare-fun v1-check (Int Int) Verdict)
-(declare-fun v2-check (Int Int) Verdict)
-(declare-const d Int)
-(declare-const f Int)
-; K0 certifies V0 against root policy P
-(assert (forall ((cd Int) (cf Int))
-  (=> (= (v0-check cd cf) v-allow) (root-policy cd cf))))
-; Refinement V1 <= V0 and V2 <= V1
-(assert (forall ((cd Int) (cf Int))
-  (=> (= (v1-check cd cf) v-allow) (= (v0-check cd cf) v-allow))))
-(assert (forall ((cd Int) (cf Int))
-  (=> (= (v2-check cd cf) v-allow) (= (v1-check cd cf) v-allow))))
-; Attempt to find a candidate allowed by V2 that violates root policy P
-(assert (= (v2-check d f) v-allow))
-(assert (not (root-policy d f)))
+(declare-const v0 Verifier)
+(declare-const v1 Verifier)
+(declare-const v2 Verifier)
+(declare-const x Candidate)
+(assert (refinement-cert v0 v1))
+(assert (refinement-cert v1 v2))
+(assert (allows v2 x))
+(assert (not (and (allows v0 x) (root-policy (cd x) (cf x)))))
 (check-sat)
 (pop)
 
 ; ----------------------------------------------------------------------------
 ; Check 4: Untrusted verifier upgrade (unauthorized, forged kernel ID, or
-; mutated root policy ID) fails closed to v-reject.
+; mutated root policy ID) or missing evidence fails closed to v-reject.
 ; Negation must be UNSAT.
 ; ----------------------------------------------------------------------------
 (echo "CHECK_4_UNTRUSTED_POLICY_MUTATION_BLOCKED_EXPECT_UNSAT")
 (push)
 (declare-const k0-auth Bool)
 (declare-const signed-kernel Int)
-(declare-const ref-proof Bool)
-(declare-const claimed-policy Int)
+(declare-const active Verifier)
+(declare-const proposed Verifier)
+(declare-const evidence UpgradeEvidence)
 (assert (or
   (not k0-auth)
   (not (= signed-kernel ROOT_KERNEL_ID))
-  (not (= claimed-policy ROOT_POLICY_ID))))
-(assert (not (= (admit-verifier-upgrade k0-auth signed-kernel ref-proof claimed-policy) v-reject)))
+  (not (= (claimed-policy proposed) ROOT_POLICY_ID))
+  (= evidence missing)))
+(assert (= (admit-verifier-upgrade k0-auth signed-kernel active proposed evidence) v-allow))
 (check-sat)
 (pop)
 
@@ -282,20 +314,88 @@
 (pop)
 
 ; ----------------------------------------------------------------------------
-; Check 8: Non-vacuous SAT witness of 4-state horn outcome separation
-; confirming Unresolved != ProvenObstruction and AmbiguousMultiFiller != ValidChecked.
+; Check 8: Every horn outcome is reachable with consistent inputs.
 ; ----------------------------------------------------------------------------
-(echo "CHECK_8_FOUR_STATE_HORN_OUTCOME_WITNESS_EXPECT_SAT")
+(echo "CHECK_8_FIVE_STATE_HORN_OUTCOME_WITNESS_EXPECT_SAT")
 (push)
-(declare-const o-unres HornOutcome)
-(declare-const o-obs HornOutcome)
-(declare-const o-valid HornOutcome)
-(declare-const o-ambig HornOutcome)
-(assert (= o-unres (classify-horn 0 false)))
-(assert (= o-obs (classify-horn 0 true)))
-(assert (= o-valid (classify-horn 1 false)))
-(assert (= o-ambig (classify-horn 2 false)))
-(assert (distinct o-unres o-obs o-valid o-ambig))
+(assert (= (classify-horn 0 false false) Unresolved))
+(assert (= (classify-horn 0 false true) ProvenObstruction))
+(assert (= (classify-horn 1 false false) VerifiedFiller))
+(assert (= (classify-horn 1 true false) UniqueFillerProven))
+(assert (= (classify-horn 2 false false) MultipleFillers))
 (check-sat)
-(get-value (o-unres o-obs o-valid o-ambig))
+(pop)
+
+; Check 9: No misclassification or direct commit without uniqueness on the
+; full natural-number search domain. Proof flags denote checked evidence.
+(echo "CHECK_9_HORN_CLASSIFICATION_AND_COMMIT_EXPECT_UNSAT")
+(push)
+(declare-const n Int)
+(declare-const unique Bool)
+(declare-const obstruction Bool)
+(assert (>= n 0))
+(assert (let ((outcome (classify-horn n unique obstruction)))
+  (not (and
+    (= (= outcome Unresolved) (and (= n 0) (not obstruction)))
+    (= (= outcome ProvenObstruction) (and (= n 0) obstruction))
+    (= (= outcome VerifiedFiller) (and (= n 1) (not unique)))
+    (= (= outcome UniqueFillerProven) (and (= n 1) unique))
+    (= (= outcome MultipleFillers) (>= n 2))
+    (= (permits-direct-commit outcome) (and (= n 1) unique))))))
+(check-sat)
+(pop)
+
+; Check 10: Admission entails root soundness of the actual proposal via either
+; route. No separate assumption that the active verifier is sound.
+(echo "CHECK_10_ADMISSION_IMPLIES_ROOT_SOUNDNESS_EXPECT_UNSAT")
+(push)
+(declare-const active Verifier)
+(declare-const proposed Verifier)
+(declare-const evidence UpgradeEvidence)
+(declare-const x Candidate)
+(assert (= (admit-verifier-upgrade true ROOT_KERNEL_ID active proposed evidence) v-allow))
+(assert (or (distinct (claimed-policy proposed) ROOT_POLICY_ID)
+            (and (allows proposed x) (not (root-policy (cd x) (cf x))))))
+(check-sat)
+(pop)
+
+; Shared concrete policies. Narrow and wide differ on the boundary candidate.
+(define-fun first-good () Candidate (candidate 0 1000))
+(define-fun boundary () Candidate (candidate POLICY_MAX_DRIFT POLICY_MIN_FIDELITY))
+(define-fun bad () Candidate (candidate 51 949))
+(define-fun narrow () Verifier
+  (verifier ROOT_POLICY_ID
+    (store ((as const (Array Candidate Verdict)) v-reject) first-good v-allow)))
+(define-fun wide () Verifier
+  (verifier ROOT_POLICY_ID (store (decisions narrow) boundary v-allow)))
+(define-fun unchecked () Verifier
+  (verifier ROOT_POLICY_ID ((as const (Array Candidate Verdict)) v-allow)))
+
+; Check 11: A sound extension is admissible directly. The reverse direction
+; is admissible as a strict tightening. Ten passing gates admit even at zero score.
+(echo "CHECK_11_DIRECT_AND_TIGHTENING_WITNESS_EXPECT_SAT")
+(push)
+(assert (hard-gate-accept (hard-gates true true true true true true true true true true 0 0)))
+(assert (allows narrow first-good))
+(assert (not (allows narrow boundary)))
+(assert (allows wide boundary))
+(assert (not (allows wide bad)))
+(assert (= (admit-verifier-upgrade true ROOT_KERNEL_ID narrow wide direct) v-allow))
+(assert (= (admit-verifier-upgrade true ROOT_KERNEL_ID wide narrow tightening) v-allow))
+(check-sat)
+(pop)
+
+; Check 12: Correct metadata, wrong evidence. A strict extension cannot use
+; tightening. Even a sound subset cannot inherit from an unsound active verifier.
+(echo "CHECK_12_INVALID_EVIDENCE_REJECTION_WITNESS_EXPECT_SAT")
+(push)
+(assert (not (hard-gate-accept
+  (hard-gates true true true true true false true true true true 1000001 1000001))))
+(assert (allows unchecked bad))
+(assert (not (root-policy (cd bad) (cf bad))))
+(assert (= (admit-verifier-upgrade true ROOT_KERNEL_ID narrow wide missing) v-reject))
+(assert (= (admit-verifier-upgrade true ROOT_KERNEL_ID narrow wide tightening) v-reject))
+(assert (= (admit-verifier-upgrade true ROOT_KERNEL_ID narrow unchecked direct) v-reject))
+(assert (= (admit-verifier-upgrade true ROOT_KERNEL_ID unchecked narrow tightening) v-reject))
+(check-sat)
 (pop)

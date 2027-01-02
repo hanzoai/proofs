@@ -32,11 +32,92 @@ FILES=(
   "satori/safety/transitions/certified_evolution_and_refinement.smt2"
 )
 
+# Independent counts prevent deleting both a label and its solver query.
+# Keep aligned with FILES, including the original per-file numbering.
+EXPECTED_COUNTS=(4 4 4 4 3 4 6 5 6 12)
+EXPECTED_TOTAL=52
+manifest_total="$(awk '/^  z3_obligations_verified:/ {print $2; exit}' "$ROOT_DIR/manifest/away_theorems.yaml")"
+if [[ "$manifest_total" != "$EXPECTED_TOTAL" ]]; then
+  echo "FAIL: obligation count in manifest differs from SMT inventory" >&2
+  exit 1
+fi
+if [[ "${#FILES[@]}" -ne "${#EXPECTED_COUNTS[@]}" ]]; then
+  echo "FAIL: missing file or obligation count in the Z3 suite" >&2
+  exit 1
+fi
+
+audit_transcript() {
+  local source="$1" required="$2" line expect="" label
+  local echo_re='^[[:space:]]*\(echo[[:space:]]+"(CHECK_([1-9][0-9]*)_[A-Z0-9_]+_EXPECT_(UNSAT|SAT))"\)[[:space:]]*$'
+  local check_re='^[[:space:]]*\(check-sat\)[[:space:]]*$'
+  local n=0 queries=0 seen=0
+  local -a labels=()
+
+  # This suite uses one echo and one check-sat per obligation, on separate
+  # lines. Reject ambiguous or missing source labels before comparing output.
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    if [[ "$line" =~ $echo_re ]]; then
+      if [[ "${BASH_REMATCH[2]}" != "$((n + 1))" || "$queries" -ne "$n" ]]; then
+        echo "FAIL: duplicate, missing or out-of-order label: $line" >&2
+        return 1
+      fi
+      labels[n]="${BASH_REMATCH[1]}"
+      n=$((n + 1))
+    elif [[ "$line" =~ $check_re ]]; then
+      queries=$((queries + 1))
+      if [[ "$queries" -ne "$n" ]]; then
+        echo "FAIL: query without exactly one label" >&2
+        return 1
+      fi
+    fi
+  done < "$source"
+  if [[ "$n" -ne "$required" || "$queries" -ne "$required" ]]; then
+    echo "FAIL: expected $required checks, found $n labels and $queries queries" >&2
+    return 1
+  fi
+
+  # Require every expected label exactly once, paired with the very next
+  # verdict. Model output from get-value may follow a completed verdict.
+  while IFS= read -r line; do
+    if [[ -n "$expect" ]]; then
+      if [[ "$line" != "$expect" ]]; then
+        echo "FAIL: $label expected $expect, got '$line'" >&2
+        return 1
+      fi
+      seen=$((seen + 1))
+      expect=""
+      continue
+    fi
+    case "$line" in
+      CHECK_*)
+        if [[ "$seen" -ge "$required" || "$line" != "${labels[seen]}" ]]; then
+          echo "FAIL: unexpected, duplicate or out-of-order solver label: $line" >&2
+          return 1
+        fi
+        label="$line"
+        case "$label" in
+          *_EXPECT_UNSAT) expect=unsat ;;
+          *_EXPECT_SAT) expect=sat ;;
+        esac
+        ;;
+      sat|unsat|unknown|unsupported|*'(error '*)
+        echo "FAIL: unexpected solver output: $line" >&2
+        return 1
+        ;;
+    esac
+  done
+  if [[ -n "$expect" || "$seen" -ne "$required" ]]; then
+    echo "FAIL: incomplete output, verified $seen of $required obligations" >&2
+    return 1
+  fi
+}
+
 TOTAL_FILES=0
 TOTAL_CHECKS=0
 FAILED=0
 
-for rel in "${FILES[@]}"; do
+for index in "${!FILES[@]}"; do
+  rel="${FILES[index]}"
   full="$ROOT_DIR/$rel"
   if [[ ! -f "$full" ]]; then
     echo "FAIL: missing SMT-LIB2 file $rel" >&2
@@ -53,44 +134,26 @@ for rel in "${FILES[@]}"; do
   }
   echo "$out"
 
-  if printf '%s\n' "$out" | grep -q '(error '; then
-    echo "FAIL: z3 emitted an error on $rel" >&2
+  if audit_transcript "$full" "${EXPECTED_COUNTS[index]}" <<< "$out"; then
+    TOTAL_CHECKS=$((TOTAL_CHECKS + EXPECTED_COUNTS[index]))
+  else
+    echo "FAIL: incomplete or incorrect Z3 evidence for $rel" >&2
     FAILED=$((FAILED + 1))
-    continue
   fi
-
-  # Verify every labeled CHECK_*_EXPECT_(UNSAT|SAT) matches the immediately
-  # following verdict line.
-  expect=""
-  while IFS= read -r line; do
-    case "$line" in
-      CHECK_*_EXPECT_UNSAT)
-        expect="unsat"
-        ;;
-      CHECK_*_EXPECT_SAT)
-        expect="sat"
-        ;;
-      unsat|sat|unknown)
-        if [[ -n "$expect" ]]; then
-          TOTAL_CHECKS=$((TOTAL_CHECKS + 1))
-          if [[ "$line" != "$expect" ]]; then
-            echo "FAIL: $rel expected $expect, got $line" >&2
-            FAILED=$((FAILED + 1))
-          fi
-          expect=""
-        fi
-        ;;
-    esac
-  done <<< "$out"
   echo
 done
+
+if [[ "$TOTAL_CHECKS" -ne "$EXPECTED_TOTAL" ]]; then
+  echo "FAIL: verified $TOTAL_CHECKS obligations, expected $EXPECTED_TOTAL" >&2
+  FAILED=$((FAILED + 1))
+fi
 
 echo "=== Summary ==="
 echo "Files checked : $TOTAL_FILES"
 echo "Obligations   : $TOTAL_CHECKS"
 echo "Failures      : $FAILED"
 
-if [[ "$FAILED" -ne 0 || "$TOTAL_CHECKS" -eq 0 ]]; then
+if [[ "$FAILED" -ne 0 ]]; then
   exit 1
 fi
 echo "STATUS: ALL Z3 PROOFS VERIFIED"

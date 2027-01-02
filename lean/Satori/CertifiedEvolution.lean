@@ -359,51 +359,91 @@ theorem verifier_refinement_trans {Cand : Type u} {K0 : RootKernel Cand}
   have h0 : V0.check x = Verdict.allow := r01.refines x h1
   exact ⟨h0, r01.prevCert.soundAllow x h0⟩
 
-/-- Upgrade proposal requesting replacement of the active verifier. -/
-structure VerifierUpgradeRequest (Cand : Type u) where
+/-- Evidence is indexed by the actual root, active and proposed functions.
+    Authorization and the binding of external code to these functions are trusted inputs. -/
+inductive UpgradeEvidence {Cand : Type u} (K0 : RootKernel Cand)
+    (active proposed : Verifier Cand) where
+  | direct (cert : VerifierSoundCert K0 proposed)
+  | tightening (cert : VerifierRefinement K0 active proposed)
+
+structure VerifierUpgradeRequest {Cand : Type u} (K0 : RootKernel Cand)
+    (active : Verifier Cand) where
   proposed : Verifier Cand
   k0Authorized : Bool
   signedKernelId : Nat
-  refinementProofPresent : Bool
+  evidence : Option (UpgradeEvidence K0 active proposed)
 
-/-- Fail-closed `K0` admission gate for verifier upgrades: requires explicit
-    `K0` authorization, matching `kernelId`, a refinement proof, and an
-    unmodified root policy identifier. -/
 def admitVerifierUpgrade {Cand : Type u} (K0 : RootKernel Cand)
-    (req : VerifierUpgradeRequest Cand) : Verdict :=
+    {active : Verifier Cand} (req : VerifierUpgradeRequest K0 active) : Verdict :=
   if req.k0Authorized &&
      (req.signedKernelId == K0.kernelId) &&
-     req.refinementProofPresent &&
+     req.evidence.isSome &&
      (req.proposed.claimedPolicyId == K0.rootPolicy.policyId) then
-    Verdict.allow
+    .allow
   else
-    Verdict.reject
+    .reject
 
-/-- **Theorem (Untrusted Policy Mutation Blocked):**
-    Any verifier upgrade that lacks `K0` authorization, carries an invalid
-    kernel signature, or attempts to mutate the root policy identifier fails
-    closed (`Verdict.reject`). -/
 theorem untrusted_policy_mutation_blocked {Cand : Type u}
-    (K0 : RootKernel Cand) (req : VerifierUpgradeRequest Cand)
+    (K0 : RootKernel Cand) {active : Verifier Cand} (req : VerifierUpgradeRequest K0 active)
     (hBlocked : req.k0Authorized = false ∨
                 req.signedKernelId ≠ K0.kernelId ∨
-                req.proposed.claimedPolicyId ≠ K0.rootPolicy.policyId) :
+                req.proposed.claimedPolicyId ≠ K0.rootPolicy.policyId ∨
+                req.evidence = none) :
     admitVerifierUpgrade K0 req = Verdict.reject := by
   unfold admitVerifierUpgrade
-  rcases hBlocked with hUnauth | hBadKernel | hMutated
-  · simp only [hUnauth, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
-  · cases hEq : (req.signedKernelId == K0.kernelId) with
-    | false =>
-      simp only [Bool.and_false, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
-    | true =>
-      simp only [beq_iff_eq] at hEq
-      exact False.elim (hBadKernel hEq)
-  · cases hEq : (req.proposed.claimedPolicyId == K0.rootPolicy.policyId) with
-    | false =>
-      simp only [Bool.and_false, Bool.false_eq_true, ↓reduceIte]
-    | true =>
-      simp only [beq_iff_eq] at hEq
-      exact False.elim (hMutated hEq)
+  split
+  · rename_i h
+    simp only [Bool.and_eq_true, beq_iff_eq] at h
+    rcases h with ⟨⟨⟨ha,hk⟩,he⟩,hp⟩
+    rcases hBlocked with h | h | h | h
+    · rw [h] at ha; contradiction
+    · exact False.elim (h hk)
+    · exact False.elim (h hp)
+    · rw [h] at he; contradiction
+  · rfl
+
+/-- Extract a soundness certificate for exactly the admitted proposal. -/
+def admittedCertificate {Cand : Type u} {K0 : RootKernel Cand}
+    {active : Verifier Cand} (req : VerifierUpgradeRequest K0 active)
+    (ha : admitVerifierUpgrade K0 req = .allow) :
+    VerifierSoundCert K0 req.proposed :=
+  match he : req.evidence with
+  | some (.direct cert) => cert
+  | some (.tightening ref) => refinementSoundCert ref
+  | none => by
+    have hb := untrusted_policy_mutation_blocked K0 req (.inr (.inr (.inr he)))
+    rw [ha] at hb
+    contradiction
+
+theorem admission_implies_root_soundness {Cand : Type u} {K0 : RootKernel Cand}
+    {active : Verifier Cand} (req : VerifierUpgradeRequest K0 active)
+    (ha : admitVerifierUpgrade K0 req = .allow) :
+    req.proposed.claimedPolicyId = K0.rootPolicy.policyId ∧
+    ∀ x, req.proposed.check x = .allow → K0.rootPolicy.satisfies x :=
+  ⟨(admittedCertificate req ha).policyPinned, (admittedCertificate req ha).soundAllow⟩
+
+/-- Correct IDs and authorization alone cannot upgrade an all-accepting verifier. -/
+theorem upgrade_requires_checked_evidence :
+    let root : RootKernel Nat := ⟨1, ⟨2, fun x => x = 0⟩⟩
+    let old : Verifier Nat := ⟨0, 2, fun _ => .reject⟩
+    let req : VerifierUpgradeRequest root old :=
+      ⟨⟨1, 2, fun _ => .allow⟩, true, 1, none⟩
+    admitVerifierUpgrade root req = .reject := rfl
+
+theorem authorized_sound_upgrade_exists :
+    let root : RootKernel Nat := ⟨1, ⟨2, fun x => x = 0⟩⟩
+    let old : Verifier Nat := ⟨0, 2, fun _ => .reject⟩
+    ∃ req : VerifierUpgradeRequest root old, admitVerifierUpgrade root req = .allow ∧
+      req.proposed.check 0 = .allow ∧ req.proposed.check 1 = .reject := by
+  intro root old
+  let next : Verifier Nat := ⟨1, 2, fun x => if x = 0 then .allow else .reject⟩
+  have cert : VerifierSoundCert root next := by
+    refine ⟨rfl, ?_⟩
+    intro x hx
+    cases x with
+    | zero => rfl
+    | succ n => contradiction
+  exact ⟨⟨next, true, 1, some (.direct cert)⟩, rfl, rfl, rfl⟩
 
 /-! ### 2b. Soundness Relative to Root Policy vs. Monotonic Inclusion of Acceptance Sets -/
 
@@ -893,8 +933,8 @@ theorem certified_evolution_concrete_witness :
       ⟨true, true, true, true, true, false, true, true, true, true, 999999, 999999⟩
     let K0 : RootKernel ConcreteEvoState :=
       ⟨7001, ⟨96369, ConcreteSafe⟩⟩
-    let mutReq : VerifierUpgradeRequest ConcreteEvoState :=
-      ⟨⟨2, 99999, fun _ => .allow⟩, true, 7001, true⟩
+    let mutReq : VerifierUpgradeRequest K0 ⟨1, 96369, fun _ => .reject⟩ :=
+      ⟨⟨2, 99999, fun _ => .allow⟩, true, 7001, none⟩
     let memConj : WitnessedMemory :=
       ⟨101, 202, 303, 1, 8, .Conjecture, none⟩
     let goodCert : PromotionCertificate :=

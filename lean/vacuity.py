@@ -109,7 +109,7 @@ def vacuous(body: str, kind: str) -> str | None:
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     strict = "--strict" in sys.argv
-    found, open_goals = [], []
+    found, open_goals, custom_axioms = [], [], []
     for path in sorted(root.rglob("*.lean")):
         # .lake holds the fetched dependencies. Counting Mathlib's declarations
         # as ours inflates every number here, and only after a build — so the
@@ -122,6 +122,8 @@ def main() -> int:
                 found.append((rel, line, kind, name, why))
         source = path.read_text(encoding="utf-8", errors="replace")
         for n, text in enumerate(strip(source).splitlines(), 1):
+            if re.search(r"\baxiom\b", text):
+                custom_axioms.append((rel, n, text.strip()))
             if re.search(r"\b(sorry|admit)\b", text):
                 open_goals.append((rel, n, text.strip()))
 
@@ -131,6 +133,8 @@ def main() -> int:
 
     for path, line, kind, name, why in found:
         print(f"{path}:{line}: {kind} {name} {why}")
+    for path, line, text in custom_axioms:
+        print(f"{path}:{line}: custom axiom: {text}")
     for path, line, text in open_goals:
         print(f"{path}:{line}: unproved goal: {text}")
 
@@ -141,7 +145,8 @@ def main() -> int:
         print()
     print(f"unproved goals:       {len(open_goals)}")
 
-    return 1 if (strict and (found or open_goals)) else 0
+    print(f"custom axioms:        {len(custom_axioms)}")
+    return 1 if (strict and (found or open_goals or custom_axioms)) else 0
 
 
 if __name__ == "__main__":
