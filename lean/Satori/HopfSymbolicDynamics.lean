@@ -1,24 +1,29 @@
 /-
-  Zen 8 / Satori — Hopf Fibration (S³ → S²), Symbolic Dynamics & Lexicon Soundness
+  Zen 8 / Satori — Hopf Map Formula over Integer Quaternions, Symbolic Words
+  & Lexicon Soundness
 
   Pure Lean 4.14.0 (zero external dependencies, zero Classical.choice,
   zero custom axioms, complete constructive proofs over exact `Int` arithmetic).
 
-  Formalizes the exact algebraic bridge from continuous quaternionic dynamics
-  on S³ to discrete symbolic-dynamics lexicons on S²:
-    - Exact integral quaternion ring `Quat` (`w, x, y, z : Int`) with
-      multiplication `mul`, conjugate `conj`, negation `neg`, and squared norm
-      `normSq`.
-    - Exact Hopf map `hopfMap q = (w² + x² - y² - z², 2(xy + wz), 2(xz - wy))`,
-      proved identically equal to the quaternion conjugation `q · i · q̄`.
-    - Machine-checked theorems (7 theorems, 0 sorry, 0 Classical.choice):
-        1. `hopf_eq_quat_conjugation`           : `q · i · q̄ = (0, hopfMap q)`
-        2. `hopf_sphere_norm`                   : `‖hopfMap q‖² = (‖q‖²)²`
-        3. `hopf_fiber_invariance`              : `c² + s² = 1 → hopfMap (q · (c, s, 0, 0)) = hopfMap q`
-        4. `hopf_antipodal_invariance`          : `hopfMap (-q) = hopfMap q`
-        5. `symbolic_partition_fiber_soundness` : `sym (hopfMap (q · u)) = sym (hopfMap q)`
-        6. `symbolic_word_fiber_equivariance`   : arbitrary finite orbit words are S¹-fiber invariant
-        7. `hopf_symbolic_nonvacuous_witness`   : explicit non-trivial quaternion, S¹ rotor & 8-octant lexicon witness
+  All statements are over integer quaternions `Quat` (`w, x, y, z : Int`).
+  The map `hopfMap` is the polynomial formula of the complex Hopf fibration in
+  quaternion coordinates:
+  `hopfMap q = (w² + x² - y² - z², 2(xy + wz), 2(xz - wy))`,
+  proved equal to the quaternion conjugation `q · i · q̄`. No sphere or
+  fibration is formalized here.
+
+  The phase hypothesis `c * c + s * s = 1` over `Int` has four solutions:
+  `(1, 0)`, `(-1, 0)`, `(0, 1)` and `(0, -1)`. The identity without that
+  hypothesis is `hopf_phase_scaling` in `Satori.Phase`.
+
+  Machine-checked theorems (7):
+    1. `hopf_eq_quat_conjugation`           : `q · i · q̄ = (0, hopfMap q)`
+    2. `hopf_sphere_norm`                   : `‖hopfMap q‖² = (‖q‖²)²`
+    3. `hopf_fiber_invariance`              : `c² + s² = 1 → hopfMap (q · (c, s, 0, 0)) = hopfMap q`
+    4. `hopf_antipodal_invariance`          : `hopfMap (-q) = hopfMap q`
+    5. `symbolic_partition_fiber_soundness` : `sym (hopfMap (q · u)) = sym (hopfMap q)`
+    6. `symbolic_word_fiber_equivariance`   : finite orbit words are unchanged by per-step phases
+    7. `hopf_symbolic_nonvacuous_witness`   : explicit quaternion, phase rotor & 8-octant lexicon witness
 -/
 
 namespace Satori.HopfSymbolicDynamics
@@ -31,7 +36,7 @@ structure Quat where
   z : Int
   deriving DecidableEq, Repr
 
-/-- Exact integral 3D vector `(x, y, z)` in `ℤ³` representing the image of the Hopf map. -/
+/-- Exact integral 3D vector `(x, y, z)` in `ℤ³`, the type of values of `hopfMap`. -/
 structure Vec3 where
   x : Int
   y : Int
@@ -61,11 +66,12 @@ def neg (q : Quat) : Quat :=
 def quatI : Quat :=
   ⟨0, 1, 0, 0⟩
 
-/-- `S¹` phase rotor `u(c, s) = c + s i = (c, s, 0, 0)` acting on the right of `S³`. -/
+/-- Phase rotor `u(c, s) = c + s i = (c, s, 0, 0)`, used as a right factor. -/
 def phaseRotor (c s : Int) : Quat :=
   ⟨c, s, 0, 0⟩
 
-/-- Exact Hopf fibration map `p : ℍ → ℝ³` matching `q · i · q̄`:
+/-- Polynomial formula of the complex Hopf fibration in quaternion coordinates,
+    on integer quaternions, matching `q · i · q̄`:
     `hopfMap (w, x, y, z) = (w² + x² - y² - z², 2(xy + wz), 2(xz - wy))`. -/
 def hopfMap (q : Quat) : Vec3 :=
   ⟨ q.w * q.w + q.x * q.x - q.y * q.y - q.z * q.z,
@@ -137,7 +143,7 @@ private theorem two_mul_sq (u : Int) : (2 * u) * (2 * u) = 4 * (u * u) := by
   rw [ab_cd 2 u 2 u]
   rfl
 
-/-! ## Machine-Checked Hopf Fibration & Symbolic Dynamics Theorems -/
+/-! ## Machine-Checked Hopf Map & Symbolic Word Theorems -/
 
 /-- **Theorem 0 (Quaternion Conjugation Form):**
     `q · i · q̄` has zero real part and pure imaginary part identically equal
@@ -165,8 +171,7 @@ private theorem sq_diff_add_four_mul (A B : Int) :
 /-- **Theorem 1 (Hopf Sphere Norm Identity):**
     For every integral quaternion `q`,
     `hopfNormSq (hopfMap q) = (normSq q) ^ 2`.
-    In particular, every unit quaternion on `S³` (`normSq q = 1`) maps
-    identically onto the unit sphere `S²` (`hopfNormSq (hopfMap q) = 1`). -/
+    Hence if `normSq q = 1` then `hopfNormSq (hopfMap q) = 1`. -/
 theorem hopf_sphere_norm (q : Quat) :
     hopfNormSq (hopfMap q) = (normSq q) ^ 2 := by
   rcases q with ⟨w, x, y, z⟩
@@ -176,10 +181,11 @@ theorem hopf_sphere_norm (q : Quat) :
   rw [hSub, hAdd, two_mul_sq, two_mul_sq, Int.add_assoc, ← Int.mul_add, sq_pair_identity w x y z]
   exact sq_diff_add_four_mul (w * w + x * x) (y * y + z * z)
 
-/-- **Theorem 2 (Exact `S¹` Hopf Fiber Invariance):**
-    For any quaternion `q` and any unit `S¹` phase rotor `u = (c, s, 0, 0)`
-    satisfying `c² + s² = 1`, right multiplication by `u` preserves the Hopf
-    projection identically: `hopfMap (q · u) = hopfMap q`. -/
+/-- **Theorem 2 (Invariance under Integer Unit Phases):**
+    For any integer quaternion `q` and any phase rotor `u = (c, s, 0, 0)` with
+    `c² + s² = 1` (four integer solutions), right multiplication by `u` leaves
+    the value of `hopfMap` unchanged: `hopfMap (q · u) = hopfMap q`.
+    See `Satori.Phase` for the hypothesis-free identity. -/
 theorem hopf_fiber_invariance (q : Quat) (c s : Int) (hUnit : c * c + s * s = 1) :
     hopfMap (mul q (phaseRotor c s)) = hopfMap q := by
   let u := phaseRotor c s
@@ -197,18 +203,16 @@ theorem hopf_fiber_invariance (q : Quat) (c s : Int) (hUnit : c * c + s * s = 1)
   subst hx; subst hy; subst hz
   rfl
 
-/-- **Theorem 3 (Antipodal Double-Cover Invariance):**
-    `hopfMap (-q) = hopfMap q`, establishing factorization through
-    `S³ → ℝP³ → S²`. -/
+/-- **Theorem 3 (Antipodal Invariance):**
+    `hopfMap (-q) = hopfMap q` for every integer quaternion `q`. -/
 theorem hopf_antipodal_invariance (q : Quat) :
     hopfMap (neg q) = hopfMap q := by
   rcases q with ⟨w, x, y, z⟩
   simp only [hopfMap, neg, Int.neg_mul, Int.mul_neg, Int.neg_neg]
 
 /-- **Theorem 4 (Symbolic Partition Fiber Soundness):**
-    For any discrete topological partition `sym : Vec3 → Symbol` on `S²`,
-    any continuous `S¹` phase oscillation `q ↦ q · u` along a Hopf fiber
-    emits the identical discrete lexicon symbol:
+    For any function `sym : Vec3 → Symbol` and any integer phase rotor `u`
+    with `c² + s² = 1`, the step `q ↦ q · u` emits the same symbol:
     `sym (hopfMap (q · u)) = sym (hopfMap q)`. -/
 theorem symbolic_partition_fiber_soundness {Symbol : Type}
     (sym : Vec3 → Symbol) (q : Quat) (c s : Int) (hUnit : c * c + s * s = 1) :
@@ -218,25 +222,25 @@ theorem symbolic_partition_fiber_soundness {Symbol : Type}
 /-! ## Lifting Fiber Invariance to Arbitrary Finite Symbolic-Dynamics Orbits -/
 
 /-- Discrete symbolic word emitted by a finite quaternion orbit under a
-    spherical partition `sym : Vec3 → Symbol`. -/
+    function `sym : Vec3 → Symbol`. -/
 def symbolicWord {Symbol : Type} (sym : Vec3 → Symbol) (orbit : List Quat) : List Symbol :=
   orbit.map (fun q => sym (hopfMap q))
 
-/-- Applies independent per-step `S¹` phase rotors along a quaternion orbit. -/
+/-- Applies independent per-step phase rotors along a quaternion orbit. -/
 def applyFiberPhases : List Quat → List (Int × Int) → List Quat
   | [], _ => []
   | q :: qs, [] => q :: qs
   | q :: qs, (c, s) :: ps => mul q (phaseRotor c s) :: applyFiberPhases qs ps
 
-/-- Every `(c, s)` pair in a phase schedule lies on the unit circle `S¹`. -/
+/-- Every `(c, s)` pair in a phase schedule satisfies `c² + s² = 1`. -/
 def AllUnitPhases : List (Int × Int) → Prop
   | [] => True
   | (c, s) :: ps => c * c + s * s = 1 ∧ AllUnitPhases ps
 
 /-- **Theorem 5 (Symbolic Word Fiber Equivariance / Invariance):**
     Lifting Theorem 4 inductively to arbitrary finite orbit sequences:
-    perturbing every step of an orbit by arbitrary independent unit `S¹`
-    phase rotors yields the identically equal discrete symbolic word. -/
+    multiplying every step of an orbit on the right by an independent integer
+    phase rotor with `c² + s² = 1` yields the same symbolic word. -/
 theorem symbolic_word_fiber_equivariance {Symbol : Type}
     (sym : Vec3 → Symbol) (orbit : List Quat) (phases : List (Int × Int))
     (hUnit : AllUnitPhases phases) :
@@ -253,9 +257,9 @@ theorem symbolic_word_fiber_equivariance {Symbol : Type}
       rw [symbolic_partition_fiber_soundness sym q c s hcs]
       exact congrArg (List.cons (sym (hopfMap q))) (ih ps hps)
 
-/-! ## Concrete Non-Vacuity Witness & 8-Octant Spherical Lexicon -/
+/-! ## Concrete Non-Vacuity Witness & 8-Octant Lexicon -/
 
-/-- Exact 8-octant spherical lexicon `Σ = {0..7}` matching the Rust reference
+/-- Exact 8-octant lexicon `Σ = {0..7}` matching the Rust reference
     implementation (`bit0 = x >= 0`, `bit1 = y >= 0`, `bit2 = z >= 0`). -/
 def octantLexicon (v : Vec3) : Nat :=
   (if v.x ≥ 0 then 1 else 0) +
@@ -264,11 +268,11 @@ def octantLexicon (v : Vec3) : Nat :=
 
 /-- **Theorem 6 (Non-Vacuity Witness):**
     Exhibits a concrete non-trivial quaternion `q0 = (1, 2, 3, 4)` and unit
-    `S¹` phase rotor `u = (0, 1, 0, 0)` such that `q0 · u ≠ q0` (the fiber
-    action is non-trivial), yet `hopfMap (q0 · u) = hopfMap q0`,
+    phase rotor `u = (0, 1, 0, 0)` such that `q0 · u ≠ q0` (the right
+    multiplication is non-trivial), yet `hopfMap (q0 · u) = hopfMap q0`,
     `hopfNormSq (hopfMap q0) = (normSq q0) ^ 2 = 900`, and the 8-octant
     symbolic word of a 3-step orbit is preserved identically under distinct
-    per-step `S¹` phase rotations. -/
+    per-step phase rotations. -/
 theorem hopf_symbolic_nonvacuous_witness :
     let q0 : Quat := ⟨1, 2, 3, 4⟩
     let q1 : Quat := ⟨2, -1, 0, 3⟩

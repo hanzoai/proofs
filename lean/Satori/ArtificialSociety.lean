@@ -113,14 +113,14 @@ def SocietyCompose (A B : EpistemicAgent) : EpistemicAgent where
   knownAxioms := A.knownAxioms ++ B.knownAxioms
   rules := A.rules ++ B.rules
 
-/-- Concrete Agent 1 (`AgentFormalist`): knows base axiom `P` and inference
+/-- Concrete Agent 1 (`AgentFormalist`): knows base fact `P` and inference
     rule `P → Q`, but lacks `Q → R`. -/
 def AgentFormalist : EpistemicAgent where
   knownAxioms := [Atom.P]
   rules := [(Atom.P, Atom.Q)]
 
 /-- Concrete Agent 2 (`AgentGeometer`): knows inference rule `Q → R`,
-    but lacks base axiom `P`. -/
+    but lacks base fact `P`. -/
 def AgentGeometer : EpistemicAgent where
   knownAxioms := []
   rules := [(Atom.Q, Atom.R)]
@@ -165,7 +165,7 @@ theorem formalist_cannot_derive_R : ¬ Derives AgentFormalist Atom.R := by
   · cases hRQ
 
 /-- **Theorem (Geometer Isolation Obstruction):**
-    `AgentGeometer` alone lacks any base axiom and therefore cannot derive `R`. -/
+    `AgentGeometer` alone lacks any base fact and therefore cannot derive `R`. -/
 theorem geometer_cannot_derive_R : ¬ Derives AgentGeometer Atom.R := by
   have hEmpty : ∀ x, Derives AgentGeometer x → False := by
     intro x hD
@@ -201,7 +201,7 @@ theorem emergent_collective_epistemology :
     and advances the decoder state to `st_{i+1}`. Missing or wrong keys fail
     closed (`none`). -/
 structure StratifiedPacket (State : Type u) (Key : Type v) (Payload : Type w) where
-  /-- Universal Tier-0 axiom seed state. -/
+  /-- Universal Tier-0 seed state (the base of the axioms). -/
   tier0Seed : State
   /-- Deterministic key required at tier `i` given current grammar state `st`. -/
   expectedKey : Nat → State → Key

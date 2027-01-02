@@ -102,7 +102,7 @@ theorem witnessed_morphism_id_left {S : Type u} {Wit : Type v}
   | mk fn wit valid =>
     simp only [wm_comp, wm_id, C.monoid.wId_left]
 
-/-- **Theorem (AWAY-2.2 — Right Identity Law for Witnessed Morphisms):**
+/-- **Theorem (AWAY-2.1 — Right Identity Law for Witnessed Morphisms):**
     `(f, w_f) ∘ (id, w_id) = (f, w_f)`. -/
 theorem witnessed_morphism_id_right {S : Type u} {Wit : Type v}
     {C : CheckedWitnessSystem S Wit}
@@ -112,7 +112,7 @@ theorem witnessed_morphism_id_right {S : Type u} {Wit : Type v}
   | mk fn wit valid =>
     simp only [wm_comp, wm_id, C.monoid.wId_right]
 
-/-- **Theorem (AWAY-2.3 — Associativity of Witnessed Morphism Composition):**
+/-- **Theorem (AWAY-2.1 — Associativity of Witnessed Morphism Composition):**
     `((h, w_h) ∘ (g, w_g)) ∘ (f, w_f) = (h, w_h) ∘ ((g, w_g) ∘ (f, w_f))`. -/
 theorem witnessed_morphism_assoc {S : Type u} {Wit : Type v}
     {C : CheckedWitnessSystem S Wit}
@@ -176,7 +176,10 @@ theorem witnessed_morphism_concrete_nonvacuous :
 
 /-- A Goguen–Burstall logical institution `I = (Sign, Sen, Mod, ⊨)` abstracting
     over arbitrary foundational logics (type theory, first-order logic, SMT,
-    geometric algebra, etc.) without forcing a single universal logic. -/
+    geometric algebra, etc.) without forcing a single universal logic.
+
+    This is the discrete-signature special case: `Sign` is a type of signatures
+    with no signature morphisms. The general notion is in `Satori.Signature`. -/
 structure Institution where
   Sign : Type u
   Sen : Sign → Type v
@@ -234,7 +237,7 @@ def instTransComp
   wit_sound := fun sig φ w hw =>
     Ψ.wit_sound (Φ.sigMap sig) (Φ.senMap sig φ) (Φ.witMap w) (Φ.wit_sound sig φ w hw)
 
-/-- **Theorem (AWAY-5.1 — Institution Translation Preserves Semantic Entailment):**
+/-- **Theorem (AWAY-5.1 (i) — Institution Translation Preserves Semantic Entailment):**
     By the Goguen–Burstall satisfaction condition, any sentence `φ` valid across
     all `sig`-models of `WI1` translates to a sentence `Φ.senMap sig φ` valid across
     all `Φ.sigMap sig`-models of `WI2`. -/
@@ -247,7 +250,7 @@ theorem institution_translation_preserves_entailment
   intro M2
   exact (Φ.satisfaction sig M2 φ).mpr (hValid (Φ.modReduct sig M2))
 
-/-- **Theorem (AWAY-5.2 — Witness-Carrying Institution Translation Soundness):**
+/-- **Theorem (AWAY-5.1 (ii) — Witness-Carrying Institution Translation Soundness):**
     Translating a checked witness `w` for `φ` in `WI1` along `Φ` yields BOTH
     a valid checker witness `Φ.witMap w` in `WI2` AND unconditional semantic
     validity of `Φ.senMap sig φ` in `WI2` (unifying witnesses without requiring
@@ -263,7 +266,7 @@ theorem institution_witness_translation_sound
     Φ.wit_sound sig φ w hw
   exact ⟨hw2, WI2.check_sound (Φ.sigMap sig) (Φ.senMap sig φ) (Φ.witMap w) hw2⟩
 
-/-- **Theorem (AWAY-5.3 — Compositional Closure of Institution Translations):**
+/-- **Theorem (AWAY-5.1 (iii) — Compositional Closure of Institution Translations):**
     Composing institution translations `Ψ ∘ Φ` preserves both the Goguen–Burstall
     satisfaction condition and sound witness transport from `WI1` to `WI3`. -/
 theorem institution_translation_comp_preserves_satisfaction

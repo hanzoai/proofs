@@ -1,6 +1,6 @@
 /-
   Zen 8 / Satori — Category-Theoretic Knowledge Editing (Pushouts),
-  Hopf Twisted-Cocycle Local-vs-Global Obstruction (Campaign 05), and
+  Twisted (Moebius-type) Z2 Bundle Local-vs-Global Obstruction (Campaign 05), and
   Split-Signature Witt Null-Cone Degeneracy (Campaign 06)
 
   Pure Lean 4.14.0 (zero external dependencies, zero Classical.choice).
@@ -117,10 +117,10 @@ theorem pushout_conflict_obstruction :
   have h12 : (1 : Int) = 2 := Option.some.inj (hm1.symm.trans hm2)
   omega
 
-/-! ## 2. Twisted Cocycle / Hopf-Style Local-vs-Global Obstruction (Campaign 05) -/
+/-! ## 2. Twisted (Moebius-type) Z2 Bundle Local-vs-Global Obstruction (Campaign 05) -/
 
 /-- Non-vanishing unit `Z2` fiber element (`+1` or `-1`), modeling the discrete
-    principal `Z2`-bundle analog of the Mobius / Hopf fibration. -/
+    twisted (Moebius-type) `Z2` bundle. -/
 def IsUnitZ2 (v : Int) : Prop := v = 1 ∨ v = -1
 
 /-- Local section on a contractible hemisphere `{pole, p0, p1}`. -/
@@ -142,7 +142,7 @@ structure OverlapCocycle where
   tauP1 : Int
   deriving DecidableEq, Repr
 
-/-- Nontrivial Mobius/Hopf `Z2` twist cocycle `tau(p0) = +1, tau(p1) = -1`
+/-- Nontrivial twisted (Moebius-type) `Z2` cocycle `tau(p0) = +1, tau(p1) = -1`
     with loop monodromy `tau(p0) * tau(p1) = -1`. -/
 def hopfTwistCocycle : OverlapCocycle := ⟨1, -1⟩
 
@@ -166,7 +166,7 @@ theorem twisted_bundle_local_sections_exist :
   ⟨⟨⟨1, 1, 1⟩, Or.inl rfl, rfl, rfl⟩, ⟨⟨1, 1, 1⟩, Or.inl rfl, rfl, rfl⟩⟩
 
 /-- **Theorem (Twisted Bundle Global Section Obstruction — Campaign 05):**
-    Under the nontrivial `Z2` Mobius/Hopf twist cocycle `tau(p0) = +1, tau(p1) = -1`,
+    Under the nontrivial twisted (Moebius-type) `Z2` cocycle `tau(p0) = +1, tau(p1) = -1`,
     NO global non-vanishing section exists over `(U+, U-)`. -/
 theorem twisted_bundle_global_section_obstruction :
     ¬ ∃ s_global : HemisphereSection × HemisphereSection,
