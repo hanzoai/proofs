@@ -14,8 +14,38 @@ use crate::vacuity;
 /// Ambient Lean 4 logical foundation axioms (not system-specific assumptions).
 pub const FOUNDATION: &[&str] = &["propext", "Classical.choice", "Quot.sound"];
 
-fn is_foundation(axiom: &str) -> bool {
-    FOUNDATION.contains(&axiom)
+/// Strict constructive Satori axiom allowlist: ONLY `propext` and `Quot.sound`
+/// (rejects `Classical.choice`, `sorryAx`, `Lean.ofReduceBool`,
+/// `Lean.trustCompiler`, and any unlisted or custom axiom).
+pub const SATORI_ALLOWLIST: &[&str] = &["propext", "Quot.sound"];
+
+/// Axiom allowlist policy used to classify transitive `#print axioms` output.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AxiomPolicy {
+    /// Standard Lean 4 foundation (`{propext, Classical.choice, Quot.sound}`).
+    Foundation,
+    /// Strict constructive Satori allowlist (`{propext, Quot.sound}` only).
+    StrictSatori,
+}
+
+impl AxiomPolicy {
+    pub fn allowlist(self) -> &'static [&'static str] {
+        match self {
+            AxiomPolicy::Foundation => FOUNDATION,
+            AxiomPolicy::StrictSatori => SATORI_ALLOWLIST,
+        }
+    }
+
+    pub fn is_allowed(self, axiom: &str) -> bool {
+        self.allowlist().contains(&axiom)
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            AxiomPolicy::Foundation => "foundation",
+            AxiomPolicy::StrictSatori => "strict-satori ({propext, Quot.sound})",
+        }
+    }
 }
 
 /// RAII guard that removes the temporary query file on drop.
@@ -166,8 +196,12 @@ pub struct AxiomSummary {
     pub axiom_weights: Vec<(String, usize)>,
 }
 
-/// Classify parsed theorem dependencies into foundation-only vs non-foundation.
-pub fn classify_axioms(deps: &BTreeMap<String, BTreeSet<String>>) -> AxiomSummary {
+/// Classify parsed theorem dependencies against the given transitive axiom
+/// allowlist `policy` (`Foundation` or `StrictSatori`).
+pub fn classify_axioms_with_policy(
+    deps: &BTreeMap<String, BTreeSet<String>>,
+    policy: AxiomPolicy,
+) -> AxiomSummary {
     let mut proved_outright = BTreeSet::new();
     let mut conditional: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut weights: BTreeMap<String, usize> = BTreeMap::new();
@@ -175,7 +209,7 @@ pub fn classify_axioms(deps: &BTreeMap<String, BTreeSet<String>>) -> AxiomSummar
     for (name, axs) in deps {
         let extra: BTreeSet<String> = axs
             .iter()
-            .filter(|a| !is_foundation(a.as_str()))
+            .filter(|a| !policy.is_allowed(a.as_str()))
             .cloned()
             .collect();
         if extra.is_empty() {
@@ -199,6 +233,12 @@ pub fn classify_axioms(deps: &BTreeMap<String, BTreeSet<String>>) -> AxiomSummar
     }
 }
 
+/// Classify parsed theorem dependencies into foundation-only vs non-foundation.
+#[allow(dead_code)]
+pub fn classify_axioms(deps: &BTreeMap<String, BTreeSet<String>>) -> AxiomSummary {
+    classify_axioms_with_policy(deps, AxiomPolicy::Foundation)
+}
+
 /// Locate the `lake` executable, falling back to `$HOME/.elan/bin/lake`.
 fn find_lake_binary() -> PathBuf {
     if let Ok(path_var) = env::var("PATH") {
@@ -218,15 +258,32 @@ fn find_lake_binary() -> PathBuf {
     PathBuf::from("lake")
 }
 
-/// Run the `axioms` command against a Lean workspace directory.
-/// Returns `Ok(exit_code)`.
+/// Run the `axioms` command against a Lean workspace directory using the
+/// default `AxiomPolicy::Foundation` allowlist. Returns `Ok(exit_code)`.
+#[allow(dead_code)]
 pub fn run_axioms(root: &Path, strict: bool) -> io::Result<i32> {
+    run_axioms_with_policy(root, strict, AxiomPolicy::Foundation)
+}
+
+/// Run the `axioms` command against a Lean workspace directory using an
+/// explicit transitive `AxiomPolicy` (`Foundation` or `StrictSatori`).
+/// In `AxiomPolicy::StrictSatori` mode, strict enforcement is always active and
+/// only `{propext, Quot.sound}` are permitted.
+pub fn run_axioms_with_policy(
+    root: &Path,
+    strict: bool,
+    policy: AxiomPolicy,
+) -> io::Result<i32> {
+    let enforce_strict = strict || matches!(policy, AxiomPolicy::StrictSatori);
     let root = fs::canonicalize(root)?;
     let files = collect_lean_files(&root)?;
 
     let mut all_found: Vec<(String, String)> = Vec::new();
     for path in &files {
         let mod_name = module_name(path, &root);
+        if matches!(policy, AxiomPolicy::StrictSatori) && !mod_name.starts_with("Satori.") {
+            continue;
+        }
         let bytes = fs::read(path)?;
         let source = String::from_utf8_lossy(&bytes);
         all_found.extend(extract_theorems(&mod_name, &source));
@@ -294,28 +351,29 @@ pub fn run_axioms(root: &Path, strict: bool) -> io::Result<i32> {
         return Ok(1);
     }
 
-    let summary = classify_axioms(&deps);
+    let summary = classify_axioms_with_policy(&deps, policy);
 
     for (name, extra) in &summary.conditional {
         let joined = extra.iter().cloned().collect::<Vec<_>>().join(", ");
-        println!("{name} rests on {joined}");
+        println!("{name} rests on disallowed axiom(s): {joined}");
     }
 
     if !summary.conditional.is_empty() {
         println!();
     }
+    println!("axiom policy:       {}", policy.label());
     println!("theorems queried:   {}", summary.total_queried);
     println!("proved outright:    {}", summary.proved_outright.len());
     println!("resting on axioms:  {}", summary.conditional.len());
 
     if !summary.axiom_weights.is_empty() {
-        println!("\nload-bearing axioms, by number of theorems resting on them:");
+        println!("\ndisallowed axioms, by number of theorems resting on them:");
         for (ax, count) in summary.axiom_weights.iter().take(20) {
             println!("  {count:>4}  {ax}");
         }
     }
 
-    if strict {
+    if enforce_strict {
         let mut failed = false;
 
         if !skipped.is_empty() {
@@ -328,7 +386,7 @@ pub fn run_axioms(root: &Path, strict: bool) -> io::Result<i32> {
         }
 
         if !summary.conditional.is_empty() {
-            // Also flag if any non-foundation axiom is a vacuous `states True` axiom.
+            // Also flag if any disallowed axiom is a vacuous `states True` axiom.
             if let Ok(vac_report) = vacuity::scan_directory(&root) {
                 let true_axioms: BTreeSet<String> = vac_report.true_axioms().into_iter().collect();
                 let vac_deps: Vec<(&String, Vec<&String>)> = summary
@@ -366,8 +424,9 @@ pub fn run_axioms(root: &Path, strict: bool) -> io::Result<i32> {
             }
 
             println!(
-                "\nstrict failure: {} theorem(s) depend on non-foundation axioms",
-                summary.conditional.len()
+                "\nstrict failure: {} theorem(s) depend on axioms outside {} allowlist",
+                summary.conditional.len(),
+                policy.label()
             );
             failed = true;
         }
@@ -446,5 +505,72 @@ theorem outside_ns : 0 = 0 := rfl
             BTreeSet::from(["sorryAx".to_string()])
         );
         assert_eq!(summary.axiom_weights.len(), 2);
+    }
+
+    #[test]
+    fn strict_satori_allowlist_accepts_only_propext_and_quot_sound() {
+        let lean_out = r#"
+'Satori.WitnessEncoding.pure_zero' does not depend on any axioms
+'Satori.WitnessEncoding.propext_only' depends on axioms: [propext]
+'Satori.WitnessEncoding.quot_only' depends on axioms: [Quot.sound]
+'Satori.WitnessEncoding.both_allowed' depends on axioms: [propext, Quot.sound]
+'Satori.Bad.uses_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Satori.Bad.uses_sorry' depends on axioms: [propext, sorryAx]
+'Satori.Bad.uses_reduce_bool' depends on axioms: [Lean.ofReduceBool]
+'Satori.Bad.uses_trust_compiler' depends on axioms: [Lean.trustCompiler]
+'Satori.Bad.uses_custom' depends on axioms: [propext, Satori.Custom.unlisted_cheat]
+"#;
+        let deps = parse_print_axioms(lean_out);
+        let summary = classify_axioms_with_policy(&deps, AxiomPolicy::StrictSatori);
+
+        assert_eq!(summary.total_queried, 9);
+        assert_eq!(
+            summary.proved_outright,
+            BTreeSet::from([
+                "Satori.WitnessEncoding.pure_zero".to_string(),
+                "Satori.WitnessEncoding.propext_only".to_string(),
+                "Satori.WitnessEncoding.quot_only".to_string(),
+                "Satori.WitnessEncoding.both_allowed".to_string(),
+            ])
+        );
+        assert_eq!(summary.conditional.len(), 5);
+        assert_eq!(
+            summary.conditional["Satori.Bad.uses_choice"],
+            BTreeSet::from(["Classical.choice".to_string()])
+        );
+        assert_eq!(
+            summary.conditional["Satori.Bad.uses_sorry"],
+            BTreeSet::from(["sorryAx".to_string()])
+        );
+        assert_eq!(
+            summary.conditional["Satori.Bad.uses_reduce_bool"],
+            BTreeSet::from(["Lean.ofReduceBool".to_string()])
+        );
+        assert_eq!(
+            summary.conditional["Satori.Bad.uses_trust_compiler"],
+            BTreeSet::from(["Lean.trustCompiler".to_string()])
+        );
+        assert_eq!(
+            summary.conditional["Satori.Bad.uses_custom"],
+            BTreeSet::from(["Satori.Custom.unlisted_cheat".to_string()])
+        );
+    }
+
+    #[test]
+    fn foundation_vs_strict_satori_separates_classical_choice() {
+        let lean_out =
+            "'Satori.Demo.classical_thm' depends on axioms: [propext, Classical.choice, Quot.sound]\n";
+        let deps = parse_print_axioms(lean_out);
+
+        let foundation = classify_axioms_with_policy(&deps, AxiomPolicy::Foundation);
+        assert!(foundation.conditional.is_empty());
+        assert_eq!(foundation.proved_outright.len(), 1);
+
+        let strict_satori = classify_axioms_with_policy(&deps, AxiomPolicy::StrictSatori);
+        assert!(strict_satori.proved_outright.is_empty());
+        assert_eq!(
+            strict_satori.conditional["Satori.Demo.classical_thm"],
+            BTreeSet::from(["Classical.choice".to_string()])
+        );
     }
 }

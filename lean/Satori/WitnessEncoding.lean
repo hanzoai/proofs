@@ -95,6 +95,198 @@ theorem lossy_non_injectivity_obstruction :
   have h10 : (1 : Int) = 0 := congrArg Prod.fst hEq
   omega
 
+/-! ## 2b. Constructive Pigeonhole Lower Bound on Off-Shell Residual Fibers -/
+
+/-- Constructive duplicate-free predicate on finite lists. -/
+def NoDup {α : Type u} : List α → Prop
+  | [] => True
+  | x :: xs => x ∉ xs ∧ NoDup xs
+
+private theorem nodup_map_of_inj_on {α : Type u} {β : Type v}
+    (f : α → β) (xs : List α) (hNodup : NoDup xs)
+    (hInj : ∀ x, x ∈ xs → ∀ y, y ∈ xs → f x = f y → x = y) :
+    NoDup (xs.map f) := by
+  induction xs with
+  | nil => trivial
+  | cons a as ih =>
+    rcases hNodup with ⟨haNotMem, hAsNodup⟩
+    constructor
+    · intro hMem
+      rw [List.mem_map] at hMem
+      rcases hMem with ⟨y, hyMem, hyEq⟩
+      have hEq : y = a :=
+        hInj y (List.Mem.tail a hyMem) a (List.Mem.head as) hyEq
+      subst hEq
+      exact haNotMem hyMem
+    · exact ih hAsNodup (fun x hx y hy hxy =>
+        hInj x (List.Mem.tail a hx) y (List.Mem.tail a hy) hxy)
+
+/-- Project a list in `Fin (n + 1)` down to `Fin n` by dropping all occurrences
+    of the top element `⟨n, _⟩`. -/
+private def removeTop {n : Nat} : List (Fin (n + 1)) → List (Fin n)
+  | [] => []
+  | x :: xs =>
+    if h : x.val < n then
+      ⟨x.val, h⟩ :: removeTop xs
+    else
+      removeTop xs
+
+private theorem mem_of_mem_removeTop {n : Nat} {xs : List (Fin (n + 1))} {y : Fin n}
+    (hy : y ∈ removeTop xs) :
+    (⟨y.val, Nat.lt_succ_of_lt y.isLt⟩ : Fin (n + 1)) ∈ xs := by
+  induction xs with
+  | nil =>
+    cases hy
+  | cons x xs ih =>
+    unfold removeTop at hy
+    split at hy
+    · rename_i hlt
+      cases hy with
+      | head =>
+        cases x
+        exact List.Mem.head xs
+      | tail _ hTail =>
+        exact List.Mem.tail x (ih hTail)
+    · exact List.Mem.tail x (ih hy)
+
+private theorem nodup_removeTop {n : Nat} {xs : List (Fin (n + 1))}
+    (hNodup : NoDup xs) : NoDup (removeTop xs) := by
+  induction xs with
+  | nil => trivial
+  | cons x xs ih =>
+    rcases hNodup with ⟨hxNotMem, hXsNodup⟩
+    unfold removeTop
+    split
+    · rename_i hlt
+      constructor
+      · intro hMem
+        have hIn := mem_of_mem_removeTop hMem
+        cases x
+        exact hxNotMem hIn
+      · exact ih hXsNodup
+    · exact ih hXsNodup
+
+private theorem removeTop_length_eq_of_all_lt {n : Nat} {xs : List (Fin (n + 1))}
+    (hAll : ∀ x, x ∈ xs → x.val < n) :
+    (removeTop xs).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    have hx : x.val < n := hAll x (List.Mem.head xs)
+    unfold removeTop
+    rw [dif_pos hx]
+    simp only [List.length_cons]
+    rw [ih (fun y hy => hAll y (List.Mem.tail x hy))]
+
+private theorem length_le_removeTop_succ {n : Nat} {xs : List (Fin (n + 1))}
+    (hNodup : NoDup xs) :
+    xs.length ≤ (removeTop xs).length + 1 := by
+  induction xs with
+  | nil =>
+    exact Nat.zero_le 1
+  | cons x xs ih =>
+    rcases hNodup with ⟨hxNotMem, hXsNodup⟩
+    unfold removeTop
+    split
+    · rename_i hlt
+      simp only [List.length_cons]
+      have hSub := ih hXsNodup
+      omega
+    · rename_i hNotLt
+      have hxEq : x.val = n := by
+        have hLt := x.isLt
+        omega
+      have hAllLt : ∀ y, y ∈ xs → y.val < n := by
+        intro y hy
+        have hyLt := y.isLt
+        by_cases hyn : y.val < n
+        · exact hyn
+        · have hyEq : y.val = n := by omega
+          have hxy : x = y := Fin.ext (hxEq.trans hyEq.symm)
+          subst hxy
+          exact False.elim (hxNotMem hy)
+      have hLenEq : (removeTop xs).length = xs.length :=
+        removeTop_length_eq_of_all_lt hAllLt
+      simp only [List.length_cons, hLenEq]
+      exact Nat.le_refl _
+
+/-- Constructive finite pigeonhole bound: every duplicate-free list over `Fin n`
+    has length at most `n` (zero `Classical.choice`). -/
+private theorem fin_nodup_length_le :
+    ∀ (n : Nat) (xs : List (Fin n)), NoDup xs → xs.length ≤ n
+  | 0, [], _ => Nat.le_refl 0
+  | 0, x :: _, _ => False.elim (Nat.not_lt_zero x.val x.isLt)
+  | n + 1, xs, hNodup =>
+    have hSub : (removeTop xs).length ≤ n :=
+      fin_nodup_length_le n (removeTop xs) (nodup_removeTop hNodup)
+    have hStep : xs.length ≤ (removeTop xs).length + 1 :=
+      length_le_removeTop_succ hNodup
+    Nat.le_trans hStep (Nat.succ_le_succ hSub)
+
+/-- **Theorem (Off-Shell Residual Fiber Cardinality Lower Bound):**
+    For any encoder `E : L → G` equipped with a fixed-length `b`-bit witness
+    encoding `w : L → BitVec b` and exact decoder `D(E(x), w(x)) = x`, every
+    duplicate-free finite subset `fiber` of any fiber `F_g = {x | E(x) = g}`
+    satisfies `fiber.length ≤ 2 ^ b` (equivalently `b ≥ ⌈log₂ max_g |F_g|⌉`). -/
+theorem offshell_fiber_cardinality_le_two_pow
+    {L : Type u} {G : Type v} {b : Nat}
+    (enc : WitnessedEncoding L G (BitVec b))
+    (g : G) (fiber : List L)
+    (hNodup : NoDup fiber)
+    (hFiber : ∀ x, x ∈ fiber → enc.encode x = g) :
+    fiber.length ≤ 2 ^ b := by
+  let f : L → Fin (2 ^ b) := fun x => (enc.witness x).toFin
+  have hInj : ∀ x, x ∈ fiber → ∀ y, y ∈ fiber → f x = f y → x = y := by
+    intro x hx y hy hfx
+    have he : enc.encode x = enc.encode y :=
+      (hFiber x hx).trans (hFiber y hy).symm
+    have hw : enc.witness x = enc.witness y :=
+      BitVec.eq_of_toFin_eq hfx
+    exact witnessed_encoding_injective enc he hw
+  have hMapNodup : NoDup (fiber.map f) :=
+    nodup_map_of_inj_on f fiber hNodup hInj
+  have hLen := fin_nodup_length_le (2 ^ b) (fiber.map f) hMapNodup
+  rw [List.length_map] at hLen
+  exact hLen
+
+/-- **Theorem (Off-Shell Witness Bit-Width Impossibility Below Fiber Bound):**
+    Contrapositive of `offshell_fiber_cardinality_le_two_pow`: if a fiber `F_g`
+    of `E : L → G` contains strictly more than `2 ^ b` distinct semantic
+    elements (`2 ^ b < fiber.length`), then NO fixed-length `b`-bit witness
+    encoding and exact decoder `D(E(x), w(x)) = x` can exist. -/
+theorem offshell_witness_bits_impossible_below_fiber
+    {L : Type u} {G : Type v} {b : Nat}
+    (E : L → G) (g : G) (fiber : List L)
+    (hNodup : NoDup fiber)
+    (hFiber : ∀ x, x ∈ fiber → E x = g)
+    (hTooLarge : 2 ^ b < fiber.length) :
+    ¬ ∃ (w : L → BitVec b) (D : G → BitVec b → L),
+      ∀ x : L, D (E x) (w x) = x := by
+  rintro ⟨w, D, hRetr⟩
+  let enc : WitnessedEncoding L G (BitVec b) := ⟨E, w, D, hRetr⟩
+  have hLe : fiber.length ≤ 2 ^ b :=
+    offshell_fiber_cardinality_le_two_pow enc g fiber hNodup hFiber
+  exact Nat.not_lt.mpr hLe hTooLarge
+
+/-- **Theorem (Concrete Non-Vacuous Fiber Lower Bound Witness):**
+    Exhibits 5 distinct semantic vectors in the fiber `linearEnc⁻¹(4, 0)`,
+    proving constructively that no 2-bit off-shell witness (`2² = 4 < 5`) can
+    exact-reconstruct `linearEnc`. -/
+theorem offshell_fiber_lower_bound_concrete_witness :
+    ¬ ∃ (w : Vec4 → BitVec 2) (D : Vec2 → BitVec 2 → Vec4),
+      ∀ x : Vec4, D (linearEnc x) (w x) = x := by
+  let fiber : List Vec4 :=
+    [(0, 4, 0, 0), (1, 3, 0, 0), (2, 2, 0, 0), (3, 1, 0, 0), (4, 0, 0, 0)]
+  have hNodup : NoDup fiber := by
+    simp only [fiber, NoDup, List.mem_cons, List.not_mem_nil, or_false]
+    decide
+  have hFiber : ∀ x, x ∈ fiber → linearEnc x = (4, 0) := by
+    intro x hx
+    simp only [fiber, List.mem_cons, List.not_mem_nil, or_false] at hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl <;> rfl
+  exact offshell_witness_bits_impossible_below_fiber
+    linearEnc (4, 0) fiber hNodup hFiber (by decide)
+
 /-! ## 3. Intelligence Transition System & Conditional Invariant Preservation (Spec §28–30) -/
 
 /-- Pinned policy parameters external to the mutable model candidate. -/

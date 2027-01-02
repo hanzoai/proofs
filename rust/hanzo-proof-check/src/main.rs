@@ -14,13 +14,16 @@ fn print_usage() {
          Pure-Rust Lean 4 formal-proof assurance tool (vacuity + axiom audits)\n\n\
          USAGE:\n\
          \x20 hanzo-proof-check vacuity [DIR] [--strict]\n\
-         \x20 hanzo-proof-check axioms  [DIR] [--strict]\n\
-         \x20 hanzo-proof-check all     [DIR] [--strict]\n\n\
+         \x20 hanzo-proof-check axioms  [DIR] [--strict] [--strict-satori]\n\
+         \x20 hanzo-proof-check all     [DIR] [--strict] [--strict-satori]\n\n\
          OPTIONS:\n\
-         \x20 --strict     Exit non-zero on vacuous declarations, sorry/admit,\n\
-         \x20              non-foundation axioms, or uncompiled modules\n\
-         \x20 -h, --help   Print this help message\n\
-         \x20 -V, --version Print version",
+         \x20 --strict         Exit non-zero on vacuous declarations, sorry/admit,\n\
+         \x20                  non-foundation axioms, or uncompiled modules\n\
+         \x20 --strict-satori  Enforce strict Satori transitive axiom allowlist\n\
+         \x20                  ({{propext, Quot.sound}} only; rejects Classical.choice,\n\
+         \x20                  sorryAx, ofReduceBool, trustCompiler, custom axioms)\n\
+         \x20 -h, --help       Print this help message\n\
+         \x20 -V, --version    Print version",
         env!("CARGO_PKG_VERSION")
     );
 }
@@ -37,6 +40,7 @@ struct CliArgs {
     command: Command,
     dir: PathBuf,
     strict: bool,
+    strict_satori: bool,
 }
 
 fn parse_args<I: IntoIterator<Item = String>>(iter: I) -> Result<Option<CliArgs>, String> {
@@ -70,10 +74,15 @@ fn parse_args<I: IntoIterator<Item = String>>(iter: I) -> Result<Option<CliArgs>
 
     let mut dir: Option<PathBuf> = None;
     let mut strict = false;
+    let mut strict_satori = false;
 
     for arg in &args[1..] {
         match arg.as_str() {
             "--strict" => strict = true,
+            "--strict-satori" => {
+                strict = true;
+                strict_satori = true;
+            }
             "-h" | "--help" => {
                 print_usage();
                 return Ok(None);
@@ -94,6 +103,7 @@ fn parse_args<I: IntoIterator<Item = String>>(iter: I) -> Result<Option<CliArgs>
         command,
         dir: dir.unwrap_or_else(|| PathBuf::from(".")),
         strict,
+        strict_satori,
     }))
 }
 
@@ -116,6 +126,12 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     }
 
+    let policy = if parsed.strict_satori {
+        axioms::AxiomPolicy::StrictSatori
+    } else {
+        axioms::AxiomPolicy::Foundation
+    };
+
     let code = match parsed.command {
         Command::Vacuity => match vacuity::run_vacuity(&parsed.dir, parsed.strict) {
             Ok(c) => c,
@@ -124,7 +140,7 @@ fn main() -> ExitCode {
                 1
             }
         },
-        Command::Axioms => match axioms::run_axioms(&parsed.dir, parsed.strict) {
+        Command::Axioms => match axioms::run_axioms_with_policy(&parsed.dir, parsed.strict, policy) {
             Ok(c) => c,
             Err(e) => {
                 eprintln!("error: axiom check failed: {e}");
@@ -141,13 +157,14 @@ fn main() -> ExitCode {
                 }
             };
             println!("\n=== [2/2] Kernel Axiom Dependency Audit ===");
-            let ax_code = match axioms::run_axioms(&parsed.dir, parsed.strict) {
-                Ok(c) => c,
-                Err(e) => {
-                    eprintln!("error: axiom check failed: {e}");
-                    1
-                }
-            };
+            let ax_code =
+                match axioms::run_axioms_with_policy(&parsed.dir, parsed.strict, policy) {
+                    Ok(c) => c,
+                    Err(e) => {
+                        eprintln!("error: axiom check failed: {e}");
+                        1
+                    }
+                };
             if vac_code != 0 || ax_code != 0 {
                 1
             } else {
@@ -183,6 +200,15 @@ mod tests {
         assert_eq!(cli3.command, Command::Axioms);
         assert_eq!(cli3.dir, PathBuf::from("."));
         assert!(!cli3.strict);
+        assert!(!cli3.strict_satori);
+
+        let cli4 = parse_args(["axioms", "lean", "--strict-satori"].map(String::from))
+            .unwrap()
+            .unwrap();
+        assert_eq!(cli4.command, Command::Axioms);
+        assert_eq!(cli4.dir, PathBuf::from("lean"));
+        assert!(cli4.strict);
+        assert!(cli4.strict_satori);
 
         assert!(parse_args(["unknown"].map(String::from)).is_err());
     }

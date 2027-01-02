@@ -1,9 +1,11 @@
 # Machine-Checked Theorem-to-Artifact Manifest for:
 #   "A Witness Is All You Need: Mathematical Foundations of Recursive Superintelligence"
 #
-# Verified by Lean 4.14.0 (pure kernel, zero external dependencies, 0 custom axioms,
-# 0 Classical.choice, 0 sorry, 0 admit) across 9 modules (101 theorems; 373 corpus theorems)
-# and cross-checked with Z3 5.5.0 (48 SMT-LIB2 obligations across 10 files).
+# Verified by Lean 4.14.0 (pure kernel, zero external dependencies, strict transitive
+# axiom allowlist {propext, Quot.sound}, 0 custom axioms, 0 Classical.choice,
+# 0 sorry, 0 admit) across all 10 Satori modules (114 Satori theorems; 47 corpus
+# modules, 386 corpus theorems) and cross-checked with Z3 5.5.0 (48 SMT-LIB2
+# obligations across 10 files).
 
 schema_version: "1.0.0"
 paper_title: "A Witness Is All You Need: Mathematical Foundations of Recursive Superintelligence"
@@ -11,29 +13,63 @@ prover:
   lean_version: "4.14.0"
   z3_version: "5.5.0"
   verify_command: "./scripts/verify-lean.sh && ./scripts/verify-z3.sh"
-  satori_modules: 9
-  satori_theorems_verified: 101
-  corpus_modules: 46
-  corpus_theorems_verified: 373
-  corpus_checked_declarations: 439
+  satori_modules: 10
+  satori_theorems_verified: 114
+  corpus_modules: 47
+  corpus_theorems_verified: 386
   z3_obligations_verified: 48
+  axiom_allowlist:
+    - "propext"
+    - "Quot.sound"
   custom_axioms: 0
   classical_choice: 0
   sorry_count: 0
   admit_count: 0
 
+satori_module_inventory:
+  - module: "Satori.WitnessEncoding"
+    file: "lean/Satori/WitnessEncoding.lean"
+    theorems: 11
+  - module: "Satori.CayleyDickson"
+    file: "lean/Satori/CayleyDickson.lean"
+    theorems: 6
+  - module: "Satori.HornDescent"
+    file: "lean/Satori/HornDescent.lean"
+    theorems: 8
+  - module: "Satori.NetworkEvolution"
+    file: "lean/Satori/NetworkEvolution.lean"
+    theorems: 7
+  - module: "Satori.CategoryTopology"
+    file: "lean/Satori/CategoryTopology.lean"
+    theorems: 9
+  - module: "Satori.HypergeometricCSG"
+    file: "lean/Satori/HypergeometricCSG.lean"
+    theorems: 12
+  - module: "Satori.ArtificialSociety"
+    file: "lean/Satori/ArtificialSociety.lean"
+    theorems: 11
+  - module: "Satori.CertifiedEvolution"
+    file: "lean/Satori/CertifiedEvolution.lean"
+    theorems: 32
+  - module: "Satori.WitnessAlgebra"
+    file: "lean/Satori/WitnessAlgebra.lean"
+    theorems: 11
+  - module: "Satori.HopfSymbolicDynamics"
+    file: "lean/Satori/HopfSymbolicDynamics.lean"
+    theorems: 7
+
 release_gate_8point:
   - id: G1
-    check: "Zero sorry / admit across all 9 Satori and 46 corpus Lean 4.14.0 modules"
+    check: "Zero sorry / admit across all 10 Satori and 47 corpus Lean 4.14.0 modules"
     status: pass
   - id: G2
-    check: "Zero custom axioms and zero Classical.choice via kernel #print axioms audit"
+    check: "Strict transitive kernel #print axioms allowlist {propext, Quot.sound} only (zero Classical.choice, zero sorryAx, zero ofReduceBool/trustCompiler, zero custom axioms)"
     status: pass
   - id: G3
-    check: "1-to-1 symbol correspondence between every numbered theorem (AWAY-1.1..5.5) and Lean 4 declarations"
+    check: "1-to-1 symbol correspondence between every numbered theorem (AWAY-1.1..5.5) and Lean 4 declarations across all 10 Satori modules (114 theorems)"
     status: pass
   - id: G4
-    check: "Negative controls proving forged/invalid witnesses, policy mutations, and conflicts fail closed"
+    check: "Negative controls proving forged/invalid witnesses, policy mutations, single-gate vetoes, fiber bit-width violations, and conflicts fail closed"
     status: pass
   - id: G5
     check: "Constructive non-vacuity witnesses inhabiting every major structure and counterexample"
@@ -96,6 +132,19 @@ theorems:
     negative_control: "Satori.WitnessEncoding.lossy_non_injectivity_obstruction"
     non_vacuity: "Satori.WitnessEncoding.witness_retraction"
 
+  - id: AWAY-2.4
+    section: 2
+    title: "Constructive Pigeonhole Off-Shell Residual Fiber Lower Bound (|F_g| <= 2^b)"
+    file: "lean/Satori/WitnessEncoding.lean"
+    lean_symbols:
+      - "Satori.WitnessEncoding.offshell_fiber_cardinality_le_two_pow"
+      - "Satori.WitnessEncoding.offshell_witness_bits_impossible_below_fiber"
+      - "Satori.WitnessEncoding.offshell_fiber_lower_bound_concrete_witness"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.WitnessEncoding.offshell_witness_bits_impossible_below_fiber"
+    non_vacuity: "Satori.WitnessEncoding.offshell_fiber_lower_bound_concrete_witness"
+
   - id: AWAY-3.1
     section: 3
     title: "Active-Boundary Closed Safe Category I_safe & Lineage Induction"
@@ -141,7 +190,7 @@ theorems:
 
   - id: AWAY-3.4
     section: 3
-    title: "Non-Aggregated Hard-Gate Conjunction & Score Non-Tradeoff Invariance"
+    title: "Non-Vacuous Typed 10-Gate HardGateRecord Conjunction, Single-Gate Veto & Score Invariance"
     file: "lean/Satori/CertifiedEvolution.lean"
     lean_symbols:
       - "Satori.CertifiedEvolution.hard_gate_conjunction_rejects_any_violation"
@@ -168,18 +217,23 @@ theorems:
 
   - id: AWAY-4.1
     section: 4
-    title: "Four-State Simplicial Horn Separation & Constructive 2-Horn Lifting"
+    title: "Five-State Simplicial Horn Separation (HornOutcome) & Verified-vs-Unique Filler Counterexample"
     file: "lean/Satori/CertifiedEvolution.lean"
     secondary_file: "lean/Satori/HornDescent.lean"
     lean_symbols:
       - "Satori.CertifiedEvolution.unresolved_not_obstruction"
+      - "Satori.CertifiedEvolution.verified_filler_not_unique_proven"
+      - "Satori.CertifiedEvolution.unique_filler_proven_not_obstruction"
+      - "Satori.CertifiedEvolution.multiple_fillers_requires_disambiguation"
       - "Satori.CertifiedEvolution.unproved_empty_search_is_unresolved"
       - "Satori.HornDescent.constructive_horn_filler"
       - "Satori.HornDescent.horn_filler_unique"
       - "Satori.HornDescent.incompatible_constraint_obstruction"
+      - "Satori.HornDescent.verified_filler_not_entails_uniqueness"
+      - "Satori.HornDescent.horn_existence_not_implies_uniqueness"
     custom_axioms: 0
     admitted: 0
-    negative_control: "Satori.HornDescent.incompatible_constraint_obstruction"
+    negative_control: "Satori.HornDescent.verified_filler_not_entails_uniqueness"
     non_vacuity: "Satori.CertifiedEvolution.certified_evolution_concrete_witness"
 
   - id: AWAY-4.2
@@ -232,6 +286,23 @@ theorems:
     admitted: 0
     negative_control: "Satori.CategoryTopology.twisted_bundle_global_section_obstruction"
     non_vacuity: "Satori.CategoryTopology.untwisted_bundle_global_section_exists"
+
+  - id: AWAY-4.5
+    section: 4
+    title: "Hopf Fibration (S^3 -> S^2) Symbolic Dynamics & S^1 Lexicon Fiber Invariance"
+    file: "lean/Satori/HopfSymbolicDynamics.lean"
+    lean_symbols:
+      - "Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation"
+      - "Satori.HopfSymbolicDynamics.hopf_sphere_norm"
+      - "Satori.HopfSymbolicDynamics.hopf_fiber_invariance"
+      - "Satori.HopfSymbolicDynamics.hopf_antipodal_invariance"
+      - "Satori.HopfSymbolicDynamics.symbolic_partition_fiber_soundness"
+      - "Satori.HopfSymbolicDynamics.symbolic_word_fiber_equivariance"
+      - "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness"
+    non_vacuity: "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness"
 
   - id: AWAY-5.1
     section: 5
