@@ -13,8 +13,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: proofs-${{ github.ref }}
-  cancel-in-progress: true
+  group: proofs-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: false
 
 jobs:
   lake-build:
@@ -57,12 +57,7 @@ jobs:
           python3 axioms.py . --strict | tee /tmp/axioms.txt
           grep -q 'resting on axioms:  0' /tmp/axioms.txt
 
+      # vacuity.py reads comment-stripped source, so prose naming these words passes.
       - name: Verify zero vacuous declarations, sorry, admit, or custom axioms
         working-directory: lean
-        run: |
-          set -euo pipefail
-          python3 vacuity.py . --strict
-          if grep -rn '\bsorry\b\|\badmit\b\|\baxiom\b' --include='*.lean' --exclude-dir=.lake .; then
-            echo "Found forbidden sorry/admit/axiom token"
-            exit 1
-          fi
+        run: python3 vacuity.py . --strict
