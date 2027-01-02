@@ -1,4 +1,5 @@
-; Flag-based admitVerifierUpgrade (CertifiedEvolution.lean :372) versus soundness.
+; Flag-reading gate (lean/Satori/Admission.lean, flagAdmit: the earlier shape of
+; admitVerifierUpgrade) versus soundness.
 ; V = proposed check returns allow; P = K0.rootPolicy.satisfies.
 (set-logic ALL)
 (declare-sort Cand 0)

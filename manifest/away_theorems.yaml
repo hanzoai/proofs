@@ -489,8 +489,6 @@ theorems:
       - "Satori.WitnessCapacity.approximate_bits_iff_cover"
       - "Satori.WitnessCapacity.separated_fiber_bound"
       - "Satori.WitnessCapacity.approximate_packing_bound"
-      - "Satori.WitnessCapacity.injection_bound"
-      - "Satori.WitnessCapacity.skipCode_injective"
     custom_axioms: 0
     admitted: 0
     negative_control: "Satori.Covering.sample_one_code_insufficient"
@@ -1119,3 +1117,5 @@ supporting_symbols:
   - "Satori.WitnessEncoding.conditional_invariant_preservation"
   - "Satori.WitnessEncoding.verifier_immutability_separation"
   - "Satori.WitnessEncoding.anti_self_relaxation"
+  - "Satori.WitnessCapacity.injection_bound"
+  - "Satori.WitnessCapacity.skipCode_injective"

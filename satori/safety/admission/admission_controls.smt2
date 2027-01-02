@@ -1,3 +1,4 @@
+; Controls for the flag-reading gate model of lean/Satori/Admission.lean (flagAdmit).
 (set-logic ALL)
 (declare-sort Cand 0)
 (declare-sort KernelId 0)

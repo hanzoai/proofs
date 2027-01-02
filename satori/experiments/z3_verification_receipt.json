@@ -4,7 +4,7 @@
   "binary": "z3",
   "version": "Z3 version 5.5.0 - 64 bit",
   "command": "bash scripts/verify-z3.sh",
-  "timestamp_utc": "2027-01-02T09:07:05Z",
+  "timestamp_utc": "2027-01-02T09:20:40Z",
   "exit_code": 0,
   "status": "z3-5.5.0-verified",
   "environment": "local run on a developer workstation from the working tree of branch witness-converge (base commit b5d2dce5aba02e0678931165fb3eea4c79cd91b2); not a CI run",
@@ -339,7 +339,7 @@
     },
     {
       "path": "satori/safety/admission/admission_soundness.smt2",
-      "sha256": "49b43060cc645841504b36cc09d5d76737617305d2c4de7feda56200d1c5cac1",
+      "sha256": "c6f3a424f6d574007e456ff184df9faaed8bfa50525598153197f469fffe6961",
       "checks": [
         {
           "name": "CHECK_1_FLAG_ADMISSION_ACCEPTS_VIOLATION_EXPECT_SAT",
@@ -360,7 +360,7 @@
     },
     {
       "path": "satori/safety/admission/admission_controls.smt2",
-      "sha256": "de458abf3fe1f8da676087a30ebafa2356916c6bd6ee63d5a5b22141cac4b798",
+      "sha256": "f890bd29c4c3e0d3bad87afd56d831278096ed4204e0385fed7c995d4a5b1141",
       "checks": [
         {
           "name": "CHECK_1_DIRECT_CERT_HYPOTHESES_CONSISTENT_EXPECT_SAT",
@@ -381,7 +381,7 @@
     },
     {
       "path": "satori/safety/transitions/gate_record.smt2",
-      "sha256": "b7fec73788c8faf69c5452a21509444c593b8fd04d39dcf3322c276b39ee5e7b",
+      "sha256": "cee6a6ddc32db71db719ff8f10febbf344eef22ca22330498896e9da17984438",
       "checks": [
         {
           "name": "CHECK_1_ALL_TEN_TRUE_PASSES_EXPECT_UNSAT",

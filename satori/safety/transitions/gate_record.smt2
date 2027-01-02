@@ -1,6 +1,6 @@
 ; Ten hard gates and five horn outcomes, as in lean/Satori/CertifiedEvolution.lean
-; (HardGateRecord :206, allTenGatesPass :222, evaluateHardGates :235,
-;  HornOutcome :504, classifyHornSearch :551). Lean Nat is Int with n >= 0.
+; (HardGateRecord, allTenGatesPass, evaluateHardGates, HornOutcome,
+;  classifyHornSearch). Lean Nat is Int with n >= 0.
 (set-logic ALL)
 
 (declare-datatypes ((HardGateRecord 0) (HornOutcome 0)) (
