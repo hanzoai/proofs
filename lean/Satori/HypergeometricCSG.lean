@@ -15,8 +15,13 @@
   Proves that geometric lexicon unioning preserves 100% of both lexicons'
   semantic membership, satisfies exact commutative/associative/idempotent
   lattice and De Morgan laws, and instantiates exact algebraic conformal
-  ball SDFs `|x - c|^2 - r^2` (matching `-2 (P · S)` in Cl(n+1, 1)) with a
-  concrete non-vacuous 2-ball lexicon union witness.
+  ball SDFs `|x - c|^2 - r^2` with a concrete non-vacuous 2-ball lexicon
+  union witness.
+
+  The Clifford-algebra derivation of the ball field is not formalized here; the
+  bilinear-form identities are in `Satori.Conformal`. Complement by sign
+  inversion is the complement of the strict interior (see `Satori.Region`):
+  the boundary belongs to both `f` and its complement.
 
   Cross-checked against Z3 5.5.0 SMT-LIB2 proof:
   - satori/geometry/conformal/hypergeometric_csg_sdf.smt2
@@ -56,7 +61,8 @@ def csgUnion {X : Type u} (f g : SDF X) : SDF X :=
 def csgIntersect {X : Type u} (f g : SDF X) : SDF X :=
   fun x => max (f x) (g x)
 
-/-- CSG complement (sign inversion) of an SDF region. -/
+/-- CSG complement (sign inversion) of an SDF region. Its region is the
+    complement of the strict interior of `f` (see `Satori.Region`). -/
 def csgComplement {X : Type u} (f : SDF X) : SDF X :=
   fun x => -(f x)
 
@@ -177,10 +183,10 @@ def distSq2 (p c : Point2) : Int :=
   (p.x - c.x) * (p.x - c.x) + (p.y - c.y) * (p.y - c.y)
 
 /-- Exact algebraic signed implicit field `|p - c|^2 - r^2` for a conformal
-    ball, matching `-2 (P · S)` in `Cl(3, 1)` without square-root or
-    floating-point approximation. Preserves exact zero-level-set and sign
-    semantics (unit-gradient Euclidean SDF holds after radial normalization
-    `|p - c| - r`). -/
+    ball, without square-root or floating-point approximation (the
+    bilinear-form identities are in `Satori.Conformal`). Preserves exact
+    zero-level-set and sign semantics (unit-gradient Euclidean SDF holds after
+    radial normalization `|p - c| - r`). -/
 def conformalBallSDF (c : Point2) (r : Int) : SDF Point2 :=
   fun p => distSq2 p c - r * r
 

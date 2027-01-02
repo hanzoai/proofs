@@ -367,112 +367,346 @@ const MODULE_METADATA = {
       'Proves strict height advancement for anchored Merkle roots, deterministic rejection of retroactive heights <= latest, immediate read-after-write visibility, and full state isolation across independent applications.',
   },
   'Satori/WitnessEncoding.lean': {
-    title: 'Satori Witness-Augmented Encoding & Invariant Safety',
-    subtitle: 'Fibered Retraction D(E(x), W(x)) = x, Lossy Obstruction & Anti-Self-Relaxation',
+    title: 'Witness-Augmented Encoding and Invariant Safety',
+    subtitle: 'Exact Retraction D(E(x), W(x)) = x, Lossy Obstruction and Fiber Lower Bound',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0905', 'HIP-1518', 'HIP-1519'],
     tags: ['Satori', 'Witness Encoding', 'Retraction', 'Safety'],
     abstract:
-      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of augmented injectivity, exact constructive witness retraction, lossy non-injectivity obstruction without off-shell residuals, conditional invariant preservation, verifier immutability separation, and non-vacuous capability improvement.',
+      'An encoding paired with a residual and an exact decoder is injective on the pair and is retracted by the decoder; the concrete lossy encoding (x0 + x1, x2 + x3) admits no decoder without the residual; with b-bit residuals a fiber of m distinct inputs requires m <= 2^b, with a concrete instance; admissible steps preserve a declared invariant; and one concrete capability-improving step is exhibited. Satori.Capacity gives the matching construction.',
   },
   'Satori/CayleyDickson.lean': {
-    title: 'Cayley–Dickson Tower & Sedenion Zero-Divisor Obstruction',
-    subtitle: 'Exact Doubling Z -> C -> H -> O -> S, Non-Associativity & Zero Divisors',
+    title: 'Cayley–Dickson Doubling over the Integers',
+    subtitle: 'Quaternion Associativity, Octonion Non-Associativity and a Sedenion Zero Divisor',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0905', 'HIP-1518', 'HIP-1519'],
     tags: ['Cayley-Dickson', 'Octonions', 'Sedenions', 'Zero Divisors'],
     abstract:
-      'Machine-checked recursive Cayley-Dickson doubling tower over integers proving universal quaternion associativity, quaternion non-commutativity, octonion non-associativity, explicit sedenion zero divisor (e3 + e10) * (e6 - e15) = 0, and failure of norm multiplicativity at dimension 16.',
+      'Over the integers: quaternion multiplication is associative and not commutative, octonion multiplication is not associative, (e3 + e10)(e6 - e15) = 0 in the sedenions, and the squared norm is not multiplicative at dimension 16. Satori.Tower gives the zero divisors and the failure of norm multiplicativity at every level from dimension 16 on.',
   },
   'Satori/HornDescent.lean': {
-    title: 'Simplicial 2-Horn Fillers & Federated Sheaf Descent',
-    subtitle: 'Constructive Lambda^2_1 Fillers, Overlap Gluing & Incompatible-Constraint Obstruction',
+    title: 'Two-Horn Fillers and Three-Chart Gluing',
+    subtitle: 'Filler Existence and Uniqueness for Concrete Edge Records, Overlap Agreement and Obstruction',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0906', 'HIP-1518', 'HIP-1519'],
-    tags: ['Horn Filling', 'Sheaf Descent', 'Cocycle', 'Satori'],
+    tags: ['Horn Filling', 'Gluing', 'Satori'],
     abstract:
-      'Proves constructive 2-simplex horn filling by witness-carrying cocycle composition, filler uniqueness, universal semantic fidelity across composed morphisms, incompatible-constraint obstructions, and collective sheaf-like descent gluing over overlapping federated covers.',
+      'For concrete edge records over integer 4-vectors: two composable edges have a filler obtained by composition and it is unique; in one instance an added constraint leaves no filler; and for the filler predicate that ignores the residual, existence does not give uniqueness. For a fixed cover by three charts: sections that agree on overlaps glue to one global section, and one exhibited overlap disagreement has no global section. Satori.Filler and Satori.Nerve give the exact statements.',
   },
   'Satori/NetworkEvolution.lean': {
-    title: 'Natural-Transformation Network Substrate Co-Evolution',
-    subtitle: 'Zero-Loss Live Representation Upgrades v1 -> v2 -> v3 & Heterogeneous Interop',
+    title: 'Decoder-Preserving Representation Migration',
+    subtitle: 'Upgrades That Keep Every Decoded Value, and a Lossy Downgrade That Does Not',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0909', 'HIP-1518', 'HIP-1519'],
-    tags: ['Natural Transformation', 'Substrate Evolution', 'Functoriality', 'Satori'],
+    tags: ['Migration', 'Substrate Evolution', 'Satori'],
     abstract:
-      'Proves zero-loss live representation substrate upgrades via certified natural-transformation migrations D2 o eta = D1, functorial composition across arbitrary version chains, heterogeneous multi-version node interoperability, and uncertified lossy downgrade corruption.',
+      'A migration between representation formats that commutes with decoding (D2 after eta equals D1) preserves every decoded value; such migrations compose along a chain of versions; nodes on different versions decode the same value; and a concrete downgrade that drops the residual changes a decoded value. Satori.Migration gives the general statements.',
   },
   'Satori/CategoryTopology.lean': {
-    title: 'Pushout Knowledge Editing, Hopf Twisted Cocycles & Witt Null Cone',
-    subtitle: 'Universal Pushout Merges, Global Section Obstruction & Split-Signature Isotropic Basis',
+    title: 'Guarded Merge of Lexicons, a Z2 Twist and a Null Cone',
+    subtitle: 'Common Extension of Agreeing Edits, Two-Chart Global-Section Obstruction, Integer Split Plane',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0906', 'HIP-1518', 'HIP-1519'],
-    tags: ['Pushout', 'Hopf Cocycle', 'Witt Null Cone', 'Cl(4,1)'],
+    tags: ['Merge', 'Twisted Bundle', 'Null Cone'],
     abstract:
-      'Proves the universal property and conflict obstruction for pushout knowledge editing over partial semantic lexicons, Hopf twisted-cocycle local-section existence vs global-section obstruction, and split-signature Witt isotropic null-cone degeneracy in Conformal Geometric Algebra.',
+      'Two extensions of a partial lexicon that agree where both are defined have a merge that extends both and is the least such extension, and one exhibited conflicting pair has no common extension (Satori.Merge gives the general criterion); for a two-chart Z2 bundle with a sign-flip transition (a Moebius-type twist) local sections exist and no global section does, while the untwisted bundle has one; and the quadratic form u^2 - v^2 of the integer split plane vanishes exactly on the lines u = v and u = -v. No Clifford algebra is formalized.',
   },
   'Satori/HypergeometricCSG.lean': {
-    title: 'Hypergeometric Conformal CSG & Signed Distance Field Lexicons',
-    subtitle: 'Exact SDF CSG Lattice, De Morgan Laws, Lexicon Unioning & Cl(n+1,1) Conformal Balls',
+    title: 'Integer Implicit Fields and Set Operations',
+    subtitle: 'Union, Intersection and Difference by min, max and Negation, with De Morgan Laws',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0904', 'HIP-1518', 'HIP-1519'],
-    tags: ['Conformal CSG', 'Signed Distance Field', 'Cl(4,1)', 'Lexicon Union'],
+    tags: ['CSG', 'Implicit Field', 'Satori'],
     abstract:
-      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of exact integer Signed Distance Field CSG lattice laws (commutativity, associativity, idempotency, De Morgan duality), 100% semantic membership preservation under geometric lexicon unioning, exact intersection and difference characterization, conformal ball containment |x - c|^2 <= r^2, and a concrete non-vacuous 2-ball lexicon union witness.',
+      'For integer-valued implicit fields: union (pointwise min) and intersection (pointwise max) are commutative and associative, union is idempotent, and both satisfy the De Morgan laws with negation; membership is preserved by union and characterized exactly for intersection and difference; a planar ball field tests |x - c|^2 <= r^2; and a two-ball union instance is given. Negation yields the complement of the strict interior (see Satori.Region). The Clifford-algebra derivation is not formalized; the bilinear-form identities are in Satori.Conformal.',
   },
   'Satori/ArtificialSociety.lean': {
-    title: 'Epistemic Inhabitation, Artificial Society & Stratified Symbolic Packets',
-    subtitle: 'Hot-Loadable Semantic Lenses, Superadditive Collective Epistemology & Fail-Closed Bootstrapping',
+    title: 'Translation Pairs, Pooled Derivation and Tiered Packets',
+    subtitle: 'Two-Way Translation, One Atom Derivable Only by Two Agents Together, Key-Locked Tiers',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0907', 'ZIP-0908', 'HIP-1518', 'HIP-1519'],
-    tags: ['Epistemic Lenses', 'Artificial Society', 'Symbolic Packets', 'Satori'],
+    tags: ['Translation', 'Pooled Derivation', 'Packets', 'Satori'],
     abstract:
-      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of hot-loadable epistemic lens inhabitation and valid back-translation, categorical lens composition, superadditive emergent collective epistemology where composed agents derive truths unreachable by either agent alone, and stratified self-bootstrapping symbolic packet soundness with fail-closed key locking.',
+      'A translation pair that preserves validity forward and reflects it back carries derivable statements across and back and composes; in one exhibited two-agent instance the pooled rule set derives an atom that neither agent derives alone; and a tiered packet unlocks each tier only with the matching key, with a concrete instance. Satori.Closure and Satori.Packet give the general criteria.',
   },
   'Satori/CertifiedEvolution.lean': {
-    title: 'Level III Certified Evolution, Root Kernel K0 & Meta-Topos Optometry',
-    subtitle: 'Safe Category I_safe, Hard-Gate Conjunction, Verifier Refinement, 4-State Horns & Epistemic Memory',
+    title: 'Certified Evolution: Safe Steps, Hard Gates and Verifier Refinement',
+    subtitle: 'Safety-Preserving Composition, Ten-Gate Conjunction, Soundness versus Inclusion, Five Search Outcomes, Memory Promotion',
     category: 'Satori & Hypergeometry',
-    hips: [
-      'ZIP-0903',
-      'ZIP-0904',
-      'ZIP-0905',
-      'ZIP-0906',
-      'ZIP-0907',
-      'ZIP-0908',
-      'ZIP-0909',
-      'HIP-1518',
-      'HIP-1519',
-      'HIP-1520',
-      'HIP-1521',
-    ],
-    tags: [
-      'Certified Evolution',
-      'Root Kernel K0',
-      '4-State Horns',
-      'Epistemic Memory',
-      'Meta-Topos',
-    ],
+    hips: ['ZIP-0903', 'ZIP-0904', 'ZIP-0905', 'ZIP-0906', 'ZIP-0907', 'ZIP-0908', 'ZIP-0909', 'HIP-1518', 'HIP-1519', 'HIP-1520', 'HIP-1521'],
+    tags: ['Certified Evolution', 'Hard Gates', 'Verifier Refinement', 'Search Outcomes', 'Memory Promotion'],
     abstract:
-      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of the Level III safe evolutionary category I_safe (including active-boundary acceptance closure) and inductive lineage preservation, non-aggregated hard-gate conjunction rejecting any invariant violation regardless of quality/efficiency scores, root kernel K0 verifier refinement soundness/transitivity (with explicit counterexample distinguishing soundness from monotonic acceptance-set inclusion) and fail-closed untrusted policy mutation blocking, 4-state horn filling semantics separating Unresolved from ProvenObstruction, explicit certificate-bound WitnessedMemory promotion, and glued local meta-topos epistemic optics preserving global readout adequacy.',
+      'Safety-preserving transitions compose, and any finite lineage of them preserves the safe set, also under an acceptance predicate assumed closed under identity and composition; a ten-gate record passes exactly when all ten Boolean gates are true, whatever the quality and efficiency scores; a refinement of a sound verifier is sound and refinement is transitive, while soundness does not imply inclusion of accepted sets (explicit counterexample); the five search outcomes are pairwise distinct and an empty unproved search is classified Unresolved; memory promotion requires a certificate whose signature flag and fields match, and a Contradiction entry is never promoted. The gate admitVerifierUpgrade inspects request-supplied flags only and promoteMemory checks a flag and field equality only; Satori.Admission and Satori.Promotion give the checked versions.',
   },
   'Satori/WitnessAlgebra.lean': {
-    title: 'Witnessed Morphism Category & Goguen–Burstall Witnessed Institutions',
-    subtitle: 'Checked Witness Monoid Composition (⋆), Negative Controls & Cross-Institution Satisfaction Preservation',
+    title: 'Witnessed Morphisms and Translations between Discrete-Signature Institutions',
+    subtitle: 'Checked Witness Composition, Category Laws and Validity-Preserving Translation',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0908', 'HIP-1518', 'HIP-1519'],
-    tags: ['Witness Algebra', 'Category', 'Institutions', 'Goguen-Burstall', 'Comorphism'],
+    tags: ['Witness Algebra', 'Category', 'Institutions', 'Translation'],
     abstract:
-      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of checked witness spaces W(p) = {w | V(p,w)=true}, associative unital witness monoids (W, w_id, *), the witnessed morphism category (f, w_f) with checked composition (g o f, w_g * w_f), Goguen-Burstall logical institutions (Sign, Sen, Mod, |=), and sound witness-carrying institution translations preserving entailment across distinct foundational logics, each backed by explicit negative controls and non-vacuity witnesses.',
+      'For a checked witness system whose validity predicate is closed under identity and composition (structure fields), witnessed morphisms (f, w) compose with valid composite witnesses and satisfy the identity and associativity laws, with an example in which an invalid witness is rejected. For institutions with a bare type of signatures (no signature morphisms), a translation that preserves satisfaction preserves validity, transports accepted witnesses and composes, with a negative control and a concrete instance. Satori.Signature treats a category of signatures and entailment from finitely many premises.',
   },
   'Satori/HopfSymbolicDynamics.lean': {
-    title: 'Hopf Fibration (S³ → S²), Symbolic Dynamics & Lexicon Soundness',
-    subtitle: 'Exact Quaternion Hopf Map, S¹ Fiber Invariance, Double-Cover Antipodality & Orbit Word Equivariance',
+    title: 'Hopf Map Formula on Integer Quaternions and Symbolic Words',
+    subtitle: 'Conjugation Form q i q*, Squared-Norm Identity, Invariance under Integer Unit Phases',
     category: 'Satori & Hypergeometry',
     hips: ['ZIP-0903', 'ZIP-0904', 'HIP-1518', 'HIP-1519'],
-    tags: ['Hopf Fibration', 'Quaternions', 'Symbolic Dynamics', 'Lexicon', 'Satori'],
+    tags: ['Hopf Map', 'Quaternions', 'Symbolic Dynamics', 'Satori'],
     abstract:
-      'Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) over exact integral quaternions proving the Hopf map matches q · i · q̄, preserves spherical norm ||hopfMap q||² = (||q||²)², is invariant under arbitrary unit S¹ phase rotors (c² + s² = 1) and antipodal negation (-q), guarantees zero discrete ambiguity for arbitrary spherical lexicon partitions, and lifts inductively to arbitrary finite symbolic-dynamics orbit words with an explicit non-vacuity 8-octant witness.',
+      'Over integer quaternions: the polynomial formula of the Hopf map (the complex Hopf fibration S^1 -> S^3 -> S^2 in quaternion coordinates) equals q i q*, its squared norm is the square of the squared norm of q, and it is unchanged by negation and by right multiplication by a phase c + s i with c^2 + s^2 = 1; a partition of the image therefore labels q and its phase multiples alike, also along finite words, with an eight-octant instance. No sphere, fiber or fibration is formalized; Satori.Phase gives the identity without the unit hypothesis.',
+  },
+  'Satori/Admission.lean': {
+    title: 'Verifier Admission by Checking',
+    subtitle: 'Tighten or Recheck over a Complete Candidate List; Soundness Kept along Any Request Sequence',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Admission', 'Verifier Upgrade', 'Soundness'],
+    abstract:
+      'A kernel with a root policy, a finite list containing every candidate and a sound, possibly incomplete, policy checker admits a replacement verifier only if it accepts no more than the current one or the checker passes everything it accepts. Admission keeps a sound verifier sound along any finite sequence of requests. For verifiers on any type, preserving soundness for every predicate is equivalent to inclusion of accepted sets. The flag-based gate admitVerifierUpgrade of Satori.CertifiedEvolution admits, for every root kernel and every violating candidate, some request whose verifier allows that candidate.',
+  },
+  'Satori/Simulation.lean': {
+    title: 'Forward Simulation and Safety of Gated Runs',
+    subtitle: 'Inductive Invariants Transferred to a Concrete System; Safety after Any Finite List of Proposals',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Simulation', 'Invariant', 'Gate', 'Safety'],
+    abstract:
+      'If a concrete system is simulated by an abstract one and the abstract system has an inductive invariant, every reachable concrete state has any property that follows from the relation and the invariant; simulations compose. For a gate that adopts a proposed state only when a Boolean check accepts it with its witness: if every accepted transition preserves safety and the start state is safe, the state after any finite list of proposals is safe, whoever produced them. The hypotheses are obligations on whoever instantiates the theorems.',
+  },
+  'Satori/Promotion.lean': {
+    title: 'Memory Promotion That Consults a Kernel Check',
+    subtitle: 'Verified Claims Stay True under Any Finite List of Promotion Requests',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Memory', 'Promotion', 'Kernel'],
+    abstract:
+      'A promotion operator over entries that carry a claim requires the signature flag, the matching content hash and a witness accepted by a kernel whose acceptance implies the claim. A memory in which every verified claim holds keeps that property under any finite list of requests, and a signed certificate cannot promote an entry whose claim does not hold. The signature is a Boolean flag and the hash a natural number; nothing here concerns cryptography.',
+  },
+  'Satori/Relation.lean': {
+    title: 'Relations as Witnesses',
+    subtitle: 'Witness Systems Whose Closure Laws Are Proved, an Executable Checker, Derived Acceptance',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Witness Algebra', 'Relations', 'Checker'],
+    abstract:
+      'A witness for a transition f is a relation R with R s (f s) for every state s, and witnesses compose by relational composition; this gives instances of the checked witness system in which closure under identity and composition is proved from definitions. Invariants are treated as witnesses, a checker for Boolean-valued relations evaluates a caller-supplied list of states (correct when the list contains every state), and a boundary acceptance predicate is derived from any checked witness system.',
+  },
+  'Satori/Budget.lean': {
+    title: 'Budgets When Acceptance Does Not Compose',
+    subtitle: 'Additive Costs and a Fixed-Budget Gate',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Budget', 'Composition', 'Gate'],
+    abstract:
+      'The predicate that each step moves a state by at most 1 is not closed under composition. With a costed notion of safety preservation costs add; when the check is sound for declared costs, the safety predicate is monotone in the budget and the start state is safe, a gate with a fixed budget keeps the state within that budget for every finite list of proposals. An integer instance is given, together with a composition-closed boundary that accepts some non-identity maps and rejects a map preserving non-negativity.',
+  },
+  'Satori/Capacity.lean': {
+    title: 'Exact Witness Capacity',
+    subtitle: 'n Codes Suffice If and Only If No Migrated Value Stands for More Than n Meanings',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Capacity', 'Witness', 'Migration'],
+    abstract:
+      'For a finite list of representations, a meaning map D and a migration eta, with a default meaning and decidable equality: n > 0 residual codes stored next to eta(a) are enough to recover every meaning if and only if no migrated value stands for more than n different meanings. This is the construction matching the fiber lower bound of Satori.WitnessEncoding.',
+  },
+  'Satori/Covering.lean': {
+    title: 'Approximate Witness Capacity',
+    subtitle: 'Recovery within a Distortion Tolerance If and Only If Each Fiber Is Covered by n Centers',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Capacity', 'Distortion', 'Covering'],
+    abstract:
+      'For a finite list of representations, a meaning map and a migration, with a decoder that may return any permitted value within distortion eps of the meaning: under decidable equality, with some permitted value and n > 0, n codes are enough if and only if for every migrated value the meanings that migrate to it can be covered by n permitted centers of radius eps. Necessity needs none of these hypotheses. The distortion is any function into the natural numbers; no metric axioms are used.',
+  },
+  'Satori/Width.lean': {
+    title: 'Witness Width',
+    subtitle: 'Ceiling-Logarithm Form of the Fiber Bound; No Fixed Width for the Integer Projection',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Witness Width', 'Fiber Bound'],
+    abstract:
+      'clog m is the least b with m <= 2^b; a duplicate-free list inside one fiber of an exactly decodable encoding with b-bit witnesses has clog(length) <= b; the integer projection Z^4 -> Z^2 has fibers with arbitrarily many points, so no fixed witness width permits exact decoding; and the integer residual separates the points of a fiber.',
+  },
+  'Satori/Margin.lean': {
+    title: 'Decision Margins for Finite-Precision Execution',
+    subtitle: 'When a Comparison on an Approximate Score Agrees with the Exact One',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Margin', 'Finite Precision', 'Error Bounds'],
+    abstract:
+      'A runtime compares an approximation of an exact integer score with a threshold. The module gives a sufficient margin for the two comparisons to agree, a three-valued runtime test, and propagation of per-stage Lipschitz and error bounds through a finite chain of integer stages. Overflow and saturation are not modelled.',
+  },
+  'Satori/Search.lean': {
+    title: 'Semantics for the Five Search Outcomes',
+    subtitle: 'Outcomes Read from a Record of Found Fillers with Proofs',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Search', 'Horn Outcomes'],
+    abstract:
+      'A search record carries the fillers found, proofs that each passes the predicate and that they are distinct, and, when it claims to be exhaustive, a proof that none is missing. The classifier reads only this record. Four outcomes imply a statement about the fillers of the predicate; Unresolved implies only that the record is empty and not exhaustive. For exhaustive records three outcomes are characterized by the number of fillers.',
+  },
+  'Satori/Nerve.lean': {
+    title: 'Horn Filling in the Nerve of a Category',
+    subtitle: 'Inner 2-Horns Have Exactly One Filler; Outer Horns Need Not',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Nerve', 'Horn Filling', 'Category'],
+    abstract:
+      'For categories with diagrammatic composition: inner 2-horns have exactly one filler and the two inner 3-horns are filled, which is associativity; outer 2-horns need not have a filler and may have several; in a groupoid outer 2-horns have exactly one. Instances: the one-object category of witnessed morphisms, and the category of valid edges over integer 4-vectors, which has exactly one morphism between any two objects. Only dimensions 2 and 3 are treated; the nerve is not constructed as a simplicial set.',
+  },
+  'Satori/Filler.lean': {
+    title: 'Exact Statements for the Concrete Edge Records',
+    subtitle: 'One Valid Edge between Any Two Vertices; Three-Chart Gluing Is Exactly Overlap Agreement',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Horn Filling', 'Gluing'],
+    abstract:
+      'Between any two integer 4-vectors there is exactly one valid edge, with the consequences for inner and outer 2-horns and for filler existence under an extra constraint. Three local sections over the charts {0,1}, {1,2}, {2,3,0} come from a global witness exactly when they agree on the three overlaps, and that witness is unique.',
+  },
+  'Satori/Gluing.lean': {
+    title: 'Gluing of Local Sections over a Finite Cover',
+    subtitle: 'Overlap Agreement, Tagged Selection versus Gluing, and the Z2 Twist on Two Arcs',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Gluing', 'Cover', 'Twist'],
+    abstract:
+      'Local data given by a chart and a section glue to one global function only if they agree on overlaps, and that suffices when some function X -> V exists. For two particular decoders on the integers, recording the chart in a tag decodes every integer, but no single function of the untagged representation recovers x on both charts. The sign-valued transition data on the two-arc cover are classified up to per-chart sign changes.',
+  },
+  'Satori/Signature.lean': {
+    title: 'Institutions over a Category of Signatures',
+    subtitle: 'Satisfaction Condition, Comorphisms and Witness Transport',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Institutions', 'Comorphism', 'Signature'],
+    abstract:
+      'Institutions in the sense of Goguen and Burstall with a category of signatures, covariant sentence translation, contravariant model reduction and the satisfaction condition; models over a signature form a type and model morphisms are not represented. Validity and entailment from finitely many premises are preserved along signature morphisms; comorphisms have identities and composites and preserve both; along a comorphism with an acceptance-preserving witness map, a witness accepted by a sound checker yields an accepted witness for the translated sentence. Propositional logic with variable renaming is an instance whose signature category is not discrete.',
+  },
+  'Satori/Closure.lean': {
+    title: 'Pooled Derivation with Certificates of Non-Derivability',
+    subtitle: 'Emergent Atoms: Derived by the Pool, Excluded for Each Member by a Closed Set',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Derivation', 'Horn Rules', 'Certificates'],
+    abstract:
+      'A theory is a finite list of axioms and Horn rules. An atom is emergent for a list of theories when the pooled theory derives it and no member does. Evidence is given on both sides: a derivation in the pool and, for each member, a set closed under that member that omits the atom; Boolean-valued sets are checked for closedness by enumeration. Only soundness of the check is proved; no decision procedure for derivability is given.',
+  },
+  'Satori/Packet.lean': {
+    title: 'Exact Criteria for Tiered Packets, Translation Pairs and Pooled Gain',
+    subtitle: 'When Bootstrapping Unlocks a Tier and When Pooling Adds Nothing',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Packets', 'Translation', 'Pooled Derivation'],
+    abstract:
+      'For the objects of Satori.ArtificialSociety: when bootstrapping a tiered packet reaches a state and unlocks a payload, and why a miss on the canonical state locks every later tier; transport of validity in both directions for translation pairs with a round-trip law; and the condition under which combining two agents derives nothing beyond what they derive separately.',
+  },
+  'Satori/Merge.lean': {
+    title: 'Guarded Merge of Partial Lexicons',
+    subtitle: 'Common Extension Exactly When They Agree; Least Common Extension; First-Conflict Check',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Merge', 'Lexicon'],
+    abstract:
+      'Two partial lexicons have a common extension exactly when they agree wherever both are defined; the left-biased merge is then their least common extension; and a computable check over a list of keys returns the first conflicting key with its two values.',
+  },
+  'Satori/Migration.lean': {
+    title: 'Certified Migrations between Representation Substrates',
+    subtitle: 'Category Laws, Chains of Versions and the Limits of Downgrades',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Migration', 'Codec'],
+    abstract:
+      'Certified migrations, maps between representation types that leave every decoded value unchanged, satisfy the identity and associativity laws of a category; along a sequence of representation types with decoder-preserving steps every composite preserves decoding; the residual-dropping downgrade of Satori.NetworkEvolution admits no decoder, and any map on encodings that admits a decoder is injective on them; a certified migration may identify states, but only states with the same decoded value.',
+  },
+  'Satori/Phase.lean': {
+    title: 'Hopf Map Identities without Side Conditions',
+    subtitle: 'Phase Multiplication Scales the Image by c^2 + s^2 for All Integer Arguments',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Hopf Map', 'Quaternions', 'Polynomial Identity'],
+    abstract:
+      'For all integer quaternions q and all integers c, s: hopfMap(q (c + s i)) = (c^2 + s^2) hopfMap(q), with related identities. These are identities between integer polynomials; their transfer to the real numbers, where they give invariance under every unit phase, is a standard fact that is not formalized here. No sphere, fiber or fibration is formalized.',
+  },
+  'Satori/Rotation.lean': {
+    title: 'Left Action on the Hopf Map',
+    subtitle: 'Left Multiplication Conjugates the Image',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Hopf Map', 'Quaternions', 'Rotation'],
+    abstract:
+      'For all integer quaternions: hopfMap(a q), read as a pure quaternion, equals a hopfMap(q) a*, and the map p -> a p a* multiplies the squared length by (normSq a)^2. No unit-norm assumption is made.',
+  },
+  'Satori/Conformal.lean': {
+    title: 'Conformal-Model Identities over the Integers',
+    subtitle: 'Points and Spheres as Vectors under a Form of Signature (4,1)',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Conformal Model', 'Bilinear Form'],
+    abstract:
+      'Points of Z^3 and spheres are represented as vectors of a five-dimensional integer space with the symmetric bilinear form of signature (4,1), scaled by two so that coordinates stay integral. The module proves the pairing identities between points and spheres, the membership test they give, the facts about the two null basis vectors and bilinearity, and links them to the planar ball field of Satori.HypergeometricCSG. Only vectors and the form are formalized; there is no Clifford product.',
+  },
+  'Satori/Region.lean': {
+    title: 'Regions of Integer Implicit Fields',
+    subtitle: 'Interior, Boundary and Exterior under min, max, Negation and Difference',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Implicit Field', 'CSG', 'Lattice'],
+    abstract:
+      'An integer field splits its domain into interior (f < 0), boundary (f = 0) and exterior (f > 0). The module states exactly how pointwise min, max, negation and the difference max(f, -g) act on the three parts, the lattice laws they satisfy and that they preserve a Lipschitz bound, with an example on Z^2 showing that max does not preserve exact distance.',
+  },
+  'Satori/Tower.lean': {
+    title: 'The Cayley–Dickson Tower over the Integers at Every Level',
+    subtitle: 'Definite Squared Norm; Zero Divisors at Every Level from Sixteen Dimensions On',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Cayley-Dickson', 'Zero Divisors', 'Norm'],
+    abstract:
+      'For the n-th Cayley-Dickson doubling of the integers: the squared norm is nonnegative and vanishes only at zero; for every n >= 4 there are two elements of positive squared norm whose product is zero, so the squared norm is not multiplicative there; at level 2, the integer quaternions, the squared norm is multiplicative and there are no zero divisors.',
+  },
+  'Satori/Scalar.lean': {
+    title: 'Weighted Sums versus Gates',
+    subtitle: 'Any Fixed Weights Can Be Outweighed; a Gate Applied First Cannot',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Scalarization', 'Gate', 'Selection'],
+    abstract:
+      'With integer scores and fixed positive weights, a large enough quality gain outweighs any positive shortfall in the second score, so the maximizer of alpha * quality + beta * safety can prefer a less safe candidate; filtering a finite list by a Boolean gate before maximizing never selects a candidate that fails the gate.',
+  },
+  'Satori/Attain.lean': {
+    title: 'Attainable Significance for Small Paired Samples',
+    subtitle: 'Sign-Flip Test: the Smallest Two-Sided p-Value Is 2 / 2^n',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Statistics', 'Randomization Test', 'Sample Size'],
+    abstract:
+      'For n >= 1 nonzero integer paired differences (magnitudes as natural numbers) under the null model that all 2^n sign patterns are equally likely, with probabilities handled as counts over 2^n: the smallest two-sided p-value of the sign-flip test is 2 / 2^n. Five pairs cannot reach the level 1/20 and six can; with a family of 64 comparisons the first Holm threshold is reachable exactly from twelve pairs on; and with five pairs the Benjamini-Hochberg procedure at 1/20 rejects nothing.',
+  },
+  'Satori/WitnessCapacity.lean': {
+    title: 'Witness Capacity on the Reachable Domain',
+    subtitle: 'Covering Criterion, Packing Lower Bound and Exact Bit Budget',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Capacity', 'Covering', 'Packing'],
+    abstract:
+      'For a projection and a decidable acceptability predicate, k codes per projected value suffice if and only if one shared table of k centers per projected value covers every record; the worst-case radius form is the same statement for 2^b codes. If n records of one fiber share no acceptable output then n <= k, and under the triangle inequality n records of a fiber that are pairwise more than 2 eps apart need n <= 2^b. With an explicit enumeration of the distinct meanings in each fiber and a fallback value, b bits give exact recovery if and only if every fiber has at most 2^b meanings. Two records with one projection and different meanings rule out a decoder without side information. The bounds count code words only, not the cost of the program or the table.',
+  },
+  'Satori/RuntimeSimulation.lean': {
+    title: 'Runtime Traces and the Verifier, Commit, Rollback Projection',
+    subtitle: 'Forward Simulation on Every Step; Safety of the Projected Snapshot',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Simulation', 'Runtime', 'Gates'],
+    abstract:
+      'If every concrete move from a related state is matched by one abstract step, every finite concrete trace is matched by an abstract trace, and a step-closed safety predicate with an observation condition transfers to the concrete end state. For snapshots holding an active verifier, a live candidate, a checkpoint and the last gate review, each modelled step (refusal, admitted verifier upgrade, gated commit, rollback to the checkpoint) preserves validity; a commit to a new candidate requires that the active verifier allows it and that a ten-gate record passes; and if every runtime move projects to a modelled step, the live candidate satisfies the root policy after any finite trace. One exhibited write outside the modelled steps breaks this. Nothing here shows that a particular runtime satisfies the step correspondence.',
+  },
+  'Satori/Measurement.lean': {
+    title: 'Error Accumulation, Margin Checks and Certified Emergence',
+    subtitle: 'Distances in Integer Units; a Closed Countermodel for Each Member',
+    category: 'Satori & Hypergeometry',
+    hips: [],
+    tags: ['Margin', 'Error Bound', 'Emergence'],
+    abstract:
+      'A weighted sum prefers the unsafe candidate exactly when beta (sSafe - sUnsafe) < alpha (qUnsafe - qSafe). Along a list of stages that each carry a gain and a local error bound, under the triangle inequality, the distance between the reference run and the runtime run stays within the accumulated budget; a margin check on an integer score is sound when it answers and is unresolved exactly within the error radius, and the two combine for a Lipschitz score at the end of a run. For finite Horn theories, a Boolean model closed under a theory contains everything the theory derives, pooling preserves each member\'s derivations, and a pooled derivation with a closed countermodel for each member certifies an emergent atom; a synthetic four-agent example with 26 pooled facts has exactly ten emergent targets, and an alternative solo proof removes emergence. Distances and scores are integers in fixed units; no floating-point estimate or experiment is assumed.',
   },
 }
 

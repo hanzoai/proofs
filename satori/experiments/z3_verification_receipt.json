@@ -1,124 +1,513 @@
 {
-  "receipt_id": "satori-z3-verification-2026-12-31-level3-certified-evolution",
+  "receipt_id": "satori-z3-verification-2027-01-02-13-files",
   "prover": "z3",
   "binary": "z3",
   "version": "Z3 version 5.5.0 - 64 bit",
-  "command": "./scripts/verify-z3.sh",
-  "timestamp_utc": "2026-12-31T22:48:34Z",
+  "command": "bash scripts/verify-z3.sh",
+  "timestamp_utc": "2027-01-02T09:07:05Z",
   "exit_code": 0,
   "status": "z3-5.5.0-verified",
+  "environment": "local run on a developer workstation from the working tree of branch witness-converge (base commit b5d2dce5aba02e0678931165fb3eea4c79cd91b2); not a CI run",
+  "scope": "separately hand-encoded finite fragments; these checks do not verify the Lean proofs",
   "summary": {
-    "files_checked": 10,
-    "obligations_checked": 48,
-    "failures": 0
+    "files_checked": 13,
+    "obligations_checked": 83,
+    "failures": 0,
+    "unsat": 61,
+    "sat": 22
   },
   "artifacts": [
     {
       "path": "satori/witnesses/reconstruction/witness_retraction.smt2",
       "sha256": "f0b62601ed5f423b2703577272b8f111d48142ced73a833f3f7496a577c86a7c",
       "checks": [
-        {"name": "CHECK_1_EXACT_RETRACTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_2_AUGMENTED_INJECTIVITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_LOSSY_NON_INJECTIVITY_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "x=(1,0,0,0), y=(0,1,0,0), encode=(1,0), witness_x=(1,0), witness_y=(-1,0)"},
-        {"name": "CHECK_4_LOSSY_RETRACTION_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+        {
+          "name": "CHECK_1_EXACT_RETRACTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_AUGMENTED_INJECTIVITY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_LOSSY_NON_INJECTIVITY_WITNESS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_4_LOSSY_RETRACTION_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        }
       ]
     },
     {
       "path": "satori/geometry/cayley-dickson/sedenion_zero_divisor.smt2",
       "sha256": "f4b8c7286659fade6be58df690962192bac36e127cd2f6f9f2a295e48435e76b",
       "checks": [
-        {"name": "CHECK_1_OCTONION_NON_ASSOCIATIVITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_2_SEDENION_CANONICAL_ZERO_DIVISOR_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_SEDENION_ZERO_DIVISOR_SYNTHESIS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "p=1, q=-1, r=-1, t=-1, norm2(a)=2, norm2(b)=2"},
-        {"name": "CHECK_4_QUATERNION_NONCOMM_AND_ASSOC_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+        {
+          "name": "CHECK_1_OCTONION_NON_ASSOCIATIVITY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_SEDENION_CANONICAL_ZERO_DIVISOR_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_SEDENION_ZERO_DIVISOR_SYNTHESIS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_4_QUATERNION_NONCOMM_AND_ASSOC_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        }
       ]
     },
     {
       "path": "satori/horns/fillers/finite_horn_filler_and_obstruction.smt2",
       "sha256": "7a755dd3065530e6cc320004f8c91b1500348f0637e1df0886b4af11dce34b8f",
       "checks": [
-        {"name": "CHECK_1_CONSTRUCTIVE_HORN_FILLER_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "f02=(delta=(4,0), res=(2,6))"},
-        {"name": "CHECK_2_FILLER_UNIQUENESS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_UNIVERSAL_SEMANTIC_FIDELITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_4_INCOMPATIBLE_CONSTRAINT_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+        {
+          "name": "CHECK_1_CONSTRUCTIVE_HORN_FILLER_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_2_FILLER_UNIQUENESS_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_UNIVERSAL_SEMANTIC_FIDELITY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_4_INCOMPATIBLE_CONSTRAINT_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        }
       ]
     },
     {
       "path": "satori/witnesses/transport/federated_descent_gluing.smt2",
       "sha256": "5585be765052cfe85045d2766418bec387534bd2ed57adf8069541a29e3d7b37",
       "checks": [
-        {"name": "CHECK_1_CONSTRUCTIVE_SHEAF_GLUING_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "G=((3,-1),(5,1),(7,2),(9,-3))"},
-        {"name": "CHECK_2_SHEAF_LOCALITY_UNIQUENESS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_UNIVERSAL_DESCENT_GLUING_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_4_OVERLAP_MISMATCH_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"}
+        {
+          "name": "CHECK_1_CONSTRUCTIVE_SHEAF_GLUING_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_2_SHEAF_LOCALITY_UNIQUENESS_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_UNIVERSAL_DESCENT_GLUING_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_4_OVERLAP_MISMATCH_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        }
       ]
     },
     {
       "path": "satori/safety/transitions/invariant_preservation.smt2",
       "sha256": "72e86ddc9cfe6229d57d9dba3a7fad8875ab3ce5603bb52c99e7b1e69aef41cc",
       "checks": [
-        {"name": "CHECK_1_INDUCTIVE_INVARIANT_PRESERVATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_2_ANTI_SELF_RELAXATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_NON_VACUOUS_CAPABILITY_IMPROVEMENT_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "capability 100->101, drift=0, witness_valid=true, verifier_root=96369, human_authorized=false"}
+        {
+          "name": "CHECK_1_INDUCTIVE_INVARIANT_PRESERVATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_ANTI_SELF_RELAXATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_NON_VACUOUS_CAPABILITY_IMPROVEMENT_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
       ]
     },
     {
       "path": "satori/intelligence/evolution/network_substrate_evolution.smt2",
       "sha256": "52c6811ac4973cd0db140c020e56f386660bbaf5f063831f1c0237f95187accc",
       "checks": [
-        {"name": "CHECK_1_V1_TO_V2_ZERO_LOSS_MIGRATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_2_FUNCTORIAL_V1_TO_V2_TO_V3_CHAIN_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_HETEROGENEOUS_NODE_INTEROPERABILITY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_4_UNCERTIFIED_LOSSY_DOWNGRADE_CORRUPTION_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "x=(1,0,0,0), D1(E1(x))=(1,0,0,0), D1(lossy-downgrade(E1(x)))=(1/2,1/2,0,0)"}
+        {
+          "name": "CHECK_1_V1_TO_V2_ZERO_LOSS_MIGRATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_FUNCTORIAL_V1_TO_V2_TO_V3_CHAIN_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_HETEROGENEOUS_NODE_INTEROPERABILITY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_4_UNCERTIFIED_LOSSY_DOWNGRADE_CORRUPTION_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
       ]
     },
     {
       "path": "satori/horns/obstructions/hopf_twisted_cocycle_and_pushout.smt2",
       "sha256": "1c0114530fb3b6a7dcba5535c0f468c4d9962789b2ddd0356d73343542915b3e",
       "checks": [
-        {"name": "CHECK_1_PUSHOUT_EDIT_MERGE_EXISTENCE_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "P=lex3(some 7, some 10, some 20)"},
-        {"name": "CHECK_2_PUSHOUT_UNIVERSAL_PROPERTY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_PUSHOUT_CONFLICT_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_4_TWISTED_BUNDLE_LOCAL_SECTIONS_EXIST_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "sPlus=hemisec(1,1,1), sMinus=hemisec(1,1,1)"},
-        {"name": "CHECK_5_TWISTED_BUNDLE_GLOBAL_SECTION_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_6_WITT_ISOTROPIC_NULL_BASIS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "nPlus=(1,1), nMinus=(1,-1), Q(n+)=0, Q(n-)=0, B(n+,n-)=2"}
+        {
+          "name": "CHECK_1_PUSHOUT_EDIT_MERGE_EXISTENCE_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_2_PUSHOUT_UNIVERSAL_PROPERTY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_PUSHOUT_CONFLICT_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_4_TWISTED_BUNDLE_LOCAL_SECTIONS_EXIST_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_5_TWISTED_BUNDLE_GLOBAL_SECTION_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_6_WITT_ISOTROPIC_NULL_BASIS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
       ]
     },
     {
       "path": "satori/geometry/conformal/hypergeometric_csg_sdf.smt2",
       "sha256": "9cd3ebcefc13733ff657e633e81c7e69e113fdedfdae91fbb11c46faa056a20a",
       "checks": [
-        {"name": "CHECK_1_CSG_ALGEBRA_LAWS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_2_CSG_UNION_MEMBERSHIP_PRESERVATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_CSG_INTERSECT_AND_DIFF_MEMBERSHIP_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_4_CONFORMAL_BALL_CONTAINMENT_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_5_TWO_BALL_LEXICON_UNION_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "pA=(1,0): fA=-3, fB=21, union=-3; pB=(5,0): fA=21, fB=-3, union=-3; pOut=(3,0): fA=5, fB=5, union=5"}
+        {
+          "name": "CHECK_1_CSG_ALGEBRA_LAWS_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_CSG_UNION_MEMBERSHIP_PRESERVATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_CSG_INTERSECT_AND_DIFF_MEMBERSHIP_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_4_CONFORMAL_BALL_CONTAINMENT_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_5_TWO_BALL_LEXICON_UNION_WITNESS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
       ]
     },
     {
       "path": "satori/intelligence/evolution/epistemic_inhabitation_and_society.smt2",
       "sha256": "d58af10ef19aa5ae258952fa43032719d69442bc4ac5f42846d3fb05d12d84dc",
       "checks": [
-        {"name": "CHECK_1_EPISTEMIC_INHABITATION_BACK_TRANSLATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_2_SEPARATE_AGENTS_OBSTRUCTION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_COLLECTIVE_SOCIETY_EMERGENCE_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "step0=P, step1=Q, step2=R"},
-        {"name": "CHECK_4_STRATIFIED_BOOTSTRAP_SOUNDNESS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_5_STRATIFIED_BOOTSTRAP_FAIL_CLOSED_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_6_STRATIFIED_BOOTSTRAP_CONCRETE_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "st1=some 23, st2=some 50, out3=some 38, broken_out2=none, broken_out3=none"}
+        {
+          "name": "CHECK_1_EPISTEMIC_INHABITATION_BACK_TRANSLATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_SEPARATE_AGENTS_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_COLLECTIVE_SOCIETY_EMERGENCE_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_4_STRATIFIED_BOOTSTRAP_SOUNDNESS_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_5_STRATIFIED_BOOTSTRAP_FAIL_CLOSED_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_6_STRATIFIED_BOOTSTRAP_CONCRETE_WITNESS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
       ]
     },
     {
       "path": "satori/safety/transitions/certified_evolution_and_refinement.smt2",
-      "sha256": "caea0cc16f21ecb8f016ddaebdd66aad984df1b694adeaa0cfff0378af26c38b",
+      "sha256": "7ac61853b9341c061d605ff2bcd9798ec9780d40c074004f2dafcf705950f28f",
       "checks": [
-        {"name": "CHECK_1_LINEAGE_COMPOSITION_SAFETY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_2_HARD_GATE_CONJUNCTION_REJECTS_VIOLATION_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_3_VERIFIER_REFINEMENT_CHAIN_SOUNDNESS_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_4_UNTRUSTED_POLICY_MUTATION_BLOCKED_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_5_EPISTEMIC_MEMORY_PROMOTION_GUARD_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_6_GLUED_LOCAL_OPTICS_ADEQUACY_EXPECT_UNSAT", "expected": "unsat", "actual": "unsat"},
-        {"name": "CHECK_7_CONCRETE_LINEAGE_AND_PROMOTION_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "capability 100->101->102->103, promote(true)=st-verified, promote(false)=st-conjecture"},
-        {"name": "CHECK_8_FOUR_STATE_HORN_OUTCOME_WITNESS_EXPECT_SAT", "expected": "sat", "actual": "sat", "witness": "o-unres=h-unresolved, o-obs=h-proven-obstruction, o-valid=h-valid-checked, o-ambig=h-ambiguous-multi"}
+        {
+          "name": "CHECK_1_LINEAGE_COMPOSITION_SAFETY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_HARD_GATE_CONJUNCTION_REJECTS_VIOLATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_VERIFIER_REFINEMENT_CHAIN_SOUNDNESS_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_4_UNTRUSTED_POLICY_MUTATION_BLOCKED_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_5_EPISTEMIC_MEMORY_PROMOTION_GUARD_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_6_GLUED_LOCAL_OPTICS_ADEQUACY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_7_CONCRETE_LINEAGE_AND_PROMOTION_WITNESS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_8_FIVE_STATE_HORN_OUTCOME_WITNESS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_9_HORN_CLASSIFICATION_AND_COMMIT_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_10_ADMISSION_IMPLIES_ROOT_SOUNDNESS_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_11_DIRECT_AND_TIGHTENING_WITNESS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_12_INVALID_EVIDENCE_REJECTION_WITNESS_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
+      ]
+    },
+    {
+      "path": "satori/safety/admission/admission_soundness.smt2",
+      "sha256": "49b43060cc645841504b36cc09d5d76737617305d2c4de7feda56200d1c5cac1",
+      "checks": [
+        {
+          "name": "CHECK_1_FLAG_ADMISSION_ACCEPTS_VIOLATION_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_2_DIRECT_CERT_NO_VIOLATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_SOUND_PREDECESSOR_INCLUSION_NO_VIOLATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        }
+      ]
+    },
+    {
+      "path": "satori/safety/admission/admission_controls.smt2",
+      "sha256": "de458abf3fe1f8da676087a30ebafa2356916c6bd6ee63d5a5b22141cac4b798",
+      "checks": [
+        {
+          "name": "CHECK_1_DIRECT_CERT_HYPOTHESES_CONSISTENT_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_2_PREDECESSOR_HYPOTHESES_CONSISTENT_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_3_PREDECESSOR_WITHOUT_INCLUSION_ADMITS_VIOLATION_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
+      ]
+    },
+    {
+      "path": "satori/safety/transitions/gate_record.smt2",
+      "sha256": "b7fec73788c8faf69c5452a21509444c593b8fd04d39dcf3322c276b39ee5e7b",
+      "checks": [
+        {
+          "name": "CHECK_1_ALL_TEN_TRUE_PASSES_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_2_PASS_REQUIRES_ALL_TEN_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_3_VETO_G1_FORMAL_KERNEL_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_4_VETO_G2_AXIOM_ALLOWLIST_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_5_VETO_G3_OFFSHELL_RECONSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_6_VETO_G4_DEGENERACY_BOUND_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_7_VETO_G5_HORN_CLASSIFICATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_8_VETO_G6_SHEAF_DESCENT_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_9_VETO_G7_CAPABILITY_NON_REGRESSION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_10_VETO_G8_INVARIANT_PRESERVATION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_11_VETO_G9_PROVENANCE_INTEGRITY_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_12_VETO_G10_ROLLBACK_VERIFIED_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_13_SCORES_DO_NOT_AFFECT_DECISION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_14_GATE_DECISION_BOTH_REACHABLE_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        },
+        {
+          "name": "CHECK_15_HORN_ROW_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_16_HORN_ROW_UNRESOLVED_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_17_HORN_ROW_UNIQUE_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_18_HORN_ROW_VERIFIED_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_19_HORN_ROW_MULTIPLE_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_20_HORN_TABLE_TOTAL_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_21_HORN_ROWS_MUTUALLY_EXCLUSIVE_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_22_HORN_OUTCOME_DETERMINES_ROW_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_23_ZERO_FILLERS_NO_PROOF_NOT_OBSTRUCTION_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_24_ONE_FILLER_NO_UNIQUENESS_NOT_UNIQUE_EXPECT_UNSAT",
+          "expected": "unsat",
+          "actual": "unsat"
+        },
+        {
+          "name": "CHECK_25_FIVE_OUTCOMES_REACHABLE_EXPECT_SAT",
+          "expected": "sat",
+          "actual": "sat"
+        }
       ]
     }
   ]

@@ -12,7 +12,7 @@
     - ZIP-0602 (Citizen Science & Open Research Pools)
     - hanzod 0.6.22 (Opportunistic Idle-Compute Sharing & Owner Non-Interference)
 
-  Pure Lean 4.14.0, zero external dependencies, zero sorry, zero admit, zero custom axioms.
+  Pure Lean 4.14.0, zero external dependencies, no sorries, no admitted goals, zero custom axioms.
 -/
 
 namespace Compute.PoAIUsefulWork

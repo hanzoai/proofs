@@ -3,8 +3,8 @@
 > Machine-checked Lean 4.14.0 formal verification suite for Hanzo protocols, AI agents, ML runtimes, gateway, KMS, compute markets, and CRDTs.
 
 - Proof Assistant: Lean 4.14.0 (pure kernel, zero external dependencies)
-- Verified Modules: 47
-- Public Machine-Checked Theorems: 380 (453 total checked theorem/lemma declarations)
+- Verified Modules: 75
+- Public Machine-Checked Theorems: 844 (1035 total checked theorem/lemma declarations)
 - Integrity: 0 sorry, 0 admit, 0 custom axioms (standard Lean kernel axioms only)
 - Machine-Readable Index: https://proofs.hanzo.ai/proofs.json
 - Source Repository: https://github.com/hanzoai/proofs
@@ -12,64 +12,232 @@
 
 ## Verified Lean 4 Modules
 
-### Cayley–Dickson Tower & Sedenion Zero-Divisor Obstruction [ZIP-0903, ZIP-0905, HIP-1518, HIP-1519]
+### Approximate Witness Capacity
+- Module: `Satori.Covering` (14 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Covering.lean
+- Summary: For a finite list of representations, a meaning map and a migration, with a decoder that may return any permitted value within distortion eps of the meaning: under decidable equality, with some permitted value and n > 0, n codes are enough if and only if for every migrated value the meanings that migrate to it can be covered by n permitted centers of radius eps. Necessity needs none of these hypotheses. The distortion is any function into the natural numbers; no metric axioms are used.
+- Theorems: `approx_lower`, `approx_upper`, `approx_exact`, `approx_exact_bits`, `approx_mono_eps`, `approx_mono_codes`, `approx_mono_codes_needs_condition`, `approx_zero_iff_exact`, `sample_two_codes`, `sample_one_code_insufficient`, `sample_five_codes`, `sample_four_codes_insufficient`, `sample_capacity_tolerance_one`, `sample_capacity_tolerance_zero`
+
+### Attainable Significance for Small Paired Samples
+- Module: `Satori.Attain` (12 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Attain.lean
+- Summary: For n >= 1 nonzero integer paired differences (magnitudes as natural numbers) under the null model that all 2^n sign patterns are equally likely, with probabilities handled as counts over 2^n: the smallest two-sided p-value of the sign-flip test is 2 / 2^n. Five pairs cannot reach the level 1/20 and six can; with a family of 64 comparisons the first Holm threshold is reachable exactly from twelve pairs on; and with five pairs the Benjamini-Hochberg procedure at 1/20 rejects nothing.
+- Theorems: `max_pattern_unique`, `pattern_count`, `min_tail_count`, `floor_monotone`, `five_pairs_insufficient`, `six_pairs_sufficient`, `eleven_pairs_insufficient`, `twelve_pairs_sufficient`, `sixty_four_floor_iff`, `bh_floor`, `bh_no_rejection`, `holm_first_threshold_iff`
+
+### Budgets When Acceptance Does Not Compose
+- Module: `Satori.Budget` (27 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Budget.lean
+- Summary: The predicate that each step moves a state by at most 1 is not closed under composition. With a costed notion of safety preservation costs add; when the check is sound for declared costs, the safety predicate is monotone in the budget and the start state is safe, a gate with a fixed budget keeps the state within that budget for every finite list of proposals. An integer instance is given, together with a composition-closed boundary that accepts some non-identity maps and rejects a map preserving non-negativity.
+- Theorems: `drift_not_closed`, `no_boundary_within_near`, `no_boundary_for_drift`, `id_has_cost_zero`, `comp_has_cost`, `run_safe_at_total_cost`, `run_safe_within_budget`, `gate_refuses_over_budget`, `gate_refuses_failed_check`, `gate_invariant`, `budget_gate_safe`, `budget_gate_safe_fixed_witness`, `within_distance_mono`, `near_has_cost_one`, `succ_has_cost_one`, `pred_has_cost_one`, `bound_check_sound`, `int_gate_safe`, `budget_bound_attained`, `run_reaches_budget`, `gate_refuses_fourth_step`, `spent_exceeds_final_distance`, `gate_refuses_under_declared_cost`, `finite_sample_does_not_bound_cost`, `sound_sampling_check_rejects_all`, `boundary_accepts_nonidentity_maps`, `boundary_rejects_safe_map`
+
+### Cayley–Dickson Doubling over the Integers [ZIP-0903, ZIP-0905, HIP-1518, HIP-1519]
 - Module: `Satori.CayleyDickson` (6 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/CayleyDickson.lean
-- Summary: Machine-checked recursive Cayley-Dickson doubling tower over integers proving universal quaternion associativity, quaternion non-commutativity, octonion non-associativity, explicit sedenion zero divisor (e3 + e10) * (e6 - e15) = 0, and failure of norm multiplicativity at dimension 16.
+- Summary: Over the integers: quaternion multiplication is associative and not commutative, octonion multiplication is not associative, (e3 + e10)(e6 - e15) = 0 in the sedenions, and the squared norm is not multiplicative at dimension 16. Satori.Tower gives the zero divisors and the failure of norm multiplicativity at every level from dimension 16 on.
 - Theorems: `quat_mul_assoc`, `quat_non_commutative`, `oct_not_associative`, `sedenion_zero_divisor_explicit`, `sedenion_zero_divisor_obstruction`, `sedenion_norm_not_multiplicative`
 
-### Epistemic Inhabitation, Artificial Society & Stratified Symbolic Packets [ZIP-0903, ZIP-0907, ZIP-0908, HIP-1518, HIP-1519]
-- Module: `Satori.ArtificialSociety` (11 theorems)
-- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean
-- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of hot-loadable epistemic lens inhabitation and valid back-translation, categorical lens composition, superadditive emergent collective epistemology where composed agents derive truths unreachable by either agent alone, and stratified self-bootstrapping symbolic packet soundness with fail-closed key locking.
-- Theorems: `epistemic_inhabitation_back_translation`, `epistemic_lens_comp_sound`, `epistemic_lens_roundtrip_validity`, `society_compose_preserves_individual`, `formalist_cannot_derive_R`, `geometer_cannot_derive_R`, `emergent_collective_epistemology`, `bootstrap_state_induction`, `stratified_bootstrap_soundness`, `bootstrap_locked_without_key`, `bootstrap_concrete_packet_witness`
-
-### Hopf Fibration (S³ → S²), Symbolic Dynamics & Lexicon Soundness [ZIP-0903, ZIP-0904, HIP-1518, HIP-1519]
-- Module: `Satori.HopfSymbolicDynamics` (7 theorems)
-- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean
-- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) over exact integral quaternions proving the Hopf map matches q · i · q̄, preserves spherical norm ||hopfMap q||² = (||q||²)², is invariant under arbitrary unit S¹ phase rotors (c² + s² = 1) and antipodal negation (-q), guarantees zero discrete ambiguity for arbitrary spherical lexicon partitions, and lifts inductively to arbitrary finite symbolic-dynamics orbit words with an explicit non-vacuity 8-octant witness.
-- Theorems: `hopf_eq_quat_conjugation`, `hopf_sphere_norm`, `hopf_fiber_invariance`, `hopf_antipodal_invariance`, `symbolic_partition_fiber_soundness`, `symbolic_word_fiber_equivariance`, `hopf_symbolic_nonvacuous_witness`
-
-### Hypergeometric Conformal CSG & Signed Distance Field Lexicons [ZIP-0903, ZIP-0904, HIP-1518, HIP-1519]
-- Module: `Satori.HypergeometricCSG` (12 theorems)
-- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean
-- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of exact integer Signed Distance Field CSG lattice laws (commutativity, associativity, idempotency, De Morgan duality), 100% semantic membership preservation under geometric lexicon unioning, exact intersection and difference characterization, conformal ball containment |x - c|^2 <= r^2, and a concrete non-vacuous 2-ball lexicon union witness.
-- Theorems: `csg_union_comm`, `csg_union_assoc`, `csg_union_idem`, `csg_intersect_comm`, `csg_intersect_assoc`, `csg_demorgan_union`, `csg_demorgan_intersect`, `csg_union_preserves_membership`, `csg_intersect_exact_overlap`, `csg_diff_exact_membership`, `csg_conformal_ball_membership`, `csg_conformal_two_ball_union_witness`
-
-### Level III Certified Evolution, Root Kernel K0 & Meta-Topos Optometry [ZIP-0903, ZIP-0904, ZIP-0905, ZIP-0906, ZIP-0907, ZIP-0908, ZIP-0909, HIP-1518, HIP-1519, HIP-1520, HIP-1521]
-- Module: `Satori.CertifiedEvolution` (31 theorems)
+### Certified Evolution: Safe Steps, Hard Gates and Verifier Refinement [ZIP-0903, ZIP-0904, ZIP-0905, ZIP-0906, ZIP-0907, ZIP-0908, ZIP-0909, HIP-1518, HIP-1519, HIP-1520, HIP-1521]
+- Module: `Satori.CertifiedEvolution` (35 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/CertifiedEvolution.lean
-- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of the Level III safe evolutionary category I_safe (including active-boundary acceptance closure) and inductive lineage preservation, non-aggregated hard-gate conjunction rejecting any invariant violation regardless of quality/efficiency scores, root kernel K0 verifier refinement soundness/transitivity (with explicit counterexample distinguishing soundness from monotonic acceptance-set inclusion) and fail-closed untrusted policy mutation blocking, 4-state horn filling semantics separating Unresolved from ProvenObstruction, explicit certificate-bound WitnessedMemory promotion, and glued local meta-topos epistemic optics preserving global readout adequacy.
-- Theorems: `compose_preserves`, `compose_assoc`, `id_left`, `id_right`, `lineage_preserves`, `lineage_append`, `admissible_compose_closed`, `admissible_compose_assoc`, `admissible_id_left`, `admissible_id_right`, `admissible_lineage_preserves`, `hard_gate_conjunction_rejects_any_violation`, `hard_gate_score_invariance`, `hard_gate_accepts_iff_all_true`, `verifier_refinement_sound`, `verifier_refinement_trans`, `untrusted_policy_mutation_blocked`, `sound_refinement_not_implies_inclusion`, `sound_and_monotone_compose`, `sound_and_monotone_lineage`, `unresolved_not_obstruction`, `valid_checked_not_obstruction`, `ambiguous_requires_disambiguation`, `unproved_empty_search_is_unresolved`, `conjecture_cannot_self_promote_without_certificate`, `invalid_signature_rejected`, `contradiction_blocks_promotion`, `valid_certificate_promotes_conjecture`, `optician_adapter_preserves_adequacy`, `glued_local_optics_preserve_adequacy`, `certified_evolution_concrete_witness`
+- Summary: Safety-preserving transitions compose, and any finite lineage of them preserves the safe set, also under an acceptance predicate assumed closed under identity and composition; a ten-gate record passes exactly when all ten Boolean gates are true, whatever the quality and efficiency scores; a refinement of a sound verifier is sound and refinement is transitive, while soundness does not imply inclusion of accepted sets (explicit counterexample); the five search outcomes are pairwise distinct and an empty unproved search is classified Unresolved; memory promotion requires a certificate whose signature flag and fields match, and a Contradiction entry is never promoted. The gate admitVerifierUpgrade inspects request-supplied flags only and promoteMemory checks a flag and field equality only; Satori.Admission and Satori.Promotion give the checked versions.
+- Theorems: `compose_preserves`, `compose_assoc`, `id_left`, `id_right`, `lineage_preserves`, `lineage_append`, `admissible_compose_closed`, `admissible_compose_assoc`, `admissible_id_left`, `admissible_id_right`, `admissible_lineage_preserves`, `hard_gate_conjunction_rejects_any_violation`, `hard_gate_score_invariance`, `hard_gate_accepts_iff_all_true`, `verifier_refinement_sound`, `verifier_refinement_trans`, `untrusted_policy_mutation_blocked`, `admission_implies_root_soundness`, `upgrade_requires_checked_evidence`, `authorized_sound_upgrade_exists`, `sound_refinement_not_implies_inclusion`, `sound_and_monotone_compose`, `sound_and_monotone_lineage`, `unresolved_not_obstruction`, `verified_filler_not_unique_proven`, `unique_filler_proven_not_obstruction`, `multiple_fillers_requires_disambiguation`, `unproved_empty_search_is_unresolved`, `conjecture_cannot_self_promote_without_certificate`, `invalid_signature_rejected`, `contradiction_blocks_promotion`, `valid_certificate_promotes_conjecture`, `optician_adapter_preserves_adequacy`, `glued_local_optics_preserve_adequacy`, `certified_evolution_concrete_witness`
 
-### Natural-Transformation Network Substrate Co-Evolution [ZIP-0903, ZIP-0909, HIP-1518, HIP-1519]
+### Certified Migrations between Representation Substrates
+- Module: `Satori.Migration` (15 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Migration.lean
+- Summary: Certified migrations, maps between representation types that leave every decoded value unchanged, satisfy the identity and associativity laws of a category; along a sequence of representation types with decoder-preserving steps every composite preserves decoding; the residual-dropping downgrade of Satori.NetworkEvolution admits no decoder, and any map on encodings that admits a decoder is injective on them; a certified migration may identify states, but only states with the same decoded value.
+- Theorems: `comp_left_identity`, `comp_right_identity`, `comp_associative`, `chain_decode_upFrom`, `chain_decode_up`, `chain_upgrade_preserves_meaning`, `upFrom_up`, `chain_levels_agree`, `chain_interoperability`, `decoder_requires_injective`, `lossy_downgrade_no_decoder`, `migration_reflects_meaning`, `migration_injective_on_encodings`, `lossy_on_representation_lossless_on_meaning`, `lossy_downgrade_not_certified`
+
+### Conformal-Model Identities over the Integers
+- Module: `Satori.Conformal` (19 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Conformal.lean
+- Summary: Points of Z^3 and spheres are represented as vectors of a five-dimensional integer space with the symmetric bilinear form of signature (4,1), scaled by two so that coordinates stay integral. The module proves the pairing identities between points and spheres, the membership test they give, the facts about the two null basis vectors and bilinearity, and links them to the planar ball field of Satori.HypergeometricCSG. Only vectors and the form are formalized; there is no Clifford product.
+- Theorems: `point_pairing`, `point_null`, `sphere_pairing`, `sphere_norm`, `membership`, `membership_strict`, `membership_boundary`, `einf_null`, `eorg_null`, `einf_eorg_pairing`, `point_einf_pairing`, `point_decomposition`, `sphere_decomposition`, `bilin_comm`, `bilin_add_left`, `bilin_smul_left`, `ball_field_eq_neg_pairing`, `two_ball_disjoint`, `witt_span`
+
+### Decision Margins for Finite-Precision Execution
+- Module: `Satori.Margin` (14 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Margin.lean
+- Summary: A runtime compares an approximation of an exact integer score with a threshold. The module gives a sufficient margin for the two comparisons to agree, a three-valued runtime test, and propagation of per-stage Lipschitz and error bounds through a finite chain of integer stages. Overflow and saturation are not modelled.
+- Theorems: `sign_preserved`, `decide_sound`, `decide_complete`, `margin_necessary`, `margin_necessary_every_bound`, `chain_error`, `chain_decision_inexact_input`, `chain_decision`, `bound_two_stages`, `bound_three_stages`, `bound_unfold`, `instance_bound`, `instance_above`, `instance_unresolved`
+
+### Decoder-Preserving Representation Migration [ZIP-0903, ZIP-0909, HIP-1518, HIP-1519]
 - Module: `Satori.NetworkEvolution` (7 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/NetworkEvolution.lean
-- Summary: Proves zero-loss live representation substrate upgrades via certified natural-transformation migrations D2 o eta = D1, functorial composition across arbitrary version chains, heterogeneous multi-version node interoperability, and uncertified lossy downgrade corruption.
+- Summary: A migration between representation formats that commutes with decoding (D2 after eta equals D1) preserves every decoded value; such migrations compose along a chain of versions; nodes on different versions decode the same value; and a concrete downgrade that drops the residual changes a decoded value. Satori.Migration gives the general statements.
 - Theorems: `substrate_upgrade_preserves_knowledge`, `substrate_evolution_functorial`, `substrate_chain_decode_invariant`, `substrate_chain_evolution`, `heterogeneous_node_interoperability`, `uncertified_downgrade_corrupts_knowledge`, `non_vacuous_substrate_upgrade`
 
-### Pushout Knowledge Editing, Hopf Twisted Cocycles & Witt Null Cone [ZIP-0903, ZIP-0906, HIP-1518, HIP-1519]
+### Error Accumulation, Margin Checks and Certified Emergence
+- Module: `Satori.Measurement` (11 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Measurement.lean
+- Summary: A weighted sum prefers the unsafe candidate exactly when beta (sSafe - sUnsafe) < alpha (qUnsafe - qSafe). Along a list of stages that each carry a gain and a local error bound, under the triangle inequality, the distance between the reference run and the runtime run stays within the accumulated budget; a margin check on an integer score is sound when it answers and is unresolved exactly within the error radius, and the two combine for a Lipschitz score at the end of a run. For finite Horn theories, a Boolean model closed under a theory contains everything the theory derives, pooling preserves each member's derivations, and a pooled derivation with a closed countermodel for each member certifies an emergent atom; a synthetic four-agent example with 26 pooled facts has exactly ten emergent targets, and an alternative solo proof removes emergence. Distances and scores are integers in fixed units; no floating-point estimate or experiment is assumed.
+- Theorems: `scalarization_gap`, `accumulated_error`, `checkMargin_sound`, `checkMargin_unresolved_iff`, `certified_run_decision`, `closed_sound`, `pool_preserves_individual`, `certified_emergence`, `two_premise_emergence`, `alternative_solo_proof_blocks_emergence`, `four_agent_example`
+
+### Exact Criteria for Tiered Packets, Translation Pairs and Pooled Gain
+- Module: `Satori.Packet` (14 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Packet.lean
+- Summary: For the objects of Satori.ArtificialSociety: when bootstrapping a tiered packet reaches a state and unlocks a payload, and why a miss on the canonical state locks every later tier; transport of validity in both directions for translation pairs with a round-trip law; and the condition under which combining two agents derives nothing beyond what they derive separately.
+- Theorems: `bootstrap_state_iff`, `unlock_iff`, `locked_of_canonical_miss`, `roundtrip_valid_iff`, `lens_id_roundtrip`, `lens_compose_roundtrip`, `lens_without_roundtrip_counterexample`, `collective_gain_iff`, `self_compose_adds_nothing`, `formalist_geometer_failing_rule`, `formalist_geometer_collective_gain`, `concrete_unlock_iff`, `concrete_locked_of_canonical_miss`, `concrete_canonical_miss_only`
+
+### Exact Statements for the Concrete Edge Records
+- Module: `Satori.Filler` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Filler.lean
+- Summary: Between any two integer 4-vectors there is exactly one valid edge, with the consequences for inner and outer 2-horns and for filler existence under an extra constraint. Three local sections over the charts {0,1}, {1,2}, {2,3,0} come from a global witness exactly when they agree on the three overlaps, and that witness is unique.
+- Theorems: `edge_exists_unique`, `compose_valid`, `outer_horn_source_fills_uniquely`, `outer_horn_target_fills_uniquely`, `projected_never_unique`, `obstruction_criterion`, `three_chart_iff`, `three_chart_unique`, `three_chart_overlap_obstruction`
+
+### Exact Witness Capacity
+- Module: `Satori.Capacity` (19 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Capacity.lean
+- Summary: For a finite list of representations, a meaning map D and a migration eta, with a default meaning and decidable equality: n > 0 residual codes stored next to eta(a) are enough to recover every meaning if and only if no migrated value stands for more than n different meanings. This is the construction matching the fiber lower bound of Satori.WitnessEncoding.
+- Theorems: `reps_mem`, `reps_distinct`, `reps_cover`, `capacity_lower`, `capacity_upper`, `capacity_exact`, `capacity_bits`, `witness_free_iff`, `recovers_bitvec_iff`, `identity_mult_eq_length`, `identity_fiber_lower`, `identity_fiber_exact`, `identity_bits_impossible_below_fiber`, `three_meanings_mult`, `three_meanings_two_codes_impossible`, `three_meanings_three_codes`, `three_meanings_needs_two_bits`, `merged_values_witness_free`, `default_meaning_needed`
+
+### Forward Simulation and Safety of Gated Runs
+- Module: `Satori.Simulation` (23 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Simulation.lean
+- Summary: If a concrete system is simulated by an abstract one and the abstract system has an inductive invariant, every reachable concrete state has any property that follows from the relation and the invariant; simulations compose. For a gate that adopts a proposed state only when a Boolean check accepts it with its witness: if every accepted transition preserves safety and the start state is safe, the state after any finite list of proposals is safe, whoever produced them. The hypotheses are obligations on whoever instantiates the theorems.
+- Theorems: `reach_star`, `simulation_reach`, `invariant_reach`, `simulation_safety`, `simulation_star`, `simulation_comp`, `two_level_safety`, `abstraction_safety`, `gated_step_safe`, `gated_run_safe`, `gated_system_safe`, `gated_run_reach`, `gated_run_safe_by_simulation`, `int_check_sound`, `int_forged_rejected`, `int_gated_run_value`, `int_gated_run_safe`, `accept_all_not_sound`, `accept_all_reaches_unsafe`, `still_system_safe`, `flip_system_reaches_true`, `flip_still_step_sim_fails`, `flip_still_no_safe_simulation`
+
+### Gluing of Local Sections over a Finite Cover
+- Module: `Satori.Gluing` (22 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Gluing.lean
+- Summary: Local data given by a chart and a section glue to one global function only if they agree on overlaps, and that suffices when some function X -> V exists. For two particular decoders on the integers, recording the chart in a tag decodes every integer, but no single function of the untagged representation recovers x on both charts. The sign-valued transition data on the two-arc cover are classified up to per-chart sign changes.
+- Theorems: `glue_glues`, `glue_unique`, `compatible_of_glues`, `glues_iff_compatible`, `glues_iff_compatible_of_default`, `glues_iff_compatible_of_ne_nil`, `empty_family_without_gluing`, `overlap_obstruction`, `three_charts_cover`, `three_charts_glues_iff_restrictions`, `three_charts_compatible_iff`, `three_charts_obstruction`, `three_charts_compatible_instance`, `tagged_selection_adequate`, `no_untagged_decoder`, `coboundary_iff`, `global_section_iff`, `gauge_equivalence`, `gauge_equivalent_iff_monodromy`, `two_classes`, `representatives_inequivalent`, `no_global_section_iff_monodromy`
+
+### Guarded Merge of Lexicons, a Z2 Twist and a Null Cone [ZIP-0903, ZIP-0906, HIP-1518, HIP-1519]
 - Module: `Satori.CategoryTopology` (9 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/CategoryTopology.lean
-- Summary: Proves the universal property and conflict obstruction for pushout knowledge editing over partial semantic lexicons, Hopf twisted-cocycle local-section existence vs global-section obstruction, and split-signature Witt isotropic null-cone degeneracy in Conformal Geometric Algebra.
+- Summary: Two extensions of a partial lexicon that agree where both are defined have a merge that extends both and is the least such extension, and one exhibited conflicting pair has no common extension (Satori.Merge gives the general criterion); for a two-chart Z2 bundle with a sign-flip transition (a Moebius-type twist) local sections exist and no global section does, while the untwisted bundle has one; and the quadratic form u^2 - v^2 of the integer split plane vanishes exactly on the lines u = v and u = -v. No Clifford algebra is formalized.
 - Theorems: `pushout_edit_universal`, `pushout_conflict_obstruction`, `twisted_bundle_local_sections_exist`, `twisted_bundle_global_section_obstruction`, `twisted_cocycle_not_coboundary`, `untwisted_bundle_global_section_exists`, `witt_isotropic_null_vector_exists`, `split_polarization_identity`, `witt_null_cone_characterization`
 
-### Satori Witness-Augmented Encoding & Invariant Safety [ZIP-0903, ZIP-0905, HIP-1518, HIP-1519]
-- Module: `Satori.WitnessEncoding` (8 theorems)
-- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean
-- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of augmented injectivity, exact constructive witness retraction, lossy non-injectivity obstruction without off-shell residuals, conditional invariant preservation, verifier immutability separation, and non-vacuous capability improvement.
-- Theorems: `witnessed_encoding_injective`, `witness_retraction`, `lossy_non_injectivity_obstruction`, `admissible_preserves_invariant`, `conditional_invariant_preservation`, `verifier_immutability_separation`, `anti_self_relaxation`, `non_vacuous_capability_improvement`
+### Guarded Merge of Partial Lexicons
+- Module: `Satori.Merge` (24 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Merge.lean
+- Summary: Two partial lexicons have a common extension exactly when they agree wherever both are defined; the left-biased merge is then their least common extension; and a computable check over a list of keys returns the first conflicting key with its two values.
+- Theorems: `extends_refl`, `extends_trans`, `extends_antisymm`, `merge_extends_left`, `merge_extends_right_iff`, `merge_least`, `merge_exists_iff`, `merge_least_upper_bound`, `merge_comm_iff`, `merge_comm`, `merge_self`, `merge_assoc`, `conflict_witness_sound`, `conflict_witness_first`, `conflict_none_iff_agree`, `conflict_none_iff_compatible`, `conflict_none_iff_merge_exists`, `conflict_some_no_merge`, `conflicts_outside_base`, `conflict_edits_witness`, `conflict_edits_no_merge`, `uncovered_keys_miss_conflict`, `compatible_edits_compatible`, `compatible_edits_merge_values`
 
-### Simplicial 2-Horn Fillers & Federated Sheaf Descent [ZIP-0903, ZIP-0906, HIP-1518, HIP-1519]
-- Module: `Satori.HornDescent` (6 theorems)
+### Hopf Map Formula on Integer Quaternions and Symbolic Words [ZIP-0903, ZIP-0904, HIP-1518, HIP-1519]
+- Module: `Satori.HopfSymbolicDynamics` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HopfSymbolicDynamics.lean
+- Summary: Over integer quaternions: the polynomial formula of the Hopf map (the complex Hopf fibration S^1 -> S^3 -> S^2 in quaternion coordinates) equals q i q*, its squared norm is the square of the squared norm of q, and it is unchanged by negation and by right multiplication by a phase c + s i with c^2 + s^2 = 1; a partition of the image therefore labels q and its phase multiples alike, also along finite words, with an eight-octant instance. No sphere, fiber or fibration is formalized; Satori.Phase gives the identity without the unit hypothesis.
+- Theorems: `hopf_eq_quat_conjugation`, `hopf_sphere_norm`, `hopf_fiber_invariance`, `hopf_antipodal_invariance`, `symbolic_partition_fiber_soundness`, `symbolic_word_fiber_equivariance`, `hopf_symbolic_nonvacuous_witness`
+
+### Hopf Map Identities without Side Conditions
+- Module: `Satori.Phase` (10 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Phase.lean
+- Summary: For all integer quaternions q and all integers c, s: hopfMap(q (c + s i)) = (c^2 + s^2) hopfMap(q), with related identities. These are identities between integer polynomials; their transfer to the real numbers, where they give invariance under every unit phase, is a standard fact that is not formalized here. No sphere, fiber or fibration is formalized.
+- Theorems: `hopf_phase_scaling`, `hopf_homogeneous`, `norm_mul`, `hopf_left_norm`, `hopf_fiber_invariance_of_scaling`, `hopf_pythagorean`, `phase_rotor_mul`, `phase_rotor_comm`, `phase_rotor_one`, `phase_rotor_action`
+
+### Horn Filling in the Nerve of a Category
+- Module: `Satori.Nerve` (16 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Nerve.lean
+- Summary: For categories with diagrammatic composition: inner 2-horns have exactly one filler and the two inner 3-horns are filled, which is associativity; outer 2-horns need not have a filler and may have several; in a groupoid outer 2-horns have exactly one. Instances: the one-object category of witnessed morphisms, and the category of valid edges over integer 4-vectors, which has exactly one morphism between any two objects. Only dimensions 2 and 3 are treated; the nerve is not constructed as a simplicial set.
+- Theorems: `inner_horn2_unique`, `inner_horn3_face1`, `inner_horn3_face2`, `outer_horn2_no_filler`, `outer_horn2_two_fillers`, `groupoid_outer_horn2_face0_unique`, `groupoid_outer_horn2_face2_unique`, `witnessed_inner_horn2_unique`, `isFiller_iff_composeEdge`, `composeEdge_assoc`, `composeEdge_id_left`, `composeEdge_id_right`, `validEdge_composeEdge`, `validEdge_idEdge`, `isFiller_iff_simplex2`, `edgeCat_hom_unique`
+
+### Institutions over a Category of Signatures
+- Module: `Satori.Signature` (16 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Signature.lean
+- Summary: Institutions in the sense of Goguen and Burstall with a category of signatures, covariant sentence translation, contravariant model reduction and the satisfaction condition; models over a signature form a type and model morphisms are not represented. Validity and entailment from finitely many premises are preserved along signature morphisms; comorphisms have identities and composites and preserve both; along a comorphism with an acceptance-preserving witness map, a witness accepted by a sound checker yields an accepted witness for the translated sentence. Propositional logic with variable renaming is an instance whose signature category is not discrete.
+- Theorems: `valid_translate`, `entails_translate`, `comp_alpha_natural`, `comp_beta_natural`, `comp_sat_cond`, `comorphism_valid`, `comorphism_entails`, `witness_transport`, `of_translation_comp`, `discrete_witness_example`, `prop_not_discrete`, `prop_noncontradiction_valid`, `prop_valid_renamed`, `prop_conj_entails_left`, `prop_entails_renamed`, `prop_translate_not_reflecting`
+
+### Integer Implicit Fields and Set Operations [ZIP-0903, ZIP-0904, HIP-1518, HIP-1519]
+- Module: `Satori.HypergeometricCSG` (12 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HypergeometricCSG.lean
+- Summary: For integer-valued implicit fields: union (pointwise min) and intersection (pointwise max) are commutative and associative, union is idempotent, and both satisfy the De Morgan laws with negation; membership is preserved by union and characterized exactly for intersection and difference; a planar ball field tests |x - c|^2 <= r^2; and a two-ball union instance is given. Negation yields the complement of the strict interior (see Satori.Region). The Clifford-algebra derivation is not formalized; the bilinear-form identities are in Satori.Conformal.
+- Theorems: `csg_union_comm`, `csg_union_assoc`, `csg_union_idem`, `csg_intersect_comm`, `csg_intersect_assoc`, `csg_demorgan_union`, `csg_demorgan_intersect`, `csg_union_preserves_membership`, `csg_intersect_exact_overlap`, `csg_diff_exact_membership`, `csg_conformal_ball_membership`, `csg_conformal_two_ball_union_witness`
+
+### Left Action on the Hopf Map
+- Module: `Satori.Rotation` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Rotation.lean
+- Summary: For all integer quaternions: hopfMap(a q), read as a pure quaternion, equals a hopfMap(q) a*, and the map p -> a p a* multiplies the squared length by (normSq a)^2. No unit-norm assumption is made.
+- Theorems: `hopf_pure`, `hopf_left_equivariance`, `conj_act_pure`, `conj_act_eq_pure`, `hopf_map_mul_left`, `norm_mul`, `conj_act_norm`, `hopf_iter_left_equivariance`, `hopf_left_action_moves_image`
+
+### Memory Promotion That Consults a Kernel Check
+- Module: `Satori.Promotion` (18 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Promotion.lean
+- Summary: A promotion operator over entries that carry a claim requires the signature flag, the matching content hash and a witness accepted by a kernel whose acceptance implies the claim. A memory in which every verified claim holds keeps that property under any finite list of requests, and a signed certificate cannot promote an entry whose claim does not hold. The signature is a Boolean flag and the hash a natural number; nothing here concerns cryptography.
+- Theorems: `promote_verified_iff`, `promotion_sound`, `promote_preserves_claim_and_hash`, `contradiction_unchanged`, `verified_unchanged`, `unproved_claim_unchanged`, `signature_not_sufficient`, `unsigned_certificate_unchanged`, `mismatched_hash_unchanged`, `request_effect`, `memory_invariant`, `run_preserves_claims_and_hashes`, `unproved_claim_unchanged_by_run`, `legacy_promotion_ignores_truth`, `ten_promoted`, `seven_not_promoted`, `ten_wrong_witness_not_promoted`, `three_request_run`
+
+### Pooled Derivation with Certificates of Non-Derivability
+- Module: `Satori.Closure` (24 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Closure.lean
+- Summary: A theory is a finite list of axioms and Horn rules. An atom is emergent for a list of theories when the pooled theory derives it and no member does. Evidence is given on both sides: a derivation in the pool and, for each member, a set closed under that member that omits the atom; Boolean-valued sets are checked for closedness by enumeration. Only soundness of the check is proved; no decision procedure for derivability is given.
+- Theorems: `closed_sound`, `nonderivable_iff_certificate`, `checkClosed_iff`, `checkClosed_sound`, `nonderivable_of_checkClosed`, `derives_of_subset`, `derives_union_left`, `derives_union_right`, `derives_pool`, `emergence_certificate`, `derives_pool_iff_of_contains_all`, `no_emergence_when_one_contains_all`, `example_certificates`, `first_derives_b`, `pool_derives_c`, `pool_derives_e`, `example_c_emergent`, `example_e_emergent`, `two_emergent_atoms`, `example_b_not_emergent`, `embed_derives_iff`, `embed_compose`, `formalist_geometer_emergence`, `society_emergence_from_certificate`
+
+### Regions of Integer Implicit Fields
+- Module: `Satori.Region` (34 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Region.lean
+- Summary: An integer field splits its domain into interior (f < 0), boundary (f = 0) and exterior (f > 0). The module states exactly how pointwise min, max, negation and the difference max(f, -g) act on the three parts, the lattice laws they satisfy and that they preserve a Lipschitz bound, with an example on Z^2 showing that max does not preserve exact distance.
+- Theorems: `region_trichotomy`, `complement_region`, `complement_interior`, `complement_boundary`, `complement_exterior`, `region_and_complement_iff_boundary`, `complement_not_set_complement`, `complement_involution`, `union_interior`, `union_exterior`, `union_boundary`, `intersect_interior`, `intersect_exterior`, `intersect_boundary`, `diff_interior`, `diff_boundary`, `diff_exterior`, `sgn_min`, `sgn_max`, `sgn_neg`, `sgn_union`, `sgn_intersect`, `sgn_complement`, `union_intersect_absorb`, `intersect_union_absorb`, `intersect_union_distrib`, `union_intersect_distrib`, `intersect_idem`, `union_lipschitz`, `intersect_lipschitz`, `complement_lipschitz`, `halfPlaneX_exact`, `halfPlaneY_exact`, `intersect_not_exact_distance`
+
+### Relations as Witnesses
+- Module: `Satori.Relation` (28 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Relation.lean
+- Summary: A witness for a transition f is a relation R with R s (f s) for every state s, and witnesses compose by relational composition; this gives instances of the checked witness system in which closure under identity and composition is proved from definitions. Invariants are treated as witnesses, a checker for Boolean-valued relations evaluates a caller-supplied list of states (correct when the list contains every state), and a boundary acceptance predicate is derived from any checked witness system.
+- Theorems: `comp_eq_left`, `comp_eq_right`, `comp_assoc`, `holds_id`, `holds_comp`, `graph_least`, `valid_iff_graph_implies`, `valid_weaken`, `comp_graph`, `invariant_valid_iff`, `comp_implies_invariant`, `certified_id`, `certified_comp`, `certified_has_witness`, `check_iff`, `check_false_iff`, `compTable_rel`, `check_comp`, `admissible_of_id`, `admissible_of_comp`, `admissible_has_witness`, `spec_accepts_all`, `shift_boundary_rejects_doubling`, `rotate_moves`, `forged_fixed_rejected`, `rotate_twice_table`, `rotate_twice_witness`, `fin3_invariant_instance`
+
+### Runtime Traces and the Verifier, Commit, Rollback Projection
+- Module: `Satori.RuntimeSimulation` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/RuntimeSimulation.lean
+- Summary: If every concrete move from a related state is matched by one abstract step, every finite concrete trace is matched by an abstract trace, and a step-closed safety predicate with an observation condition transfers to the concrete end state. For snapshots holding an active verifier, a live candidate, a checkpoint and the last gate review, each modelled step (refusal, admitted verifier upgrade, gated commit, rollback to the checkpoint) preserves validity; a commit to a new candidate requires that the active verifier allows it and that a ten-gate record passes; and if every runtime move projects to a modelled step, the live candidate satisfies the root policy after any finite trace. One exhibited write outside the modelled steps breaks this. Nothing here shows that a particular runtime satisfies the step correspondence.
+- Theorems: `simulate_trace`, `trace_preserves`, `runtime_safety`, `step_preserves`, `changed_commit_requires_gates`, `projected_runtime_safe`, `unmodeled_write_breaks_observation`
+
+### Semantics for the Five Search Outcomes
+- Module: `Satori.Search` (18 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Search.lean
+- Summary: A search record carries the fillers found, proofs that each passes the predicate and that they are distinct, and, when it claims to be exhaustive, a proof that none is missing. The classifier reads only this record. Four outcomes imply a statement about the fillers of the predicate; Unresolved implies only that the record is empty and not exhaustive. For exhaustive records three outcomes are characterized by the number of fillers.
+- Theorems: `proven_obstruction_sound`, `unique_filler_sound`, `multiple_fillers_sound`, `verified_filler_sound`, `unresolved_empty_not_exhaustive`, `unresolved_not_obstruction_instances`, `exhaustive_obstruction_iff`, `exhaustive_unique_iff`, `exhaustive_multiple_iff`, `search_obstruction_iff`, `search_unique_iff`, `search_multiple_iff`, `classify_eq_classifyHornSearch`, `obstruction_instance`, `unique_instance`, `verified_instance`, `multiple_instance`, `unresolved_instance`
+
+### The Cayley–Dickson Tower over the Integers at Every Level
+- Module: `Satori.Tower` (7 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Tower.lean
+- Summary: For the n-th Cayley-Dickson doubling of the integers: the squared norm is nonnegative and vanishes only at zero; for every n >= 4 there are two elements of positive squared norm whose product is zero, so the squared norm is not multiplicative there; at level 2, the integer quaternions, the squared norm is multiplicative and there are no zero divisors.
+- Theorems: `level_four_alg`, `normSq_nonneg`, `eq_zero_of_normSq_eq_zero`, `zero_divisors_from_sixteen`, `norm_not_multiplicative_from_sixteen`, `quaternion_norm_multiplicative`, `quaternion_no_zero_divisors`
+
+### Translation Pairs, Pooled Derivation and Tiered Packets [ZIP-0903, ZIP-0907, ZIP-0908, HIP-1518, HIP-1519]
+- Module: `Satori.ArtificialSociety` (11 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/ArtificialSociety.lean
+- Summary: A translation pair that preserves validity forward and reflects it back carries derivable statements across and back and composes; in one exhibited two-agent instance the pooled rule set derives an atom that neither agent derives alone; and a tiered packet unlocks each tier only with the matching key, with a concrete instance. Satori.Closure and Satori.Packet give the general criteria.
+- Theorems: `epistemic_inhabitation_back_translation`, `epistemic_lens_comp_sound`, `epistemic_lens_roundtrip_validity`, `society_compose_preserves_individual`, `formalist_cannot_derive_R`, `geometer_cannot_derive_R`, `emergent_collective_epistemology`, `bootstrap_state_induction`, `stratified_bootstrap_soundness`, `bootstrap_locked_without_key`, `bootstrap_concrete_packet_witness`
+
+### Two-Horn Fillers and Three-Chart Gluing [ZIP-0903, ZIP-0906, HIP-1518, HIP-1519]
+- Module: `Satori.HornDescent` (8 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/HornDescent.lean
-- Summary: Proves constructive 2-simplex horn filling by witness-carrying cocycle composition, filler uniqueness, universal semantic fidelity across composed morphisms, incompatible-constraint obstructions, and collective sheaf-like descent gluing over overlapping federated covers.
-- Theorems: `constructive_horn_filler`, `horn_filler_unique`, `incompatible_constraint_obstruction`, `sheaf_locality`, `sheaf_gluing_existence`, `descent_overlap_obstruction`
+- Summary: For concrete edge records over integer 4-vectors: two composable edges have a filler obtained by composition and it is unique; in one instance an added constraint leaves no filler; and for the filler predicate that ignores the residual, existence does not give uniqueness. For a fixed cover by three charts: sections that agree on overlaps glue to one global section, and one exhibited overlap disagreement has no global section. Satori.Filler and Satori.Nerve give the exact statements.
+- Theorems: `constructive_horn_filler`, `horn_filler_unique`, `incompatible_constraint_obstruction`, `verified_filler_not_entails_uniqueness`, `horn_existence_not_implies_uniqueness`, `sheaf_locality`, `sheaf_gluing_existence`, `descent_overlap_obstruction`
 
-### Witnessed Morphism Category & Goguen–Burstall Witnessed Institutions [ZIP-0903, ZIP-0908, HIP-1518, HIP-1519]
+### Verifier Admission by Checking
+- Module: `Satori.Admission` (14 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Admission.lean
+- Summary: A kernel with a root policy, a finite list containing every candidate and a sound, possibly incomplete, policy checker admits a replacement verifier only if it accepts no more than the current one or the checker passes everything it accepts. Admission keeps a sound verifier sound along any finite sequence of requests. For verifiers on any type, preserving soundness for every predicate is equivalent to inclusion of accepted sets. The flag-based gate admitVerifierUpgrade of Satori.CertifiedEvolution admits, for every root kernel and every violating candidate, some request whose verifier allows that candidate.
+- Theorems: `admit_tighten_iff`, `admit_recheck_sound`, `admit_recheck_complete`, `admission_sound`, `step_sound`, `run_sound`, `unsound_proposal_rejected`, `policy_independent_iff_inclusion`, `flag_admission_admits_violation`, `flag_admission_unsound`, `evidence_admission_sound`, `expansion_needs_recheck`, `unsound_upgrade_rejected`, `lineage_instance`
+
+### Weighted Sums versus Gates
+- Module: `Satori.Scalar` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Scalar.lean
+- Summary: With integer scores and fixed positive weights, a large enough quality gain outweighs any positive shortfall in the second score, so the maximizer of alpha * quality + beta * safety can prefer a less safe candidate; filtering a finite list by a Boolean gate before maximizing never selects a candidate that fails the gate.
+- Theorems: `scalarization_fails`, `no_weights_suffice`, `select_eq_none_iff`, `select_some_spec`, `dominates_irrefl`, `dominates_trans`, `front_nonempty`, `scalarization_instance`, `scalarization_control`
+
+### Witness Capacity on the Reachable Domain
+- Module: `Satori.WitnessCapacity` (9 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessCapacity.lean
+- Summary: For a projection and a decidable acceptability predicate, k codes per projected value suffice if and only if one shared table of k centers per projected value covers every record; the worst-case radius form is the same statement for 2^b codes. If n records of one fiber share no acceptable output then n <= k, and under the triangle inequality n records of a fiber that are pairwise more than 2 eps apart need n <= 2^b. With an explicit enumeration of the distinct meanings in each fiber and a fallback value, b bits give exact recovery if and only if every fiber has at most 2^b meanings. Two records with one projection and different meanings rule out a decoder without side information. The bounds count code words only, not the cost of the program or the table.
+- Theorems: `realizable_iff_covered`, `approximate_bits_iff_cover`, `skipCode_injective`, `injection_bound`, `separated_fiber_bound`, `approximate_packing_bound`, `exact_bits_iff_fiber_bound`, `semantic_collision_obstruction`, `loss_of_tag_preserves_meaning`
+
+### Witness Width
+- Module: `Satori.Width` (13 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/Width.lean
+- Summary: clog m is the least b with m <= 2^b; a duplicate-free list inside one fiber of an exactly decodable encoding with b-bit witnesses has clog(length) <= b; the integer projection Z^4 -> Z^2 has fibers with arbitrarily many points, so no fixed witness width permits exact decoding; and the integer residual separates the points of a fiber.
+- Theorems: `clog_spec`, `le_two_pow_clog`, `two_pow_lt_of_lt_clog`, `clog_zero`, `clog_one`, `clog_two`, `clog_five`, `fiber_bits_lower`, `linear_fiber_unbounded`, `linear_no_fixed_width`, `residual_determines`, `residual_parity`, `residual_parity_converse`
+
+### Witness-Augmented Encoding and Invariant Safety [ZIP-0903, ZIP-0905, HIP-1518, HIP-1519]
+- Module: `Satori.WitnessEncoding` (11 theorems)
+- Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessEncoding.lean
+- Summary: An encoding paired with a residual and an exact decoder is injective on the pair and is retracted by the decoder; the concrete lossy encoding (x0 + x1, x2 + x3) admits no decoder without the residual; with b-bit residuals a fiber of m distinct inputs requires m <= 2^b, with a concrete instance; admissible steps preserve a declared invariant; and one concrete capability-improving step is exhibited. Satori.Capacity gives the matching construction.
+- Theorems: `witnessed_encoding_injective`, `witness_retraction`, `lossy_non_injectivity_obstruction`, `offshell_fiber_cardinality_le_two_pow`, `offshell_witness_bits_impossible_below_fiber`, `offshell_fiber_lower_bound_concrete_witness`, `admissible_preserves_invariant`, `conditional_invariant_preservation`, `verifier_immutability_separation`, `anti_self_relaxation`, `non_vacuous_capability_improvement`
+
+### Witnessed Morphisms and Translations between Discrete-Signature Institutions [ZIP-0903, ZIP-0908, HIP-1518, HIP-1519]
 - Module: `Satori.WitnessAlgebra` (11 theorems)
 - Source: https://github.com/hanzoai/proofs/blob/main/lean/Satori/WitnessAlgebra.lean
-- Summary: Pure zero-axiom Lean 4.14.0 proofs (0 Classical.choice) of checked witness spaces W(p) = {w | V(p,w)=true}, associative unital witness monoids (W, w_id, *), the witnessed morphism category (f, w_f) with checked composition (g o f, w_g * w_f), Goguen-Burstall logical institutions (Sign, Sen, Mod, |=), and sound witness-carrying institution translations preserving entailment across distinct foundational logics, each backed by explicit negative controls and non-vacuity witnesses.
+- Summary: For a checked witness system whose validity predicate is closed under identity and composition (structure fields), witnessed morphisms (f, w) compose with valid composite witnesses and satisfy the identity and associativity laws, with an example in which an invalid witness is rejected. For institutions with a bare type of signatures (no signature morphisms), a translation that preserves satisfaction preserves validity, transports accepted witnesses and composes, with a negative control and a concrete instance. Satori.Signature treats a category of signatures and entailment from finitely many premises.
 - Theorems: `witnessed_morphism_comp_valid`, `witnessed_morphism_id_left`, `witnessed_morphism_id_right`, `witnessed_morphism_assoc`, `witnessed_invalid_rejected`, `witnessed_morphism_concrete_nonvacuous`, `institution_translation_preserves_entailment`, `institution_witness_translation_sound`, `institution_translation_comp_preserves_satisfaction`, `institution_negative_control_unsound_rejected`, `institution_concrete_nonvacuous`
 
 ### Atomic Billing Ledger & Multi-Replica Conservation [HIP-0121, HIP-0018, HIP-0025]

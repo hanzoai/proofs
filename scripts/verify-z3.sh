@@ -30,12 +30,15 @@ FILES=(
   "satori/geometry/conformal/hypergeometric_csg_sdf.smt2"
   "satori/intelligence/evolution/epistemic_inhabitation_and_society.smt2"
   "satori/safety/transitions/certified_evolution_and_refinement.smt2"
+  "satori/safety/admission/admission_soundness.smt2"
+  "satori/safety/admission/admission_controls.smt2"
+  "satori/safety/transitions/gate_record.smt2"
 )
 
 # Independent counts prevent deleting both a label and its solver query.
 # Keep aligned with FILES, including the original per-file numbering.
-EXPECTED_COUNTS=(4 4 4 4 3 4 6 5 6 12)
-EXPECTED_TOTAL=52
+EXPECTED_COUNTS=(4 4 4 4 3 4 6 5 6 12 3 3 25)
+EXPECTED_TOTAL=83
 manifest_total="$(awk '/^  z3_obligations_verified:/ {print $2; exit}' "$ROOT_DIR/manifest/away_theorems.yaml")"
 if [[ "$manifest_total" != "$EXPECTED_TOTAL" ]]; then
   echo "FAIL: obligation count in manifest differs from SMT inventory" >&2

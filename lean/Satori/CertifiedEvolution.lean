@@ -373,6 +373,14 @@ structure VerifierUpgradeRequest {Cand : Type u} (K0 : RootKernel Cand)
   signedKernelId : Nat
   evidence : Option (UpgradeEvidence K0 active proposed)
 
+/-- Fail-closed `K0` admission gate for verifier upgrades: requires the
+    authorization flag, the matching `kernelId`, an unmodified root policy
+    identifier, and evidence. The evidence is a proof object (`UpgradeEvidence`)
+    that the proposed verifier is sound for the root policy or tightens the
+    active one, so an admitted proposal is sound
+    (`admission_implies_root_soundness`). Authorization and the kernel
+    identifier remain request-supplied inputs. An executable check over a
+    finite candidate list is in `Satori.Admission`. -/
 def admitVerifierUpgrade {Cand : Type u} (K0 : RootKernel Cand)
     {active : Verifier Cand} (req : VerifierUpgradeRequest K0 active) : Verdict :=
   if req.k0Authorized &&
@@ -707,7 +715,10 @@ def validCertificateFor (mem : WitnessedMemory) (cert : PromotionCertificate) : 
 /-- Explicit promotion operator for `WitnessedMemory`:
     - `Contradiction` entries can never be promoted.
     - Promotion requires `some cert` satisfying `validCertificateFor mem cert`.
-    - Otherwise the entry remains unchanged (fail-closed). -/
+    - Otherwise the entry remains unchanged (fail-closed).
+
+    It checks a signature flag and field equality only (see
+    `Satori.Promotion`). -/
 def promoteMemory (mem : WitnessedMemory) (certOpt : Option PromotionCertificate) :
     WitnessedMemory :=
   match mem.status, certOpt with

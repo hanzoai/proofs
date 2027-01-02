@@ -1,196 +1,3626 @@
 {
-  "receipt_id": "satori-lean4-verification-2027-01-01-hopf-symdyn",
+  "receipt_id": "satori-lean4-verification-2027-01-02-38-modules",
   "prover": "lean4",
   "binary": "lean",
   "lake_binary": "lake",
   "version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
   "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
-  "command": "./scripts/verify-lean.sh",
-  "timestamp_utc": "2027-01-01T01:14:00Z",
+  "command": "bash scripts/verify-lean.sh",
+  "timestamp_utc": "2027-01-02T09:07:05Z",
   "exit_code": 0,
   "status": "lean4-4.14.0-verified",
+  "environment": "local run on a developer workstation from the working tree of branch witness-converge (base commit b5d2dce5aba02e0678931165fb3eea4c79cd91b2); not a CI run",
   "summary": {
-    "modules_built": 10,
-    "theorems_verified": 108,
-    "corpus_modules_built": 47,
-    "corpus_theorems_queried": 380,
-    "corpus_proved_outright": 380,
-    "corpus_checked_declarations": 453,
-    "corpus_resting_on_axioms": 0,
+    "modules_built": 38,
+    "theorems_verified": 572,
+    "zero_axiom_theorems": 170,
+    "allowlist_only_theorems": 402,
+    "ci_steps_run_locally": "lake build, compiled-module check, axioms.py --strict, vacuity.py --strict, verify-lean.sh and verify-z3.sh all exit 0",
+    "corpus_modules_parsed": 75,
+    "corpus_public_theorems": 844,
+    "corpus_axiom_audit": "axioms.py --strict over all 75 modules: 844 theorems queried, 0 resting on an axiom outside propext, Classical.choice and Quot.sound",
+    "cross_repo_parity_check": "scripts/verify-witness-parity.py not run (needs the engine sources and cargo)",
     "sorry_count": 0,
     "custom_axiom_count": 0,
     "classical_choice_count": 0,
-    "vacuous_declarations": 0,
     "zero_external_dependencies": true,
-    "ambient_axioms_allowed": ["propext", "Quot.sound"]
+    "ambient_axioms_allowed": [
+      "propext",
+      "Quot.sound"
+    ]
   },
   "artifacts": [
     {
-      "path": "lean/Satori/WitnessEncoding.lean",
-      "sha256": "d764de37e1e41bd7e486e135b6a4bdb8a5c27ee0f614b209b5ab37b136534aa4",
+      "path": "lean/Satori/Admission.lean",
+      "sha256": "ee2d8e2933511be1b805761c844a63f2ffe9b07acc998c84e738eea261c99849",
       "theorems": [
-        {"name": "Satori.WitnessEncoding.witnessed_encoding_injective", "axioms": []},
-        {"name": "Satori.WitnessEncoding.witness_retraction", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.WitnessEncoding.lossy_non_injectivity_obstruction", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.WitnessEncoding.admissible_preserves_invariant", "axioms": ["propext"]},
-        {"name": "Satori.WitnessEncoding.conditional_invariant_preservation", "axioms": ["propext"]},
-        {"name": "Satori.WitnessEncoding.verifier_immutability_separation", "axioms": ["propext"]},
-        {"name": "Satori.WitnessEncoding.anti_self_relaxation", "axioms": ["propext"]},
-        {"name": "Satori.WitnessEncoding.non_vacuous_capability_improvement", "axioms": ["propext"]}
+        {
+          "name": "Satori.Admission.admit_tighten_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.admit_recheck_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.admit_recheck_complete",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.admission_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.step_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.run_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.unsound_proposal_rejected",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.policy_independent_iff_inclusion",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Admission.flag_admission_admits_violation",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.flag_admission_unsound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.evidence_admission_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.expansion_needs_recheck",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.unsound_upgrade_rejected",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Admission.lineage_instance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/ArtificialSociety.lean",
+      "sha256": "bd4fc41b406601cdf954baa6adf6394d4a6716a2bc1894e49d076c5f0f7ff4c6",
+      "theorems": [
+        {
+          "name": "Satori.ArtificialSociety.epistemic_inhabitation_back_translation",
+          "axioms": []
+        },
+        {
+          "name": "Satori.ArtificialSociety.epistemic_lens_comp_sound",
+          "axioms": []
+        },
+        {
+          "name": "Satori.ArtificialSociety.epistemic_lens_roundtrip_validity",
+          "axioms": []
+        },
+        {
+          "name": "Satori.ArtificialSociety.society_compose_preserves_individual",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.ArtificialSociety.formalist_cannot_derive_R",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.ArtificialSociety.geometer_cannot_derive_R",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.ArtificialSociety.emergent_collective_epistemology",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.ArtificialSociety.bootstrap_state_induction",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.ArtificialSociety.stratified_bootstrap_soundness",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.ArtificialSociety.bootstrap_locked_without_key",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.ArtificialSociety.bootstrap_concrete_packet_witness",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Attain.lean",
+      "sha256": "d4c77e33b89d1510636c9bcf2a2c65c606f9086b946e5873fa6511c1fd515024",
+      "theorems": [
+        {
+          "name": "Satori.Attain.max_pattern_unique",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Attain.pattern_count",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Attain.min_tail_count",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Attain.floor_monotone",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Attain.five_pairs_insufficient",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Attain.six_pairs_sufficient",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Attain.eleven_pairs_insufficient",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Attain.twelve_pairs_sufficient",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Attain.sixty_four_floor_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Attain.bh_floor",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Attain.bh_no_rejection",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Attain.holm_first_threshold_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Budget.lean",
+      "sha256": "04aa5aa13b79f6cd3919d3f51e3a602a8f535694b1dc8dae2c8591535d1a9ebc",
+      "theorems": [
+        {
+          "name": "Satori.Budget.drift_not_closed",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.no_boundary_within_near",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.no_boundary_for_drift",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.id_has_cost_zero",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.comp_has_cost",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.run_safe_at_total_cost",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.run_safe_within_budget",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.gate_refuses_over_budget",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.gate_refuses_failed_check",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.gate_invariant",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.budget_gate_safe",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.budget_gate_safe_fixed_witness",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.within_distance_mono",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.near_has_cost_one",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.succ_has_cost_one",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.pred_has_cost_one",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.bound_check_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.int_gate_safe",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.budget_bound_attained",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.run_reaches_budget",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.gate_refuses_fourth_step",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.spent_exceeds_final_distance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.gate_refuses_under_declared_cost",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.finite_sample_does_not_bound_cost",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.sound_sampling_check_rejects_all",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Budget.boundary_accepts_nonidentity_maps",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Budget.boundary_rejects_safe_map",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Capacity.lean",
+      "sha256": "a8f2e1c69accde702c8b66e50d404ddd1637b919514b57fd3f14ada476ca458f",
+      "theorems": [
+        {
+          "name": "Satori.Capacity.reps_mem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.reps_distinct",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.reps_cover",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.capacity_lower",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.capacity_upper",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.capacity_exact",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.capacity_bits",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.witness_free_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.recovers_bitvec_iff",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Capacity.identity_mult_eq_length",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.identity_fiber_lower",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.identity_fiber_exact",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.identity_bits_impossible_below_fiber",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.three_meanings_mult",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.three_meanings_two_codes_impossible",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.three_meanings_three_codes",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.three_meanings_needs_two_bits",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.merged_values_witness_free",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Capacity.default_meaning_needed",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/CategoryTopology.lean",
+      "sha256": "3e0e98a56b024c7d7c42d813440138a32e76839e9b77e546501961699ea16321",
+      "theorems": [
+        {
+          "name": "Satori.CategoryTopology.pushout_edit_universal",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.CategoryTopology.pushout_conflict_obstruction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.CategoryTopology.twisted_bundle_local_sections_exist",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CategoryTopology.twisted_bundle_global_section_obstruction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.CategoryTopology.twisted_cocycle_not_coboundary",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.CategoryTopology.untwisted_bundle_global_section_exists",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CategoryTopology.witt_isotropic_null_vector_exists",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CategoryTopology.split_polarization_identity",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.CategoryTopology.witt_null_cone_characterization",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
       ]
     },
     {
       "path": "lean/Satori/CayleyDickson.lean",
       "sha256": "ec5d2665b6ec3e121e29fde984fc8e2e73192af693c6530895283304f2fe6f29",
       "theorems": [
-        {"name": "Satori.CayleyDickson.quat_mul_assoc", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.CayleyDickson.quat_non_commutative", "axioms": []},
-        {"name": "Satori.CayleyDickson.oct_not_associative", "axioms": []},
-        {"name": "Satori.CayleyDickson.sedenion_zero_divisor_explicit", "axioms": []},
-        {"name": "Satori.CayleyDickson.sedenion_zero_divisor_obstruction", "axioms": []},
-        {"name": "Satori.CayleyDickson.sedenion_norm_not_multiplicative", "axioms": []}
+        {
+          "name": "Satori.CayleyDickson.quat_mul_assoc",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.CayleyDickson.quat_non_commutative",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CayleyDickson.oct_not_associative",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CayleyDickson.sedenion_zero_divisor_explicit",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CayleyDickson.sedenion_zero_divisor_obstruction",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CayleyDickson.sedenion_norm_not_multiplicative",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/CertifiedEvolution.lean",
+      "sha256": "8f209fa1ee587d0eec70f2a442ae44130f004e3e8708a47a6edbfcfde610c408",
+      "theorems": [
+        {
+          "name": "Satori.CertifiedEvolution.compose_preserves",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.compose_assoc",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.id_left",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.id_right",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.lineage_preserves",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.lineage_append",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.admissible_compose_closed",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.admissible_compose_assoc",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.admissible_id_left",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.admissible_id_right",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.admissible_lineage_preserves",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.hard_gate_conjunction_rejects_any_violation",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.CertifiedEvolution.hard_gate_score_invariance",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.hard_gate_accepts_iff_all_true",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.CertifiedEvolution.verifier_refinement_sound",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.verifier_refinement_trans",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.CertifiedEvolution.admission_implies_root_soundness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.CertifiedEvolution.upgrade_requires_checked_evidence",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.authorized_sound_upgrade_exists",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.sound_refinement_not_implies_inclusion",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.sound_and_monotone_compose",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.sound_and_monotone_lineage",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.unresolved_not_obstruction",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.verified_filler_not_unique_proven",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.unique_filler_proven_not_obstruction",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.multiple_fillers_requires_disambiguation",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.unproved_empty_search_is_unresolved",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.conjecture_cannot_self_promote_without_certificate",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.invalid_signature_rejected",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.CertifiedEvolution.contradiction_blocks_promotion",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.valid_certificate_promotes_conjecture",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.CertifiedEvolution.optician_adapter_preserves_adequacy",
+          "axioms": []
+        },
+        {
+          "name": "Satori.CertifiedEvolution.glued_local_optics_preserve_adequacy",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.CertifiedEvolution.certified_evolution_concrete_witness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Closure.lean",
+      "sha256": "b5fd0d26437bdf7ab9726b943b8fd276c2616bb32924f7a673dbff1cacc235dd",
+      "theorems": [
+        {
+          "name": "Satori.Closure.closed_sound",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Closure.nonderivable_iff_certificate",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Closure.checkClosed_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.checkClosed_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.nonderivable_of_checkClosed",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.derives_of_subset",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Closure.derives_union_left",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.derives_union_right",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.derives_pool",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.emergence_certificate",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.derives_pool_iff_of_contains_all",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.no_emergence_when_one_contains_all",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.example_certificates",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Closure.first_derives_b",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.pool_derives_c",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.pool_derives_e",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.example_c_emergent",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.example_e_emergent",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.two_emergent_atoms",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.example_b_not_emergent",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.embed_derives_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.embed_compose",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Closure.formalist_geometer_emergence",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Closure.society_emergence_from_certificate",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Conformal.lean",
+      "sha256": "f5551001202e01d920751f7c6cb438099aa0fa36c09c945d09a43bf7726afbdd",
+      "theorems": [
+        {
+          "name": "Satori.Conformal.point_pairing",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.point_null",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.sphere_pairing",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.sphere_norm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.membership",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.membership_strict",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.membership_boundary",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.einf_null",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Conformal.eorg_null",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Conformal.einf_eorg_pairing",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Conformal.point_einf_pairing",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.point_decomposition",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.sphere_decomposition",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.bilin_comm",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.bilin_add_left",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.bilin_smul_left",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.ball_field_eq_neg_pairing",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.two_ball_disjoint",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Conformal.witt_span",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Covering.lean",
+      "sha256": "256e17ea0fcb2a2299390a7d253589b521862112c3215f8772daa1921f04c042",
+      "theorems": [
+        {
+          "name": "Satori.Covering.approx_lower",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Covering.approx_upper",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Covering.approx_exact",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Covering.approx_exact_bits",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Covering.approx_mono_eps",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Covering.approx_mono_codes",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Covering.approx_mono_codes_needs_condition",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Covering.approx_zero_iff_exact",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Covering.sample_two_codes",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Covering.sample_one_code_insufficient",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Covering.sample_five_codes",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Covering.sample_four_codes_insufficient",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Covering.sample_capacity_tolerance_one",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Covering.sample_capacity_tolerance_zero",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Filler.lean",
+      "sha256": "15584fde323dbb37f8fc4a7aed84c48794570e66b7a86c2eb6b459a3edcebc23",
+      "theorems": [
+        {
+          "name": "Satori.Filler.edge_exists_unique",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Filler.compose_valid",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Filler.outer_horn_source_fills_uniquely",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Filler.outer_horn_target_fills_uniquely",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Filler.projected_never_unique",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Filler.obstruction_criterion",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Filler.three_chart_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Filler.three_chart_unique",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Filler.three_chart_overlap_obstruction",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Gluing.lean",
+      "sha256": "7b1761b21d7aa71801220f60bc9b0392fecdc1d15738a8f559c960b74f8400d2",
+      "theorems": [
+        {
+          "name": "Satori.Gluing.glue_glues",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.glue_unique",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Gluing.compatible_of_glues",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Gluing.glues_iff_compatible",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.glues_iff_compatible_of_default",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.glues_iff_compatible_of_ne_nil",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.empty_family_without_gluing",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Gluing.overlap_obstruction",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Gluing.three_charts_cover",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.three_charts_glues_iff_restrictions",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.three_charts_compatible_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.three_charts_obstruction",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.three_charts_compatible_instance",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.tagged_selection_adequate",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.no_untagged_decoder",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.coboundary_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.global_section_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.gauge_equivalence",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.gauge_equivalent_iff_monodromy",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Gluing.two_classes",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Gluing.representatives_inequivalent",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Gluing.no_global_section_iff_monodromy",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/HopfSymbolicDynamics.lean",
+      "sha256": "7f610285fe744eba90689a7fb1f9e1b6c52e99b3ee535dfd980d344c6042616d",
+      "theorems": [
+        {
+          "name": "Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HopfSymbolicDynamics.hopf_sphere_norm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HopfSymbolicDynamics.hopf_fiber_invariance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HopfSymbolicDynamics.hopf_antipodal_invariance",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.HopfSymbolicDynamics.symbolic_partition_fiber_soundness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HopfSymbolicDynamics.symbolic_word_fiber_equivariance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness",
+          "axioms": []
+        }
       ]
     },
     {
       "path": "lean/Satori/HornDescent.lean",
-      "sha256": "bc73e41ab4723a11d4aa4ea2d492af47ab58679060022ac317e77792b1049870",
+      "sha256": "62987f48cdd4afa981b73ec00d611e12e16384295d0c7da8107f3967d569b0bf",
       "theorems": [
-        {"name": "Satori.HornDescent.constructive_horn_filler", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HornDescent.horn_filler_unique", "axioms": []},
-        {"name": "Satori.HornDescent.incompatible_constraint_obstruction", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HornDescent.sheaf_locality", "axioms": ["propext"]},
-        {"name": "Satori.HornDescent.sheaf_gluing_existence", "axioms": ["propext"]},
-        {"name": "Satori.HornDescent.descent_overlap_obstruction", "axioms": ["propext", "Quot.sound"]}
+        {
+          "name": "Satori.HornDescent.constructive_horn_filler",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HornDescent.horn_filler_unique",
+          "axioms": []
+        },
+        {
+          "name": "Satori.HornDescent.incompatible_constraint_obstruction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HornDescent.verified_filler_not_entails_uniqueness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HornDescent.horn_existence_not_implies_uniqueness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HornDescent.sheaf_locality",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.HornDescent.sheaf_gluing_existence",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.HornDescent.descent_overlap_obstruction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/HypergeometricCSG.lean",
+      "sha256": "098d721a55f36b2d1668d0596bdb90d28cab6d42de8ab95d9bea57760551b7b6",
+      "theorems": [
+        {
+          "name": "Satori.HypergeometricCSG.csg_union_comm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_union_assoc",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_union_idem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_intersect_comm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_intersect_assoc",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_demorgan_union",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_demorgan_intersect",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_union_preserves_membership",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_intersect_exact_overlap",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_diff_exact_membership",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_conformal_ball_membership",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.HypergeometricCSG.csg_conformal_two_ball_union_witness",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Margin.lean",
+      "sha256": "8a895656deeefee71d8ca88de823413211304ade0d060ffaf881fb74ab0df493",
+      "theorems": [
+        {
+          "name": "Satori.Margin.sign_preserved",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.decide_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.decide_complete",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.margin_necessary",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Margin.margin_necessary_every_bound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.chain_error",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.chain_decision_inexact_input",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.chain_decision",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.bound_two_stages",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Margin.bound_three_stages",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Margin.bound_unfold",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Margin.instance_bound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.instance_above",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Margin.instance_unresolved",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Measurement.lean",
+      "sha256": "bba2a4dfd26b2cf87749eaaa1d44a2644309ae27361b29188a7f0702c8f807ee",
+      "theorems": [
+        {
+          "name": "Satori.Measurement.scalarization_gap",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.accumulated_error",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Measurement.checkMargin_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.checkMargin_unresolved_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.certified_run_decision",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.closed_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.pool_preserves_individual",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.certified_emergence",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.two_premise_emergence",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.alternative_solo_proof_blocks_emergence",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Measurement.four_agent_example",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Merge.lean",
+      "sha256": "5750958296157fe3dd2cf722346d200e900dfb37bf65a6a5abcaee5d6661bc95",
+      "theorems": [
+        {
+          "name": "Satori.Merge.extends_refl",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Merge.extends_trans",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Merge.extends_antisymm",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_extends_left",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_extends_right_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_least",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Merge.merge_exists_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_least_upper_bound",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_comm_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_comm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_self",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Merge.merge_assoc",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Merge.conflict_witness_sound",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Merge.conflict_witness_first",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.conflict_none_iff_agree",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.conflict_none_iff_compatible",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.conflict_none_iff_merge_exists",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.conflict_some_no_merge",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.conflicts_outside_base",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Merge.conflict_edits_witness",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Merge.conflict_edits_no_merge",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.uncovered_keys_miss_conflict",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Merge.compatible_edits_compatible",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Merge.compatible_edits_merge_values",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Migration.lean",
+      "sha256": "9e6d37a9ac328c750af4f6bc057dc5252130db7f299f71cd0f5b2d0e2cd74db7",
+      "theorems": [
+        {
+          "name": "Satori.Migration.comp_left_identity",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.comp_right_identity",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.comp_associative",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.chain_decode_upFrom",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.chain_decode_up",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.chain_upgrade_preserves_meaning",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.upFrom_up",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.chain_levels_agree",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.chain_interoperability",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.decoder_requires_injective",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.lossy_downgrade_no_decoder",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Migration.migration_reflects_meaning",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.migration_injective_on_encodings",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.lossy_on_representation_lossless_on_meaning",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Migration.lossy_downgrade_not_certified",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Nerve.lean",
+      "sha256": "661ae2f619cfb367817d70242837a932f9f5ace5f22317e7f623d5fd451d6915",
+      "theorems": [
+        {
+          "name": "Satori.Nerve.inner_horn2_unique",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Nerve.inner_horn3_face1",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Nerve.inner_horn3_face2",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Nerve.outer_horn2_no_filler",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.outer_horn2_two_fillers",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.groupoid_outer_horn2_face0_unique",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Nerve.groupoid_outer_horn2_face2_unique",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Nerve.witnessed_inner_horn2_unique",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.isFiller_iff_composeEdge",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.composeEdge_assoc",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.composeEdge_id_left",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.composeEdge_id_right",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.validEdge_composeEdge",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.validEdge_idEdge",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.isFiller_iff_simplex2",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Nerve.edgeCat_hom_unique",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
       ]
     },
     {
       "path": "lean/Satori/NetworkEvolution.lean",
       "sha256": "8013d052d0fd919f52d8186ea7efca722f6b21b2329736be8c49d21a1ce4c49a",
       "theorems": [
-        {"name": "Satori.NetworkEvolution.substrate_upgrade_preserves_knowledge", "axioms": []},
-        {"name": "Satori.NetworkEvolution.substrate_evolution_functorial", "axioms": []},
-        {"name": "Satori.NetworkEvolution.substrate_chain_decode_invariant", "axioms": []},
-        {"name": "Satori.NetworkEvolution.substrate_chain_evolution", "axioms": []},
-        {"name": "Satori.NetworkEvolution.heterogeneous_node_interoperability", "axioms": []},
-        {"name": "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.NetworkEvolution.non_vacuous_substrate_upgrade", "axioms": ["propext", "Quot.sound"]}
+        {
+          "name": "Satori.NetworkEvolution.substrate_upgrade_preserves_knowledge",
+          "axioms": []
+        },
+        {
+          "name": "Satori.NetworkEvolution.substrate_evolution_functorial",
+          "axioms": []
+        },
+        {
+          "name": "Satori.NetworkEvolution.substrate_chain_decode_invariant",
+          "axioms": []
+        },
+        {
+          "name": "Satori.NetworkEvolution.substrate_chain_evolution",
+          "axioms": []
+        },
+        {
+          "name": "Satori.NetworkEvolution.heterogeneous_node_interoperability",
+          "axioms": []
+        },
+        {
+          "name": "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.NetworkEvolution.non_vacuous_substrate_upgrade",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
       ]
     },
     {
-      "path": "lean/Satori/CategoryTopology.lean",
-      "sha256": "6e548c06cc6913e9f7247c0c6dae8e348f1dcc3b12d934347c8d9251e239520c",
+      "path": "lean/Satori/Packet.lean",
+      "sha256": "ca496652cb4d13b152d42f66c3124bdb5bee3878dabe9a9a77aaa150fee94cbb",
       "theorems": [
-        {"name": "Satori.CategoryTopology.pushout_edit_universal", "axioms": ["propext"]},
-        {"name": "Satori.CategoryTopology.pushout_conflict_obstruction", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.CategoryTopology.twisted_bundle_local_sections_exist", "axioms": []},
-        {"name": "Satori.CategoryTopology.twisted_bundle_global_section_obstruction", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.CategoryTopology.twisted_cocycle_not_coboundary", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.CategoryTopology.untwisted_bundle_global_section_exists", "axioms": []},
-        {"name": "Satori.CategoryTopology.witt_isotropic_null_vector_exists", "axioms": []},
-        {"name": "Satori.CategoryTopology.split_polarization_identity", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.CategoryTopology.witt_null_cone_characterization", "axioms": ["propext", "Quot.sound"]}
+        {
+          "name": "Satori.Packet.bootstrap_state_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.unlock_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.locked_of_canonical_miss",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.roundtrip_valid_iff",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Packet.lens_id_roundtrip",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Packet.lens_compose_roundtrip",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Packet.lens_without_roundtrip_counterexample",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Packet.collective_gain_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.self_compose_adds_nothing",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.formalist_geometer_failing_rule",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.formalist_geometer_collective_gain",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.concrete_unlock_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.concrete_locked_of_canonical_miss",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Packet.concrete_canonical_miss_only",
+          "axioms": [
+            "propext"
+          ]
+        }
       ]
     },
     {
-      "path": "lean/Satori/HypergeometricCSG.lean",
-      "sha256": "565c542897321fa4ee6abd76517527393747000f4b535c222343a34331cb8f17",
+      "path": "lean/Satori/Phase.lean",
+      "sha256": "7fcb7bd8f8902d3337e115fcd70b32c66aaf6cf165e6d68b4c183cc0c3211c01",
       "theorems": [
-        {"name": "Satori.HypergeometricCSG.csg_union_comm", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_union_assoc", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_union_idem", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_intersect_comm", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_intersect_assoc", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_demorgan_union", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_demorgan_intersect", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_union_preserves_membership", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_intersect_exact_overlap", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_diff_exact_membership", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_conformal_ball_membership", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HypergeometricCSG.csg_conformal_two_ball_union_witness", "axioms": []}
+        {
+          "name": "Satori.Phase.hopf_phase_scaling",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Phase.hopf_homogeneous",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Phase.norm_mul",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Phase.hopf_left_norm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Phase.hopf_fiber_invariance_of_scaling",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Phase.hopf_pythagorean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Phase.phase_rotor_mul",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Phase.phase_rotor_comm",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Phase.phase_rotor_one",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Phase.phase_rotor_action",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
       ]
     },
     {
-      "path": "lean/Satori/ArtificialSociety.lean",
-      "sha256": "94006c0dd7e6766fb1818c4dfece655afc8c5152bd55c7125332da2710a26ed7",
+      "path": "lean/Satori/Promotion.lean",
+      "sha256": "591c335bba362830911cf4ed303373af85100228e101f48a590a0aca16e277ab",
       "theorems": [
-        {"name": "Satori.ArtificialSociety.epistemic_inhabitation_back_translation", "axioms": []},
-        {"name": "Satori.ArtificialSociety.epistemic_lens_comp_sound", "axioms": []},
-        {"name": "Satori.ArtificialSociety.epistemic_lens_roundtrip_validity", "axioms": []},
-        {"name": "Satori.ArtificialSociety.society_compose_preserves_individual", "axioms": ["propext"]},
-        {"name": "Satori.ArtificialSociety.formalist_cannot_derive_R", "axioms": ["propext"]},
-        {"name": "Satori.ArtificialSociety.geometer_cannot_derive_R", "axioms": ["propext"]},
-        {"name": "Satori.ArtificialSociety.emergent_collective_epistemology", "axioms": ["propext"]},
-        {"name": "Satori.ArtificialSociety.bootstrap_state_induction", "axioms": ["propext"]},
-        {"name": "Satori.ArtificialSociety.stratified_bootstrap_soundness", "axioms": ["propext"]},
-        {"name": "Satori.ArtificialSociety.bootstrap_locked_without_key", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.ArtificialSociety.bootstrap_concrete_packet_witness", "axioms": []}
+        {
+          "name": "Satori.Promotion.promote_verified_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.promotion_sound",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.promote_preserves_claim_and_hash",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Promotion.contradiction_unchanged",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.verified_unchanged",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.unproved_claim_unchanged",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.signature_not_sufficient",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.unsigned_certificate_unchanged",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.mismatched_hash_unchanged",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.request_effect",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.memory_invariant",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.run_preserves_claims_and_hashes",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.unproved_claim_unchanged_by_run",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.legacy_promotion_ignores_truth",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.ten_promoted",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.seven_not_promoted",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.ten_wrong_witness_not_promoted",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Promotion.three_request_run",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
       ]
     },
     {
-      "path": "lean/Satori/CertifiedEvolution.lean",
-      "sha256": "c1c3ed02d518ef385d2c3bf67f3f18330f84eefd01595b57582293c809bb7072",
+      "path": "lean/Satori/Region.lean",
+      "sha256": "593ac40c2e44cdc9ae5e2cc7413df76384bfc1deb79f9473ca1f6ba45896f668",
       "theorems": [
-        {"name": "Satori.CertifiedEvolution.compose_preserves", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.compose_assoc", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.id_left", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.id_right", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.lineage_preserves", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.lineage_append", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.admissible_compose_closed", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.admissible_compose_assoc", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.admissible_id_left", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.admissible_id_right", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.admissible_lineage_preserves", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.hard_gate_conjunction_rejects_any_violation", "axioms": ["propext"]},
-        {"name": "Satori.CertifiedEvolution.hard_gate_score_invariance", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.hard_gate_accepts_iff_all_true", "axioms": ["propext"]},
-        {"name": "Satori.CertifiedEvolution.verifier_refinement_sound", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.verifier_refinement_trans", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.CertifiedEvolution.sound_refinement_not_implies_inclusion", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.sound_and_monotone_compose", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.sound_and_monotone_lineage", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.unresolved_not_obstruction", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.valid_checked_not_obstruction", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.ambiguous_requires_disambiguation", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.unproved_empty_search_is_unresolved", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.conjecture_cannot_self_promote_without_certificate", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.invalid_signature_rejected", "axioms": ["propext"]},
-        {"name": "Satori.CertifiedEvolution.contradiction_blocks_promotion", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.valid_certificate_promotes_conjecture", "axioms": ["propext"]},
-        {"name": "Satori.CertifiedEvolution.optician_adapter_preserves_adequacy", "axioms": []},
-        {"name": "Satori.CertifiedEvolution.glued_local_optics_preserve_adequacy", "axioms": ["propext"]},
-        {"name": "Satori.CertifiedEvolution.certified_evolution_concrete_witness", "axioms": ["propext", "Quot.sound"]}
+        {
+          "name": "Satori.Region.region_trichotomy",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.complement_region",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.complement_interior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.complement_boundary",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.complement_exterior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.region_and_complement_iff_boundary",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.complement_not_set_complement",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.complement_involution",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.union_interior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.union_exterior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.union_boundary",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_interior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_exterior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_boundary",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.diff_interior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.diff_boundary",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.diff_exterior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.sgn_min",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.sgn_max",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.sgn_neg",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.sgn_union",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.sgn_intersect",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.sgn_complement",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.union_intersect_absorb",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_union_absorb",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_union_distrib",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.union_intersect_distrib",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_idem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.union_lipschitz",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_lipschitz",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.complement_lipschitz",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.halfPlaneX_exact",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.halfPlaneY_exact",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Region.intersect_not_exact_distance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Relation.lean",
+      "sha256": "1c484805067bb47aaf6a708644dadf1e2daad3ceaade2a3ad2ee60db4440f8dd",
+      "theorems": [
+        {
+          "name": "Satori.Relation.comp_eq_left",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.comp_eq_right",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.comp_assoc",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.holds_id",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Relation.holds_comp",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Relation.graph_least",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.valid_iff_graph_implies",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.valid_weaken",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.comp_graph",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.invariant_valid_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.comp_implies_invariant",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Relation.certified_id",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.certified_comp",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.certified_has_witness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.check_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.check_false_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.compTable_rel",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.check_comp",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.admissible_of_id",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Relation.admissible_of_comp",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Relation.admissible_has_witness",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Relation.spec_accepts_all",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.shift_boundary_rejects_doubling",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.rotate_moves",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.forged_fixed_rejected",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.rotate_twice_table",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.rotate_twice_witness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Relation.fin3_invariant_instance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Rotation.lean",
+      "sha256": "282ecb8d2ba4744029b021e9493e1014e29d1968d585c7b9e360bdff35fe7d3c",
+      "theorems": [
+        {
+          "name": "Satori.Rotation.hopf_pure",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.hopf_left_equivariance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.conj_act_pure",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.conj_act_eq_pure",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.hopf_map_mul_left",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.norm_mul",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.conj_act_norm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.hopf_iter_left_equivariance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Rotation.hopf_left_action_moves_image",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/RuntimeSimulation.lean",
+      "sha256": "00874d887bf506f4b624dff3c0a73441c517ba0f767c9cdd527f9d2f8d863661",
+      "theorems": [
+        {
+          "name": "Satori.RuntimeSimulation.simulate_trace",
+          "axioms": []
+        },
+        {
+          "name": "Satori.RuntimeSimulation.trace_preserves",
+          "axioms": []
+        },
+        {
+          "name": "Satori.RuntimeSimulation.runtime_safety",
+          "axioms": []
+        },
+        {
+          "name": "Satori.RuntimeSimulation.step_preserves",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.RuntimeSimulation.changed_commit_requires_gates",
+          "axioms": []
+        },
+        {
+          "name": "Satori.RuntimeSimulation.projected_runtime_safe",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.RuntimeSimulation.unmodeled_write_breaks_observation",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Scalar.lean",
+      "sha256": "14177326d40a12d54d6c7b93f0440e27088755015d4e4fb51f1a2aaa558ff37a",
+      "theorems": [
+        {
+          "name": "Satori.Scalar.scalarization_fails",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.no_weights_suffice",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.select_eq_none_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.select_some_spec",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.dominates_irrefl",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.dominates_trans",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.front_nonempty",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.scalarization_instance",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Scalar.scalarization_control",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Search.lean",
+      "sha256": "8db85c37f32d5e544bb23eccc9ef4648d6ee59d84f6a6bb973bb80b2fff01ecc",
+      "theorems": [
+        {
+          "name": "Satori.Search.proven_obstruction_sound",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.unique_filler_sound",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.multiple_fillers_sound",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.verified_filler_sound",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.unresolved_empty_not_exhaustive",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.unresolved_not_obstruction_instances",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.exhaustive_obstruction_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.exhaustive_unique_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.exhaustive_multiple_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.search_obstruction_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.search_unique_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.search_multiple_iff",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.classify_eq_classifyHornSearch",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Search.obstruction_instance",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.unique_instance",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.verified_instance",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.multiple_instance",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Search.unresolved_instance",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Signature.lean",
+      "sha256": "bb960a3646d427716b17816789b0133c1b1052efa7de672187ca6bb7406a76aa",
+      "theorems": [
+        {
+          "name": "Satori.Signature.valid_translate",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.entails_translate",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Signature.comp_alpha_natural",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.comp_beta_natural",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.comp_sat_cond",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.comorphism_valid",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.comorphism_entails",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Signature.witness_transport",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.of_translation_comp",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.discrete_witness_example",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Signature.prop_not_discrete",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Signature.prop_noncontradiction_valid",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Signature.prop_valid_renamed",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Signature.prop_conj_entails_left",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Signature.prop_entails_renamed",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Signature.prop_translate_not_reflecting",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Simulation.lean",
+      "sha256": "cf5cd7891b6bea0911487a5c74b9b1940b6dc6697855a43497c66b4e165ae795",
+      "theorems": [
+        {
+          "name": "Satori.Simulation.reach_star",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.simulation_reach",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.invariant_reach",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.simulation_safety",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.simulation_star",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.simulation_comp",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.two_level_safety",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.abstraction_safety",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.gated_step_safe",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.gated_run_safe",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.gated_system_safe",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.gated_run_reach",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.gated_run_safe_by_simulation",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.int_check_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Simulation.int_forged_rejected",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.int_gated_run_value",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.int_gated_run_safe",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Simulation.accept_all_not_sound",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.Simulation.accept_all_reaches_unsafe",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.still_system_safe",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.flip_system_reaches_true",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.flip_still_step_sim_fails",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Simulation.flip_still_no_safe_simulation",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Tower.lean",
+      "sha256": "cc48f54b05de360f632348e3deeaa82001bb4033d441be5645714b716628f59f",
+      "theorems": [
+        {
+          "name": "Satori.Tower.level_four_alg",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Tower.normSq_nonneg",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Tower.eq_zero_of_normSq_eq_zero",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Tower.zero_divisors_from_sixteen",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Tower.norm_not_multiplicative_from_sixteen",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Tower.quaternion_norm_multiplicative",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Tower.quaternion_no_zero_divisors",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/Width.lean",
+      "sha256": "59122137019bf3f48dfeaf9dff9e21439cfc7e985d3b62866b2b828c51a02726",
+      "theorems": [
+        {
+          "name": "Satori.Width.clog_spec",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.le_two_pow_clog",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.two_pow_lt_of_lt_clog",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.clog_zero",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Width.clog_one",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Width.clog_two",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Width.clog_five",
+          "axioms": []
+        },
+        {
+          "name": "Satori.Width.fiber_bits_lower",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.linear_fiber_unbounded",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.linear_no_fixed_width",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.residual_determines",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.residual_parity",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.Width.residual_parity_converse",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
       ]
     },
     {
       "path": "lean/Satori/WitnessAlgebra.lean",
-      "sha256": "395254052f4d0d3bcd429c2a5afa82de09e18004deb6d4569df583ff07d5fed1",
+      "sha256": "e4965a139a6e469cb2ae84010ad945c17186bdc06693ea388776a2b551b20f12",
       "theorems": [
-        {"name": "Satori.WitnessAlgebra.witnessed_morphism_comp_valid", "axioms": []},
-        {"name": "Satori.WitnessAlgebra.witnessed_morphism_id_left", "axioms": ["propext"]},
-        {"name": "Satori.WitnessAlgebra.witnessed_morphism_id_right", "axioms": ["propext"]},
-        {"name": "Satori.WitnessAlgebra.witnessed_morphism_assoc", "axioms": ["propext"]},
-        {"name": "Satori.WitnessAlgebra.witnessed_invalid_rejected", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.WitnessAlgebra.witnessed_morphism_concrete_nonvacuous", "axioms": ["propext"]},
-        {"name": "Satori.WitnessAlgebra.institution_translation_preserves_entailment", "axioms": []},
-        {"name": "Satori.WitnessAlgebra.institution_witness_translation_sound", "axioms": []},
-        {"name": "Satori.WitnessAlgebra.institution_translation_comp_preserves_satisfaction", "axioms": []},
-        {"name": "Satori.WitnessAlgebra.institution_negative_control_unsound_rejected", "axioms": []},
-        {"name": "Satori.WitnessAlgebra.institution_concrete_nonvacuous", "axioms": []}
+        {
+          "name": "Satori.WitnessAlgebra.witnessed_morphism_comp_valid",
+          "axioms": []
+        },
+        {
+          "name": "Satori.WitnessAlgebra.witnessed_morphism_id_left",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessAlgebra.witnessed_morphism_id_right",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessAlgebra.witnessed_morphism_assoc",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessAlgebra.witnessed_invalid_rejected",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessAlgebra.witnessed_morphism_concrete_nonvacuous",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessAlgebra.institution_translation_preserves_entailment",
+          "axioms": []
+        },
+        {
+          "name": "Satori.WitnessAlgebra.institution_witness_translation_sound",
+          "axioms": []
+        },
+        {
+          "name": "Satori.WitnessAlgebra.institution_translation_comp_preserves_satisfaction",
+          "axioms": []
+        },
+        {
+          "name": "Satori.WitnessAlgebra.institution_negative_control_unsound_rejected",
+          "axioms": []
+        },
+        {
+          "name": "Satori.WitnessAlgebra.institution_concrete_nonvacuous",
+          "axioms": []
+        }
       ]
     },
     {
-      "path": "lean/Satori/HopfSymbolicDynamics.lean",
-      "sha256": "5c9be61c4f0f821b3bfba314709bd77fd748fb80a1e35a45a3384638a7f79794",
+      "path": "lean/Satori/WitnessCapacity.lean",
+      "sha256": "5b41b98d3db74922f93e2df54bb45b8fa3c9fae14c26e0a391240fb344a274d4",
       "theorems": [
-        {"name": "Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HopfSymbolicDynamics.hopf_sphere_norm", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HopfSymbolicDynamics.hopf_fiber_invariance", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HopfSymbolicDynamics.hopf_antipodal_invariance", "axioms": ["propext"]},
-        {"name": "Satori.HopfSymbolicDynamics.symbolic_partition_fiber_soundness", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HopfSymbolicDynamics.symbolic_word_fiber_equivariance", "axioms": ["propext", "Quot.sound"]},
-        {"name": "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness", "axioms": []}
+        {
+          "name": "Satori.WitnessCapacity.realizable_iff_covered",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessCapacity.approximate_bits_iff_cover",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessCapacity.skipCode_injective",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessCapacity.injection_bound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessCapacity.separated_fiber_bound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessCapacity.approximate_packing_bound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessCapacity.exact_bits_iff_fiber_bound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessCapacity.semantic_collision_obstruction",
+          "axioms": []
+        },
+        {
+          "name": "Satori.WitnessCapacity.loss_of_tag_preserves_meaning",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "path": "lean/Satori/WitnessEncoding.lean",
+      "sha256": "53bfbff390b74742511cedc5912490f2f225cf89bffa371977b1cbbd2c0f870f",
+      "theorems": [
+        {
+          "name": "Satori.WitnessEncoding.witnessed_encoding_injective",
+          "axioms": []
+        },
+        {
+          "name": "Satori.WitnessEncoding.witness_retraction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.lossy_non_injectivity_obstruction",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.offshell_fiber_cardinality_le_two_pow",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.offshell_witness_bits_impossible_below_fiber",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.offshell_fiber_lower_bound_concrete_witness",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.admissible_preserves_invariant",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.conditional_invariant_preservation",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.verifier_immutability_separation",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.anti_self_relaxation",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Satori.WitnessEncoding.non_vacuous_capability_improvement",
+          "axioms": [
+            "propext"
+          ]
+        }
       ]
     }
   ]

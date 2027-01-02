@@ -1,24 +1,25 @@
 # Machine-Checked Theorem-to-Artifact Manifest for:
-#   "A Witness Is All You Need: Mathematical and Architectural Foundations for Witnessed Intelligence"
+#   "A Witness Is All You Need: Machine-Checked Foundations for Witnessed Self-Modification"
 #
-# Verified by Lean 4.14.0 (pure kernel, zero external dependencies, strict transitive
-# axiom allowlist {propext, Quot.sound}, 0 custom axioms, 0 Classical.choice,
-# 0 sorry, 0 admit) across all 13 Satori modules (144 Satori theorems; 50 corpus
-# modules, 416 corpus theorems) and cross-checked with Z3 5.5.0 (52 SMT-LIB2
-# obligations across 10 files).
+# Lean 4.14.0, no external Lean dependencies. The 38 Satori modules (572 public
+# theorems) are audited by scripts/verify-lean.sh: no sorry, admit or custom axiom,
+# and each theorem uses no axioms or only propext and/or Quot.sound. The corpus
+# counts (75 modules, 844 theorems) are not checked by that script. Z3 5.5.0
+# (scripts/verify-z3.sh, 83 SMT-LIB2 obligations across 13 files) checks separately
+# hand-encoded finite fragments; it does not verify the Lean proofs.
 
 schema_version: "1.0.0"
-paper_title: "A Witness Is All You Need: Mathematical and Architectural Foundations for Witnessed Intelligence"
+paper_title: "A Witness Is All You Need: Machine-Checked Foundations for Witnessed Self-Modification"
 prover:
   lean_version: "4.14.0"
   z3_version: "5.5.0"
   verify_command: "./scripts/verify-lean.sh && ./scripts/verify-z3.sh"
-  satori_modules: 13
-  satori_theorems_verified: 144
-  corpus_modules: 50
-  corpus_theorems_verified: 416
-  z3_obligations_verified: 52
   cross_repo_check: "./scripts/verify-witness-parity.py --engine ../engine"
+  satori_modules: 38
+  satori_theorems_verified: 572
+  corpus_modules: 75
+  corpus_theorems_verified: 844
+  z3_obligations_verified: 83
   axiom_allowlist:
     - "propext"
     - "Quot.sound"
@@ -28,9 +29,21 @@ prover:
   admit_count: 0
 
 satori_module_inventory:
+  - module: "Satori.Admission"
+    file: "lean/Satori/Admission.lean"
+    theorems: 14
   - module: "Satori.ArtificialSociety"
     file: "lean/Satori/ArtificialSociety.lean"
     theorems: 11
+  - module: "Satori.Attain"
+    file: "lean/Satori/Attain.lean"
+    theorems: 12
+  - module: "Satori.Budget"
+    file: "lean/Satori/Budget.lean"
+    theorems: 27
+  - module: "Satori.Capacity"
+    file: "lean/Satori/Capacity.lean"
+    theorems: 19
   - module: "Satori.CategoryTopology"
     file: "lean/Satori/CategoryTopology.lean"
     theorems: 9
@@ -40,6 +53,21 @@ satori_module_inventory:
   - module: "Satori.CertifiedEvolution"
     file: "lean/Satori/CertifiedEvolution.lean"
     theorems: 35
+  - module: "Satori.Closure"
+    file: "lean/Satori/Closure.lean"
+    theorems: 24
+  - module: "Satori.Conformal"
+    file: "lean/Satori/Conformal.lean"
+    theorems: 19
+  - module: "Satori.Covering"
+    file: "lean/Satori/Covering.lean"
+    theorems: 14
+  - module: "Satori.Filler"
+    file: "lean/Satori/Filler.lean"
+    theorems: 9
+  - module: "Satori.Gluing"
+    file: "lean/Satori/Gluing.lean"
+    theorems: 22
   - module: "Satori.HopfSymbolicDynamics"
     file: "lean/Satori/HopfSymbolicDynamics.lean"
     theorems: 7
@@ -49,15 +77,63 @@ satori_module_inventory:
   - module: "Satori.HypergeometricCSG"
     file: "lean/Satori/HypergeometricCSG.lean"
     theorems: 12
+  - module: "Satori.Margin"
+    file: "lean/Satori/Margin.lean"
+    theorems: 14
   - module: "Satori.Measurement"
     file: "lean/Satori/Measurement.lean"
     theorems: 11
+  - module: "Satori.Merge"
+    file: "lean/Satori/Merge.lean"
+    theorems: 24
+  - module: "Satori.Migration"
+    file: "lean/Satori/Migration.lean"
+    theorems: 15
+  - module: "Satori.Nerve"
+    file: "lean/Satori/Nerve.lean"
+    theorems: 16
   - module: "Satori.NetworkEvolution"
     file: "lean/Satori/NetworkEvolution.lean"
     theorems: 7
+  - module: "Satori.Packet"
+    file: "lean/Satori/Packet.lean"
+    theorems: 14
+  - module: "Satori.Phase"
+    file: "lean/Satori/Phase.lean"
+    theorems: 10
+  - module: "Satori.Promotion"
+    file: "lean/Satori/Promotion.lean"
+    theorems: 18
+  - module: "Satori.Region"
+    file: "lean/Satori/Region.lean"
+    theorems: 34
+  - module: "Satori.Relation"
+    file: "lean/Satori/Relation.lean"
+    theorems: 28
+  - module: "Satori.Rotation"
+    file: "lean/Satori/Rotation.lean"
+    theorems: 9
   - module: "Satori.RuntimeSimulation"
     file: "lean/Satori/RuntimeSimulation.lean"
     theorems: 7
+  - module: "Satori.Scalar"
+    file: "lean/Satori/Scalar.lean"
+    theorems: 9
+  - module: "Satori.Search"
+    file: "lean/Satori/Search.lean"
+    theorems: 18
+  - module: "Satori.Signature"
+    file: "lean/Satori/Signature.lean"
+    theorems: 16
+  - module: "Satori.Simulation"
+    file: "lean/Satori/Simulation.lean"
+    theorems: 23
+  - module: "Satori.Tower"
+    file: "lean/Satori/Tower.lean"
+    theorems: 7
+  - module: "Satori.Width"
+    file: "lean/Satori/Width.lean"
+    theorems: 13
   - module: "Satori.WitnessAlgebra"
     file: "lean/Satori/WitnessAlgebra.lean"
     theorems: 11
@@ -70,28 +146,30 @@ satori_module_inventory:
 
 release_gate_8point:
   - id: G1
-    check: "Zero sorry / admit across all 13 Satori and 50 corpus Lean 4.14.0 modules"
+    check: "No sorry, admit or axiom token in the 38 Satori modules (the corpus modules are not scanned)"
     status: pass
   - id: G2
-    check: "Strict transitive kernel #print axioms allowlist {propext, Quot.sound} only (zero Classical.choice, zero sorryAx, zero ofReduceBool/trustCompiler, zero custom axioms)"
+    check: "Kernel #print axioms on every public Satori theorem reports no axioms or only propext and/or Quot.sound (no Classical.choice, sorryAx, ofReduceBool, trustCompiler or custom axiom)"
     status: pass
   - id: G3
-    check: "Many-to-many claim map and complete audited declaration inventory, including supporting lemmas"
+    check: "Every numbered result maps to one or more named Lean declarations; every Satori symbol named in this manifest is in the audited output"
     status: pass
   - id: G4
-    check: "Negative controls proving forged/invalid witnesses, policy mutations, single-gate vetoes, fiber bit-width violations, and conflicts fail closed"
+    check: "Every Satori symbol named as negative_control in this manifest is an audited theorem"
     status: pass
   - id: G5
-    check: "Constructive examples of reconstruction, upgrade admission, gate veto, and finite collective derivation"
-    status: pass
+    check: "Non-vacuity witnesses for structures and counterexamples"
+    status: not_checked
+    reason: "scripts/verify-lean.sh audits the named theorems but does not check that every structure has an inhabitant"
   - id: G6
-    check: "Independent Z3 5.5.0 SMT-LIB2 cross-check (52/52 obligations across 10 files)"
+    check: "scripts/verify-z3.sh: 83 labelled SMT-LIB2 obligations across 13 files give their expected verdicts (separately hand-encoded finite fragments, not a check of the Lean proofs)"
     status: pass
   - id: G7
-    check: "Strict separation of proven theorems vs. empirical finite-domain observations vs. conjectures"
-    status: pass
+    check: "Separation of proven theorems, empirical observations and conjectures"
+    status: not_checked
+    reason: "no script checks this classification"
   - id: G8
-    check: "Offline Lean build with the pinned toolchain (`lake build`)"
+    check: "scripts/verify-lean.sh builds the Satori library with lake build"
     status: pass
 
 theorems:
@@ -157,7 +235,7 @@ theorems:
 
   - id: AWAY-3.1
     section: 3
-    title: "Safe lineage induction under an explicitly composition-closed boundary"
+    title: "Active-Boundary Closed Safe Category I_safe & Lineage Induction"
     file: "lean/Satori/CertifiedEvolution.lean"
     lean_symbols:
       - "Satori.CertifiedEvolution.admissible_compose_closed"
@@ -190,12 +268,12 @@ theorems:
     lean_symbols:
       - "Satori.CertifiedEvolution.sound_and_monotone_compose"
       - "Satori.CertifiedEvolution.sound_and_monotone_lineage"
-      - "Satori.CertifiedEvolution.admission_implies_root_soundness"
-      - "Satori.CertifiedEvolution.upgrade_requires_checked_evidence"
-      - "Satori.CertifiedEvolution.authorized_sound_upgrade_exists"
       - "Satori.CertifiedEvolution.verifier_refinement_sound"
       - "Satori.CertifiedEvolution.verifier_refinement_trans"
       - "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked"
+      - "Satori.CertifiedEvolution.admission_implies_root_soundness"
+      - "Satori.CertifiedEvolution.upgrade_requires_checked_evidence"
+      - "Satori.CertifiedEvolution.authorized_sound_upgrade_exists"
     custom_axioms: 0
     admitted: 0
     negative_control: "Satori.CertifiedEvolution.untrusted_policy_mutation_blocked"
@@ -216,7 +294,7 @@ theorems:
 
   - id: AWAY-3.5
     section: 3
-    title: "Epistemic memory promotion metadata guards"
+    title: "Flag-Based Memory Promotion Guards (Claim Truth Not Checked; see AWAY-6.7)"
     file: "lean/Satori/CertifiedEvolution.lean"
     lean_symbols:
       - "Satori.CertifiedEvolution.conjecture_cannot_self_promote_without_certificate"
@@ -251,7 +329,7 @@ theorems:
 
   - id: AWAY-4.2
     section: 4
-    title: "Algebraic Signed Implicit Fields, Witt Null Cone & Sign-Preserving CSG Lattice"
+    title: "Integer Signed Fields, Split Null Cone & CSG Membership Identities"
     file: "lean/Satori/HypergeometricCSG.lean"
     secondary_file: "lean/Satori/CategoryTopology.lean"
     lean_symbols:
@@ -264,7 +342,6 @@ theorems:
       - "Satori.CategoryTopology.witt_null_cone_characterization"
     custom_axioms: 0
     admitted: 0
-    negative_control: "Satori.CategoryTopology.witt_isotropic_null_vector_exists"
     non_vacuity: "Satori.HypergeometricCSG.csg_conformal_two_ball_union_witness"
 
   - id: AWAY-4.3
@@ -285,7 +362,7 @@ theorems:
 
   - id: AWAY-4.4
     section: 4
-    title: "Discrete Z2 obstruction and tagged local optic selection"
+    title: "Two-Chart Z2 Twisted-Cocycle Obstruction & Encode/Decode Pair Selection"
     file: "lean/Satori/CategoryTopology.lean"
     secondary_file: "lean/Satori/CertifiedEvolution.lean"
     lean_symbols:
@@ -302,7 +379,7 @@ theorems:
 
   - id: AWAY-4.5
     section: 4
-    title: "Polynomial Hopf identities and integral unit phase invariance"
+    title: "Polynomial Hopf Map Identities on Integer Quaternions"
     file: "lean/Satori/HopfSymbolicDynamics.lean"
     lean_symbols:
       - "Satori.HopfSymbolicDynamics.hopf_eq_quat_conjugation"
@@ -314,12 +391,11 @@ theorems:
       - "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness"
     custom_axioms: 0
     admitted: 0
-    negative_control: "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness"
     non_vacuity: "Satori.HopfSymbolicDynamics.hopf_symbolic_nonvacuous_witness"
 
   - id: AWAY-5.1
     section: 5
-    title: "Goguen–Burstall Witness-Carrying Institution Translation Soundness & Composition"
+    title: "Discrete-Signature Institution Translation Soundness & Composition"
     file: "lean/Satori/WitnessAlgebra.lean"
     lean_symbols:
       - "Satori.WitnessAlgebra.institution_translation_preserves_entailment"
@@ -357,7 +433,7 @@ theorems:
 
   - id: AWAY-5.4
     section: 5
-    title: "Collective derivability examples and stratified symbolic packets"
+    title: "Pooled Derivation & Tiered Packets"
     file: "lean/Satori/ArtificialSociety.lean"
     lean_symbols:
       - "Satori.ArtificialSociety.emergent_collective_epistemology"
@@ -372,7 +448,7 @@ theorems:
 
   - id: AWAY-5.5
     section: 5
-    title: "Decoder-commuting migrations and finite composition"
+    title: "Certified Migrations Preserve Decoded Meaning"
     file: "lean/Satori/NetworkEvolution.lean"
     lean_symbols:
       - "Satori.NetworkEvolution.substrate_upgrade_preserves_knowledge"
@@ -384,53 +460,73 @@ theorems:
     negative_control: "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge"
     non_vacuity: "Satori.NetworkEvolution.non_vacuous_substrate_upgrade"
 
-  - id: AWAY-5.6
-    section: 5
-    title: "An uncertified downgrade can lose meaning"
-    file: "lean/Satori/NetworkEvolution.lean"
-    lean_symbols:
-      - "Satori.NetworkEvolution.uncertified_downgrade_corrupts_knowledge"
-    custom_axioms: 0
-    admitted: 0
-
   - id: AWAY-6.1
     section: 6
-    title: "Exact semantic capacity with enumerated reachable fibers"
-    file: "lean/Satori/WitnessCapacity.lean"
+    title: "Exact Witness Capacity by Fiber Multiplicity (Finite Reachable Set)"
+    file: "lean/Satori/Capacity.lean"
     lean_symbols:
+      - "Satori.Capacity.capacity_exact"
+      - "Satori.Capacity.capacity_bits"
+      - "Satori.Capacity.witness_free_iff"
+      - "Satori.Capacity.identity_fiber_exact"
       - "Satori.WitnessCapacity.exact_bits_iff_fiber_bound"
       - "Satori.WitnessCapacity.semantic_collision_obstruction"
       - "Satori.WitnessCapacity.loss_of_tag_preserves_meaning"
     custom_axioms: 0
     admitted: 0
+    negative_control: "Satori.Capacity.three_meanings_two_codes_impossible"
+    non_vacuity: "Satori.Capacity.three_meanings_three_codes"
 
   - id: AWAY-6.2
     section: 6
-    title: "Approximate reconstruction iff a decidable codebook cover exists"
-    file: "lean/Satori/WitnessCapacity.lean"
+    title: "Approximate Witness Capacity by Covering of Fibers"
+    file: "lean/Satori/Covering.lean"
     lean_symbols:
+      - "Satori.Covering.approx_lower"
+      - "Satori.Covering.approx_upper"
+      - "Satori.Covering.approx_exact"
       - "Satori.WitnessCapacity.realizable_iff_covered"
       - "Satori.WitnessCapacity.approximate_bits_iff_cover"
+      - "Satori.WitnessCapacity.separated_fiber_bound"
+      - "Satori.WitnessCapacity.approximate_packing_bound"
+      - "Satori.WitnessCapacity.injection_bound"
+      - "Satori.WitnessCapacity.skipCode_injective"
     custom_axioms: 0
     admitted: 0
+    negative_control: "Satori.Covering.sample_one_code_insufficient"
+    non_vacuity: "Satori.Covering.sample_two_codes"
 
   - id: AWAY-6.3
     section: 6
-    title: "Strict packing lower bound for a shared projection"
-    file: "lean/Satori/WitnessCapacity.lean"
+    title: "Integer Decision Margins and Error Bounds Through Staged Maps"
+    file: "lean/Satori/Margin.lean"
     lean_symbols:
-      - "Satori.WitnessCapacity.skipCode_injective"
-      - "Satori.WitnessCapacity.injection_bound"
-      - "Satori.WitnessCapacity.separated_fiber_bound"
-      - "Satori.WitnessCapacity.approximate_packing_bound"
+      - "Satori.Margin.sign_preserved"
+      - "Satori.Margin.decide_sound"
+      - "Satori.Margin.decide_complete"
+      - "Satori.Margin.chain_error"
+      - "Satori.Margin.chain_decision_inexact_input"
+      - "Satori.Margin.bound_unfold"
+      - "Satori.Measurement.accumulated_error"
+      - "Satori.Measurement.checkMargin_sound"
+      - "Satori.Measurement.checkMargin_unresolved_iff"
+      - "Satori.Measurement.certified_run_decision"
     custom_axioms: 0
     admitted: 0
+    negative_control: "Satori.Margin.margin_necessary"
+    non_vacuity: "Satori.Margin.instance_above"
 
   - id: AWAY-6.4
     section: 6
-    title: "Conditional forward simulation and verifier, commit, rollback projection"
-    file: "lean/Satori/RuntimeSimulation.lean"
+    title: "Forward Simulation and Safety of Gated Runs"
+    file: "lean/Satori/Simulation.lean"
     lean_symbols:
+      - "Satori.Simulation.simulation_reach"
+      - "Satori.Simulation.simulation_safety"
+      - "Satori.Simulation.simulation_comp"
+      - "Satori.Simulation.two_level_safety"
+      - "Satori.Simulation.abstraction_safety"
+      - "Satori.Simulation.gated_run_safe"
       - "Satori.RuntimeSimulation.simulate_trace"
       - "Satori.RuntimeSimulation.trace_preserves"
       - "Satori.RuntimeSimulation.runtime_safety"
@@ -440,17 +536,21 @@ theorems:
       - "Satori.RuntimeSimulation.unmodeled_write_breaks_observation"
     custom_axioms: 0
     admitted: 0
+    negative_control: "Satori.Simulation.flip_still_no_safe_simulation"
+    non_vacuity: "Satori.Simulation.int_gated_run_safe"
 
   - id: AWAY-6.5
     section: 6
-    title: "Integer margins, scalarization and synthetic collective derivations"
-    file: "lean/Satori/Measurement.lean"
+    title: "Closed-Set Non-Derivability and Emergence Certificates for Pooled Theories"
+    file: "lean/Satori/Closure.lean"
+    secondary_file: "lean/Satori/Packet.lean"
     lean_symbols:
-      - "Satori.Measurement.scalarization_gap"
-      - "Satori.Measurement.accumulated_error"
-      - "Satori.Measurement.checkMargin_sound"
-      - "Satori.Measurement.checkMargin_unresolved_iff"
-      - "Satori.Measurement.certified_run_decision"
+      - "Satori.Closure.closed_sound"
+      - "Satori.Closure.nonderivable_iff_certificate"
+      - "Satori.Closure.nonderivable_of_checkClosed"
+      - "Satori.Closure.emergence_certificate"
+      - "Satori.Closure.no_emergence_when_one_contains_all"
+      - "Satori.Packet.collective_gain_iff"
       - "Satori.Measurement.closed_sound"
       - "Satori.Measurement.pool_preserves_individual"
       - "Satori.Measurement.certified_emergence"
@@ -459,26 +559,562 @@ theorems:
       - "Satori.Measurement.four_agent_example"
     custom_axioms: 0
     admitted: 0
+    negative_control: "Satori.Closure.example_b_not_emergent"
+    non_vacuity: "Satori.Closure.example_c_emergent"
 
-# Audited support results without a separate numbered claim.
+  - id: AWAY-6.6
+    section: 6
+    title: "Verifier Admission by Checking over a Complete Finite Candidate List"
+    file: "lean/Satori/Admission.lean"
+    lean_symbols:
+      - "Satori.Admission.admission_sound"
+      - "Satori.Admission.run_sound"
+      - "Satori.Admission.policy_independent_iff_inclusion"
+      - "Satori.Admission.flag_admission_admits_violation"
+      - "Satori.Admission.evidence_admission_sound"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Admission.unsound_upgrade_rejected"
+    non_vacuity: "Satori.Admission.expansion_needs_recheck"
+
+  - id: AWAY-6.7
+    section: 6
+    title: "Kernel-Checked Memory Promotion (Sound Check Assumed; Signature Is a Boolean Flag)"
+    file: "lean/Satori/Promotion.lean"
+    lean_symbols:
+      - "Satori.Promotion.promote_verified_iff"
+      - "Satori.Promotion.promotion_sound"
+      - "Satori.Promotion.unproved_claim_unchanged"
+      - "Satori.Promotion.signature_not_sufficient"
+      - "Satori.Promotion.memory_invariant"
+      - "Satori.Promotion.unproved_claim_unchanged_by_run"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Promotion.legacy_promotion_ignores_truth"
+    non_vacuity: "Satori.Promotion.ten_promoted"
+
+  - id: AWAY-6.8
+    section: 6
+    title: "Budgeted Gates for Acceptance That Is Not Closed Under Composition"
+    file: "lean/Satori/Budget.lean"
+    lean_symbols:
+      - "Satori.Budget.run_safe_within_budget"
+      - "Satori.Budget.budget_gate_safe"
+      - "Satori.Budget.no_boundary_for_drift"
+      - "Satori.Budget.budget_bound_attained"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Budget.gate_refuses_fourth_step"
+    non_vacuity: "Satori.Budget.int_gate_safe"
+
+  - id: AWAY-6.9
+    section: 6
+    title: "Search Outcomes with Semantics (Validity and Exhaustiveness Proofs Supplied)"
+    file: "lean/Satori/Search.lean"
+    lean_symbols:
+      - "Satori.Search.proven_obstruction_sound"
+      - "Satori.Search.unique_filler_sound"
+      - "Satori.Search.multiple_fillers_sound"
+      - "Satori.Search.verified_filler_sound"
+      - "Satori.Search.exhaustive_obstruction_iff"
+      - "Satori.Search.exhaustive_unique_iff"
+      - "Satori.Search.exhaustive_multiple_iff"
+      - "Satori.Search.classify_eq_classifyHornSearch"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Search.unresolved_not_obstruction_instances"
+    non_vacuity: "Satori.Search.unique_instance"
+
+  - id: AWAY-6.10
+    section: 6
+    title: "Horn Filling in Categories and in the Exhibited Edge Example"
+    file: "lean/Satori/Nerve.lean"
+    secondary_file: "lean/Satori/Filler.lean"
+    lean_symbols:
+      - "Satori.Nerve.inner_horn2_unique"
+      - "Satori.Nerve.inner_horn3_face1"
+      - "Satori.Nerve.inner_horn3_face2"
+      - "Satori.Nerve.groupoid_outer_horn2_face0_unique"
+      - "Satori.Nerve.groupoid_outer_horn2_face2_unique"
+      - "Satori.Nerve.isFiller_iff_composeEdge"
+      - "Satori.Nerve.isFiller_iff_simplex2"
+      - "Satori.Filler.edge_exists_unique"
+      - "Satori.Filler.projected_never_unique"
+      - "Satori.Filler.obstruction_criterion"
+      - "Satori.Filler.three_chart_iff"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Nerve.outer_horn2_no_filler"
+
+  - id: AWAY-6.11
+    section: 6
+    title: "Gluing on Finite Charts and Classification of the Two-Point Sign Cocycle"
+    file: "lean/Satori/Gluing.lean"
+    lean_symbols:
+      - "Satori.Gluing.glue_glues"
+      - "Satori.Gluing.glue_unique"
+      - "Satori.Gluing.glues_iff_compatible"
+      - "Satori.Gluing.overlap_obstruction"
+      - "Satori.Gluing.coboundary_iff"
+      - "Satori.Gluing.global_section_iff"
+      - "Satori.Gluing.gauge_equivalent_iff_monodromy"
+      - "Satori.Gluing.two_classes"
+      - "Satori.Gluing.no_global_section_iff_monodromy"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Gluing.three_charts_obstruction"
+    non_vacuity: "Satori.Gluing.three_charts_compatible_instance"
+
+  - id: AWAY-6.12
+    section: 6
+    title: "Institutions, Comorphisms and Witness Transport (Model Morphisms Omitted)"
+    file: "lean/Satori/Signature.lean"
+    lean_symbols:
+      - "Satori.Signature.valid_translate"
+      - "Satori.Signature.entails_translate"
+      - "Satori.Signature.comorphism_valid"
+      - "Satori.Signature.comorphism_entails"
+      - "Satori.Signature.witness_transport"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Signature.prop_translate_not_reflecting"
+    non_vacuity: "Satori.Signature.discrete_witness_example"
+
+  - id: AWAY-6.13
+    section: 6
+    title: "Merge of Partial Lexicons and Conflict Witnesses"
+    file: "lean/Satori/Merge.lean"
+    lean_symbols:
+      - "Satori.Merge.merge_exists_iff"
+      - "Satori.Merge.merge_least_upper_bound"
+      - "Satori.Merge.merge_comm_iff"
+      - "Satori.Merge.conflict_witness_sound"
+      - "Satori.Merge.conflict_none_iff_compatible"
+      - "Satori.Merge.conflict_none_iff_merge_exists"
+      - "Satori.Merge.conflicts_outside_base"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Merge.uncovered_keys_miss_conflict"
+    non_vacuity: "Satori.Merge.compatible_edits_compatible"
+
+  - id: AWAY-6.14
+    section: 6
+    title: "Certified Migrations: Composition Laws and Preservation of Decoded Meaning"
+    file: "lean/Satori/Migration.lean"
+    lean_symbols:
+      - "Satori.Migration.comp_left_identity"
+      - "Satori.Migration.comp_right_identity"
+      - "Satori.Migration.comp_associative"
+      - "Satori.Migration.chain_decode_upFrom"
+      - "Satori.Migration.chain_upgrade_preserves_meaning"
+      - "Satori.Migration.chain_interoperability"
+      - "Satori.Migration.decoder_requires_injective"
+      - "Satori.Migration.migration_reflects_meaning"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Migration.lossy_downgrade_no_decoder"
+    non_vacuity: "Satori.Migration.lossy_on_representation_lossless_on_meaning"
+
+  - id: AWAY-6.15
+    section: 6
+    title: "Phase Scaling and Left Equivariance of the Polynomial Hopf Map on Integer Quaternions"
+    file: "lean/Satori/Phase.lean"
+    secondary_file: "lean/Satori/Rotation.lean"
+    lean_symbols:
+      - "Satori.Phase.hopf_phase_scaling"
+      - "Satori.Phase.hopf_homogeneous"
+      - "Satori.Phase.norm_mul"
+      - "Satori.Phase.hopf_left_norm"
+      - "Satori.Phase.hopf_pythagorean"
+      - "Satori.Rotation.hopf_left_equivariance"
+      - "Satori.Rotation.conj_act_norm"
+      - "Satori.Rotation.hopf_iter_left_equivariance"
+    custom_axioms: 0
+    admitted: 0
+    non_vacuity: "Satori.Rotation.hopf_left_action_moves_image"
+
+  - id: AWAY-6.16
+    section: 6
+    title: "Zero Divisors in Every Integer Cayley-Dickson Level from Dimension 16"
+    file: "lean/Satori/Tower.lean"
+    lean_symbols:
+      - "Satori.Tower.zero_divisors_from_sixteen"
+      - "Satori.Tower.norm_not_multiplicative_from_sixteen"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Tower.quaternion_no_zero_divisors"
+
+  - id: AWAY-6.17
+    section: 6
+    title: "Integer Region Algebra and Conformal Pairing Identities"
+    file: "lean/Satori/Region.lean"
+    secondary_file: "lean/Satori/Conformal.lean"
+    lean_symbols:
+      - "Satori.Region.complement_region"
+      - "Satori.Region.region_and_complement_iff_boundary"
+      - "Satori.Region.union_interior"
+      - "Satori.Region.union_exterior"
+      - "Satori.Region.union_boundary"
+      - "Satori.Region.intersect_interior"
+      - "Satori.Region.intersect_exterior"
+      - "Satori.Region.intersect_boundary"
+      - "Satori.Region.diff_interior"
+      - "Satori.Region.diff_boundary"
+      - "Satori.Region.diff_exterior"
+      - "Satori.Region.sgn_min"
+      - "Satori.Region.sgn_max"
+      - "Satori.Region.sgn_neg"
+      - "Satori.Region.union_intersect_absorb"
+      - "Satori.Region.intersect_union_absorb"
+      - "Satori.Region.intersect_union_distrib"
+      - "Satori.Region.union_intersect_distrib"
+      - "Satori.Region.union_lipschitz"
+      - "Satori.Region.intersect_lipschitz"
+      - "Satori.Conformal.point_pairing"
+      - "Satori.Conformal.point_null"
+      - "Satori.Conformal.sphere_pairing"
+      - "Satori.Conformal.sphere_norm"
+      - "Satori.Conformal.membership"
+      - "Satori.Conformal.ball_field_eq_neg_pairing"
+      - "Satori.Conformal.witt_span"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Region.intersect_not_exact_distance"
+    non_vacuity: "Satori.Conformal.two_ball_disjoint"
+
+  - id: AWAY-6.18
+    section: 6
+    title: "Gates Versus Integer Weighted Sums"
+    file: "lean/Satori/Scalar.lean"
+    lean_symbols:
+      - "Satori.Scalar.scalarization_fails"
+      - "Satori.Scalar.no_weights_suffice"
+      - "Satori.Scalar.select_some_spec"
+      - "Satori.Scalar.front_nonempty"
+      - "Satori.Measurement.scalarization_gap"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Scalar.scalarization_control"
+    non_vacuity: "Satori.Scalar.scalarization_instance"
+
+  - id: AWAY-6.19
+    section: 6
+    title: "Attainability Floor of Exact Two-Sided Sign-Flip Counts"
+    file: "lean/Satori/Attain.lean"
+    lean_symbols:
+      - "Satori.Attain.min_tail_count"
+      - "Satori.Attain.sixty_four_floor_iff"
+      - "Satori.Attain.bh_no_rejection"
+      - "Satori.Attain.holm_first_threshold_iff"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Attain.five_pairs_insufficient"
+    non_vacuity: "Satori.Attain.six_pairs_sufficient"
+
+  - id: AWAY-6.20
+    section: 6
+    title: "Tiered Packets: Exact Unlock Conditions"
+    file: "lean/Satori/Packet.lean"
+    lean_symbols:
+      - "Satori.Packet.bootstrap_state_iff"
+      - "Satori.Packet.unlock_iff"
+      - "Satori.Packet.locked_of_canonical_miss"
+      - "Satori.Packet.roundtrip_valid_iff"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Packet.concrete_canonical_miss_only"
+    non_vacuity: "Satori.Packet.concrete_unlock_iff"
+
+  - id: AWAY-6.21
+    section: 6
+    title: "No Fixed Witness Width for an Integer Linear Projection; Ceiling-Log Fiber Bound"
+    file: "lean/Satori/Width.lean"
+    lean_symbols:
+      - "Satori.Width.fiber_bits_lower"
+      - "Satori.Width.linear_no_fixed_width"
+    custom_axioms: 0
+    admitted: 0
+    non_vacuity: "Satori.Width.clog_five"
+
+  - id: AWAY-6.22
+    section: 6
+    title: "Relations as Witnessed Specifications with a Finite-State Checker"
+    file: "lean/Satori/Relation.lean"
+    lean_symbols:
+      - "Satori.Relation.holds_comp"
+      - "Satori.Relation.graph_least"
+      - "Satori.Relation.comp_implies_invariant"
+      - "Satori.Relation.certified_comp"
+      - "Satori.Relation.check_iff"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.Relation.forged_fixed_rejected"
+    non_vacuity: "Satori.Relation.rotate_moves"
+
+# Audited theorems without a separate numbered claim. scripts/verify-lean.sh requires
+# the symbols named in this file to equal the audited set in both directions.
 supporting_symbols:
+  - "Satori.Admission.admit_tighten_iff"
+  - "Satori.Admission.admit_recheck_sound"
+  - "Satori.Admission.admit_recheck_complete"
+  - "Satori.Admission.step_sound"
+  - "Satori.Admission.unsound_proposal_rejected"
+  - "Satori.Admission.flag_admission_unsound"
+  - "Satori.Admission.lineage_instance"
   - "Satori.ArtificialSociety.epistemic_lens_roundtrip_validity"
   - "Satori.ArtificialSociety.society_compose_preserves_individual"
   - "Satori.ArtificialSociety.formalist_cannot_derive_R"
   - "Satori.ArtificialSociety.geometer_cannot_derive_R"
   - "Satori.ArtificialSociety.bootstrap_state_induction"
+  - "Satori.Attain.max_pattern_unique"
+  - "Satori.Attain.pattern_count"
+  - "Satori.Attain.floor_monotone"
+  - "Satori.Attain.eleven_pairs_insufficient"
+  - "Satori.Attain.twelve_pairs_sufficient"
+  - "Satori.Attain.bh_floor"
+  - "Satori.Budget.drift_not_closed"
+  - "Satori.Budget.no_boundary_within_near"
+  - "Satori.Budget.id_has_cost_zero"
+  - "Satori.Budget.comp_has_cost"
+  - "Satori.Budget.run_safe_at_total_cost"
+  - "Satori.Budget.gate_refuses_over_budget"
+  - "Satori.Budget.gate_refuses_failed_check"
+  - "Satori.Budget.gate_invariant"
+  - "Satori.Budget.budget_gate_safe_fixed_witness"
+  - "Satori.Budget.within_distance_mono"
+  - "Satori.Budget.near_has_cost_one"
+  - "Satori.Budget.succ_has_cost_one"
+  - "Satori.Budget.pred_has_cost_one"
+  - "Satori.Budget.bound_check_sound"
+  - "Satori.Budget.run_reaches_budget"
+  - "Satori.Budget.spent_exceeds_final_distance"
+  - "Satori.Budget.gate_refuses_under_declared_cost"
+  - "Satori.Budget.finite_sample_does_not_bound_cost"
+  - "Satori.Budget.sound_sampling_check_rejects_all"
+  - "Satori.Budget.boundary_accepts_nonidentity_maps"
+  - "Satori.Budget.boundary_rejects_safe_map"
+  - "Satori.Capacity.reps_mem"
+  - "Satori.Capacity.reps_distinct"
+  - "Satori.Capacity.reps_cover"
+  - "Satori.Capacity.capacity_lower"
+  - "Satori.Capacity.capacity_upper"
+  - "Satori.Capacity.recovers_bitvec_iff"
+  - "Satori.Capacity.identity_mult_eq_length"
+  - "Satori.Capacity.identity_fiber_lower"
+  - "Satori.Capacity.identity_bits_impossible_below_fiber"
+  - "Satori.Capacity.three_meanings_mult"
+  - "Satori.Capacity.three_meanings_needs_two_bits"
+  - "Satori.Capacity.merged_values_witness_free"
+  - "Satori.Capacity.default_meaning_needed"
   - "Satori.CategoryTopology.split_polarization_identity"
   - "Satori.CertifiedEvolution.compose_assoc"
   - "Satori.CertifiedEvolution.id_left"
   - "Satori.CertifiedEvolution.id_right"
   - "Satori.CertifiedEvolution.lineage_append"
+  - "Satori.Closure.checkClosed_iff"
+  - "Satori.Closure.checkClosed_sound"
+  - "Satori.Closure.derives_of_subset"
+  - "Satori.Closure.derives_union_left"
+  - "Satori.Closure.derives_union_right"
+  - "Satori.Closure.derives_pool"
+  - "Satori.Closure.derives_pool_iff_of_contains_all"
+  - "Satori.Closure.example_certificates"
+  - "Satori.Closure.first_derives_b"
+  - "Satori.Closure.pool_derives_c"
+  - "Satori.Closure.pool_derives_e"
+  - "Satori.Closure.example_e_emergent"
+  - "Satori.Closure.two_emergent_atoms"
+  - "Satori.Closure.embed_derives_iff"
+  - "Satori.Closure.embed_compose"
+  - "Satori.Closure.formalist_geometer_emergence"
+  - "Satori.Closure.society_emergence_from_certificate"
+  - "Satori.Conformal.membership_strict"
+  - "Satori.Conformal.membership_boundary"
+  - "Satori.Conformal.einf_null"
+  - "Satori.Conformal.eorg_null"
+  - "Satori.Conformal.einf_eorg_pairing"
+  - "Satori.Conformal.point_einf_pairing"
+  - "Satori.Conformal.point_decomposition"
+  - "Satori.Conformal.sphere_decomposition"
+  - "Satori.Conformal.bilin_comm"
+  - "Satori.Conformal.bilin_add_left"
+  - "Satori.Conformal.bilin_smul_left"
+  - "Satori.Covering.approx_exact_bits"
+  - "Satori.Covering.approx_mono_eps"
+  - "Satori.Covering.approx_mono_codes"
+  - "Satori.Covering.approx_mono_codes_needs_condition"
+  - "Satori.Covering.approx_zero_iff_exact"
+  - "Satori.Covering.sample_five_codes"
+  - "Satori.Covering.sample_four_codes_insufficient"
+  - "Satori.Covering.sample_capacity_tolerance_one"
+  - "Satori.Covering.sample_capacity_tolerance_zero"
+  - "Satori.Filler.compose_valid"
+  - "Satori.Filler.outer_horn_source_fills_uniquely"
+  - "Satori.Filler.outer_horn_target_fills_uniquely"
+  - "Satori.Filler.three_chart_unique"
+  - "Satori.Filler.three_chart_overlap_obstruction"
+  - "Satori.Gluing.compatible_of_glues"
+  - "Satori.Gluing.glues_iff_compatible_of_default"
+  - "Satori.Gluing.glues_iff_compatible_of_ne_nil"
+  - "Satori.Gluing.empty_family_without_gluing"
+  - "Satori.Gluing.three_charts_cover"
+  - "Satori.Gluing.three_charts_glues_iff_restrictions"
+  - "Satori.Gluing.three_charts_compatible_iff"
+  - "Satori.Gluing.tagged_selection_adequate"
+  - "Satori.Gluing.no_untagged_decoder"
+  - "Satori.Gluing.gauge_equivalence"
+  - "Satori.Gluing.representatives_inequivalent"
   - "Satori.HypergeometricCSG.csg_union_comm"
   - "Satori.HypergeometricCSG.csg_union_assoc"
   - "Satori.HypergeometricCSG.csg_union_idem"
   - "Satori.HypergeometricCSG.csg_intersect_comm"
   - "Satori.HypergeometricCSG.csg_intersect_assoc"
   - "Satori.HypergeometricCSG.csg_diff_exact_membership"
+  - "Satori.Margin.margin_necessary_every_bound"
+  - "Satori.Margin.chain_decision"
+  - "Satori.Margin.bound_two_stages"
+  - "Satori.Margin.bound_three_stages"
+  - "Satori.Margin.instance_bound"
+  - "Satori.Margin.instance_unresolved"
+  - "Satori.Merge.extends_refl"
+  - "Satori.Merge.extends_trans"
+  - "Satori.Merge.extends_antisymm"
+  - "Satori.Merge.merge_extends_left"
+  - "Satori.Merge.merge_extends_right_iff"
+  - "Satori.Merge.merge_least"
+  - "Satori.Merge.merge_comm"
+  - "Satori.Merge.merge_self"
+  - "Satori.Merge.merge_assoc"
+  - "Satori.Merge.conflict_witness_first"
+  - "Satori.Merge.conflict_none_iff_agree"
+  - "Satori.Merge.conflict_some_no_merge"
+  - "Satori.Merge.conflict_edits_witness"
+  - "Satori.Merge.conflict_edits_no_merge"
+  - "Satori.Merge.compatible_edits_merge_values"
+  - "Satori.Migration.chain_decode_up"
+  - "Satori.Migration.upFrom_up"
+  - "Satori.Migration.chain_levels_agree"
+  - "Satori.Migration.migration_injective_on_encodings"
+  - "Satori.Migration.lossy_downgrade_not_certified"
+  - "Satori.Nerve.outer_horn2_two_fillers"
+  - "Satori.Nerve.witnessed_inner_horn2_unique"
+  - "Satori.Nerve.composeEdge_assoc"
+  - "Satori.Nerve.composeEdge_id_left"
+  - "Satori.Nerve.composeEdge_id_right"
+  - "Satori.Nerve.validEdge_composeEdge"
+  - "Satori.Nerve.validEdge_idEdge"
+  - "Satori.Nerve.edgeCat_hom_unique"
   - "Satori.NetworkEvolution.substrate_chain_decode_invariant"
+  - "Satori.Packet.lens_id_roundtrip"
+  - "Satori.Packet.lens_compose_roundtrip"
+  - "Satori.Packet.lens_without_roundtrip_counterexample"
+  - "Satori.Packet.self_compose_adds_nothing"
+  - "Satori.Packet.formalist_geometer_failing_rule"
+  - "Satori.Packet.formalist_geometer_collective_gain"
+  - "Satori.Packet.concrete_locked_of_canonical_miss"
+  - "Satori.Phase.hopf_fiber_invariance_of_scaling"
+  - "Satori.Phase.phase_rotor_mul"
+  - "Satori.Phase.phase_rotor_comm"
+  - "Satori.Phase.phase_rotor_one"
+  - "Satori.Phase.phase_rotor_action"
+  - "Satori.Promotion.promote_preserves_claim_and_hash"
+  - "Satori.Promotion.contradiction_unchanged"
+  - "Satori.Promotion.verified_unchanged"
+  - "Satori.Promotion.unsigned_certificate_unchanged"
+  - "Satori.Promotion.mismatched_hash_unchanged"
+  - "Satori.Promotion.request_effect"
+  - "Satori.Promotion.run_preserves_claims_and_hashes"
+  - "Satori.Promotion.seven_not_promoted"
+  - "Satori.Promotion.ten_wrong_witness_not_promoted"
+  - "Satori.Promotion.three_request_run"
+  - "Satori.Region.region_trichotomy"
+  - "Satori.Region.complement_interior"
+  - "Satori.Region.complement_boundary"
+  - "Satori.Region.complement_exterior"
+  - "Satori.Region.complement_not_set_complement"
+  - "Satori.Region.complement_involution"
+  - "Satori.Region.sgn_union"
+  - "Satori.Region.sgn_intersect"
+  - "Satori.Region.sgn_complement"
+  - "Satori.Region.intersect_idem"
+  - "Satori.Region.complement_lipschitz"
+  - "Satori.Region.halfPlaneX_exact"
+  - "Satori.Region.halfPlaneY_exact"
+  - "Satori.Relation.comp_eq_left"
+  - "Satori.Relation.comp_eq_right"
+  - "Satori.Relation.comp_assoc"
+  - "Satori.Relation.holds_id"
+  - "Satori.Relation.valid_iff_graph_implies"
+  - "Satori.Relation.valid_weaken"
+  - "Satori.Relation.comp_graph"
+  - "Satori.Relation.invariant_valid_iff"
+  - "Satori.Relation.certified_id"
+  - "Satori.Relation.certified_has_witness"
+  - "Satori.Relation.check_false_iff"
+  - "Satori.Relation.compTable_rel"
+  - "Satori.Relation.check_comp"
+  - "Satori.Relation.admissible_of_id"
+  - "Satori.Relation.admissible_of_comp"
+  - "Satori.Relation.admissible_has_witness"
+  - "Satori.Relation.spec_accepts_all"
+  - "Satori.Relation.shift_boundary_rejects_doubling"
+  - "Satori.Relation.rotate_twice_table"
+  - "Satori.Relation.rotate_twice_witness"
+  - "Satori.Relation.fin3_invariant_instance"
+  - "Satori.Rotation.hopf_pure"
+  - "Satori.Rotation.conj_act_pure"
+  - "Satori.Rotation.conj_act_eq_pure"
+  - "Satori.Rotation.hopf_map_mul_left"
+  - "Satori.Rotation.norm_mul"
+  - "Satori.Scalar.select_eq_none_iff"
+  - "Satori.Scalar.dominates_irrefl"
+  - "Satori.Scalar.dominates_trans"
+  - "Satori.Search.unresolved_empty_not_exhaustive"
+  - "Satori.Search.search_obstruction_iff"
+  - "Satori.Search.search_unique_iff"
+  - "Satori.Search.search_multiple_iff"
+  - "Satori.Search.obstruction_instance"
+  - "Satori.Search.verified_instance"
+  - "Satori.Search.multiple_instance"
+  - "Satori.Search.unresolved_instance"
+  - "Satori.Signature.comp_alpha_natural"
+  - "Satori.Signature.comp_beta_natural"
+  - "Satori.Signature.comp_sat_cond"
+  - "Satori.Signature.of_translation_comp"
+  - "Satori.Signature.prop_not_discrete"
+  - "Satori.Signature.prop_noncontradiction_valid"
+  - "Satori.Signature.prop_valid_renamed"
+  - "Satori.Signature.prop_conj_entails_left"
+  - "Satori.Signature.prop_entails_renamed"
+  - "Satori.Simulation.reach_star"
+  - "Satori.Simulation.invariant_reach"
+  - "Satori.Simulation.simulation_star"
+  - "Satori.Simulation.gated_step_safe"
+  - "Satori.Simulation.gated_system_safe"
+  - "Satori.Simulation.gated_run_reach"
+  - "Satori.Simulation.gated_run_safe_by_simulation"
+  - "Satori.Simulation.int_check_sound"
+  - "Satori.Simulation.int_forged_rejected"
+  - "Satori.Simulation.int_gated_run_value"
+  - "Satori.Simulation.accept_all_not_sound"
+  - "Satori.Simulation.accept_all_reaches_unsafe"
+  - "Satori.Simulation.still_system_safe"
+  - "Satori.Simulation.flip_system_reaches_true"
+  - "Satori.Simulation.flip_still_step_sim_fails"
+  - "Satori.Tower.level_four_alg"
+  - "Satori.Tower.normSq_nonneg"
+  - "Satori.Tower.eq_zero_of_normSq_eq_zero"
+  - "Satori.Tower.quaternion_norm_multiplicative"
+  - "Satori.Width.clog_spec"
+  - "Satori.Width.le_two_pow_clog"
+  - "Satori.Width.two_pow_lt_of_lt_clog"
+  - "Satori.Width.clog_zero"
+  - "Satori.Width.clog_one"
+  - "Satori.Width.clog_two"
+  - "Satori.Width.linear_fiber_unbounded"
+  - "Satori.Width.residual_determines"
+  - "Satori.Width.residual_parity"
+  - "Satori.Width.residual_parity_converse"
   - "Satori.WitnessEncoding.admissible_preserves_invariant"
   - "Satori.WitnessEncoding.conditional_invariant_preservation"
   - "Satori.WitnessEncoding.verifier_immutability_separation"
