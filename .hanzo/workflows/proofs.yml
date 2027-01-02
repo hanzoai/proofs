@@ -83,5 +83,19 @@ jobs:
       - name: Check SMT obligations with the pinned solver
         run: |
           set -euo pipefail
-          python3 -m pip install --target "${RUNNER_TEMP:-/tmp}/solver" z3-solver==5.5.0.0
-          Z3_BIN="${RUNNER_TEMP:-/tmp}/solver/bin/z3" bash scripts/verify-z3.sh
+          # The linux-amd64 runner has Python's standard library but no pip.
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          curl -fsSL --retry 3 -o "$work/solver.whl" \
+            https://files.pythonhosted.org/packages/7e/46/fae38234604627a175c91baa0a02bcb4c42786e33102a0f83cd3604e5965/z3_solver-5.5.0.0-py3-none-manylinux_2_27_x86_64.whl
+          python3 - "$work" <<'PYTHON'
+          import hashlib, pathlib, sys, zipfile
+          work = pathlib.Path(sys.argv[1])
+          wheel = work / "solver.whl"
+          if hashlib.sha256(wheel.read_bytes()).hexdigest() != "fd14a8733748c4e5a6f8aa458ab592753436c97ee0900a17bcfd6f618bc7d060":
+              raise SystemExit("Unexpected Z3 wheel digest")
+          with zipfile.ZipFile(wheel) as archive:
+              (work / "z3").write_bytes(archive.read("z3_solver-5.5.0.0.data/data/bin/z3"))
+          (work / "z3").chmod(0o700)
+          PYTHON
+          Z3_BIN="$work/z3" bash scripts/verify-z3.sh
