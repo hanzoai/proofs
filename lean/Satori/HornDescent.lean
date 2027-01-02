@@ -11,10 +11,12 @@
 -/
 
 import Satori.WitnessEncoding
+import Satori.CertifiedEvolution
 
 namespace Satori.HornDescent
 
 open Satori.WitnessEncoding
+open Satori.CertifiedEvolution
 
 /-! ## 1. Finite 2-Simplex Horn (Lambda^2_1 -> X) Fillers & Obstructions -/
 
@@ -100,6 +102,71 @@ theorem incompatible_constraint_obstruction :
     have hEq := congrArg Prod.fst hFill.2.2.1
     simp only [f01, f12, x0, x1, x2, linearEnc, v2Add, v2Sub] at hEq
     omega
+  omega
+
+/-- Projected (geometry-only) 2-horn filler predicate that checks valid horn
+    edges and geometric cocycle composition `f02.delta = f01.delta + f12.delta`
+    WITHOUT pinning the off-shell residual `f02.res`. -/
+def IsProjectedFiller (x0 x1 x2 : Vec4) (f01 f12 f02 : Edge) : Prop :=
+  ValidEdge x0 x1 f01 ∧
+  ValidEdge x1 x2 f12 ∧
+  f02.delta = v2Add f01.delta f12.delta
+
+/-- **Theorem (Verified Filler Existence Does Not Entail Uniqueness):**
+    Constructively separates `HornOutcome.VerifiedFiller` from
+    `HornOutcome.UniqueFillerProven`: exhibits an explicit valid `Lambda^2_1`
+    horn `(f01, f12)` over `Vec4` and two distinct verified projected fillers
+    `f02a ≠ f02b` (differing on off-shell residual transport), proving that:
+    1. A verified filler exists (`∃ f, IsProjectedFiller x0 x1 x2 f01 f12 f`),
+    2. Uniqueness fails (`¬ ∀ fa fb, IsProjectedFiller ... fa → IsProjectedFiller ... fb → fa = fb`),
+    3. Bounded search finding 1 filler without a uniqueness witness MUST classify
+       as `HornOutcome.VerifiedFiller` and strictly NOT `HornOutcome.UniqueFillerProven`. -/
+theorem verified_filler_not_entails_uniqueness :
+    let x0 : Vec4 := (1, 2, 3, 4)
+    let x1 : Vec4 := (2, 1, 5, 2)
+    let x2 : Vec4 := (4, 3, 6, 1)
+    let f01 : Edge := ⟨v2Sub (linearEnc x1) (linearEnc x0), v2Sub (linearWit x1) (linearWit x0)⟩
+    let f12 : Edge := ⟨v2Sub (linearEnc x2) (linearEnc x1), v2Sub (linearWit x2) (linearWit x1)⟩
+    (∃ f : Edge, IsProjectedFiller x0 x1 x2 f01 f12 f) ∧
+    (¬ ∀ fa fb : Edge,
+      IsProjectedFiller x0 x1 x2 f01 f12 fa →
+      IsProjectedFiller x0 x1 x2 f01 f12 fb →
+      fa = fb) ∧
+    classifyHornSearch 1 false false = HornOutcome.VerifiedFiller ∧
+    classifyHornSearch 1 false false ≠ HornOutcome.UniqueFillerProven := by
+  intro x0 x1 x2 f01 f12
+  have h01 : ValidEdge x0 x1 f01 := by
+    simp only [ValidEdge, f01, x0, x1, linearEnc, linearWit, v2Add, v2Sub, Prod.mk.injEq]
+    exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+  have h12 : ValidEdge x1 x2 f12 := by
+    simp only [ValidEdge, f12, x1, x2, linearEnc, linearWit, v2Add, v2Sub, Prod.mk.injEq]
+    exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+  let f02a : Edge := ⟨v2Add f01.delta f12.delta, (0, 0)⟩
+  let f02b : Edge := ⟨v2Add f01.delta f12.delta, (1, 0)⟩
+  have ha : IsProjectedFiller x0 x1 x2 f01 f12 f02a := ⟨h01, h12, rfl⟩
+  have hb : IsProjectedFiller x0 x1 x2 f01 f12 f02b := ⟨h01, h12, rfl⟩
+  refine ⟨⟨f02a, ha⟩, ?_, rfl, ?_⟩
+  · intro hUniq
+    have hEq : f02a = f02b := hUniq f02a f02b ha hb
+    have hRes : ((0 : Int), (0 : Int)) = (1, 0) := congrArg Edge.res hEq
+    have h01Int : (0 : Int) = 1 := congrArg Prod.fst hRes
+    omega
+  · intro h
+    cases h
+
+/-- **Theorem (General Horn Existence Does Not Imply Uniqueness):**
+    There is no sound rule promoting arbitrary verified-filler existence
+    `∃ f, P f` to unique-filler certification `∃ f, P f ∧ ∀ g, P g → g = f`. -/
+theorem horn_existence_not_implies_uniqueness :
+    ¬ (∀ (P : Edge → Prop), (∃ f, P f) → (∃ f, P f ∧ ∀ g, P g → g = f)) := by
+  intro hRule
+  let P : Edge → Prop := fun e => e.delta = (0, 0)
+  have hEx : ∃ f, P f := ⟨⟨(0, 0), (0, 0)⟩, rfl⟩
+  rcases hRule P hEx with ⟨f, _, hAll⟩
+  have h0 : (⟨(0, 0), (0, 0)⟩ : Edge) = f := hAll ⟨(0, 0), (0, 0)⟩ rfl
+  have h1 : (⟨(0, 0), (1, 0)⟩ : Edge) = f := hAll ⟨(0, 0), (1, 0)⟩ rfl
+  have hEq : (⟨(0, 0), (0, 0)⟩ : Edge) = ⟨(0, 0), (1, 0)⟩ := h0.trans h1.symm
+  have h01Int : (0 : Int) = 1 := congrArg (fun e => e.res.1) hEq
   omega
 
 /-! ## 2. Collective Witness Assembly: 3-Chart Sheaf Descent & Gluing (Spec §16) -/

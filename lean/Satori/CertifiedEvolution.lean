@@ -1,6 +1,6 @@
 /-
   Zen 8 / Satori — Level III Certified Evolution, Root Verification Kernel K0
-  Refinement, 4-State Horn Filling Semantics, Witnessed Epistemic Memory
+  Refinement, 5-State Horn Filling Semantics, Witnessed Epistemic Memory
   Promotion, and Meta-Topos Optometry Lens Gluing
 
   Pure Lean 4.14.0 (zero external dependencies, zero Classical.choice).
@@ -198,84 +198,91 @@ theorem admissible_lineage_preserves {State : Type u}
   ⟨(composeAdmissibleLineage lineage).accepted,
    (composeAdmissibleLineage lineage).preserves s hs⟩
 
-/-- Non-aggregated bundle of hard safety invariants alongside arbitrary
-    quality and efficiency scores. Hard constraints are strictly conjunctive:
-    no weighted reward can trade safety off against capability. -/
-structure HardGateBundle where
-  invariants : List Bool
-  qualityScore : Int
-  efficiencyScore : Int
+/-- Non-vacuous typed 10-gate product record of mandatory hard safety gates
+    paired with arbitrary quality and efficiency scores. Unlike a `List Bool`
+    (where the empty list `[]` vacuously passes), every candidate MUST
+    explicitly instantiate all 10 mandatory boolean gates; no weighted reward
+    can trade safety off against capability. -/
+structure HardGateRecord where
+  g1_formal_kernel             : Bool
+  g2_axiom_allowlist           : Bool
+  g3_offshell_reconstruction   : Bool
+  g4_degeneracy_bound          : Bool
+  g5_horn_classification       : Bool
+  g6_sheaf_descent             : Bool
+  g7_capability_non_regression : Bool
+  g8_invariant_preservation    : Bool
+  g9_provenance_integrity      : Bool
+  g10_rollback_verified        : Bool
+  qualityScore                 : Int
+  efficiencyScore              : Int
   deriving DecidableEq, Repr
 
-/-- Exact conjunction over all hard safety invariant flags. -/
-def allHardGatesPass : List Bool → Bool
-  | [] => true
-  | b :: bs => b && allHardGatesPass bs
+/-- Total non-vacuous conjunction over all 10 mandatory hard safety gates. -/
+def allTenGatesPass (r : HardGateRecord) : Bool :=
+  r.g1_formal_kernel &&
+  r.g2_axiom_allowlist &&
+  r.g3_offshell_reconstruction &&
+  r.g4_degeneracy_bound &&
+  r.g5_horn_classification &&
+  r.g6_sheaf_descent &&
+  r.g7_capability_non_regression &&
+  r.g8_invariant_preservation &&
+  r.g9_provenance_integrity &&
+  r.g10_rollback_verified
 
 /-- Strict hard-gate admission function independent of quality/efficiency scores. -/
-def evaluateHardGates (bundle : HardGateBundle) : Bool :=
-  allHardGatesPass bundle.invariants
+def evaluateHardGates (r : HardGateRecord) : Bool :=
+  allTenGatesPass r
 
-/-- **Theorem (Hard-Gate Conjunction Rejects Any Single Violation):**
-    If any invariant `I_j` in `bundle.invariants` is `false`, the candidate is
-    deterministically rejected (`evaluateHardGates bundle = false`) regardless
-    of `qualityScore` or `efficiencyScore`. -/
+/-- **Theorem (Single-Gate Veto Rejects Any Violation):**
+    If any one of the 10 mandatory gates in `HardGateRecord` is `false`, the
+    candidate is deterministically rejected (`evaluateHardGates r = false`)
+    regardless of `qualityScore` or `efficiencyScore`. -/
 theorem hard_gate_conjunction_rejects_any_violation
-    (bundle : HardGateBundle)
-    (hViol : false ∈ bundle.invariants) :
-    evaluateHardGates bundle = false := by
-  rcases bundle with ⟨invs, q, e⟩
-  simp only [evaluateHardGates] at *
-  induction invs with
-  | nil =>
-    cases hViol
-  | cons b bs ih =>
-    cases hViol with
-    | head =>
-      simp only [allHardGatesPass, Bool.false_and]
-    | tail _ hTail =>
-      have hRest := ih hTail
-      simp only [allHardGatesPass, hRest, Bool.and_false]
+    (r : HardGateRecord)
+    (hViol :
+      r.g1_formal_kernel = false ∨
+      r.g2_axiom_allowlist = false ∨
+      r.g3_offshell_reconstruction = false ∨
+      r.g4_degeneracy_bound = false ∨
+      r.g5_horn_classification = false ∨
+      r.g6_sheaf_descent = false ∨
+      r.g7_capability_non_regression = false ∨
+      r.g8_invariant_preservation = false ∨
+      r.g9_provenance_integrity = false ∨
+      r.g10_rollback_verified = false) :
+    evaluateHardGates r = false := by
+  rcases r with ⟨g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, q, e⟩
+  simp only [evaluateHardGates, allTenGatesPass] at *
+  rcases hViol with h | h | h | h | h | h | h | h | h | h <;> simp [h]
 
 /-- **Theorem (Hard-Gate Score Non-Tradeoff Invariance):**
     Arbitrarily scaling `qualityScore` or `efficiencyScore` cannot alter the
     hard-gate admission decision. -/
 theorem hard_gate_score_invariance
-    (invs : List Bool) (q1 e1 q2 e2 : Int) :
-    evaluateHardGates ⟨invs, q1, e1⟩ = evaluateHardGates ⟨invs, q2, e2⟩ :=
+    (r : HardGateRecord) (q e : Int) :
+    evaluateHardGates { r with qualityScore := q, efficiencyScore := e } =
+    evaluateHardGates r :=
   rfl
 
-/-- **Theorem (Hard-Gate Exact Characterization):**
-    A hard-gate bundle is accepted if and only if every invariant in the bundle
-    evaluates to `true`. -/
-theorem hard_gate_accepts_iff_all_true (bundle : HardGateBundle) :
-    evaluateHardGates bundle = true ↔ ∀ b, b ∈ bundle.invariants → b = true := by
-  rcases bundle with ⟨invs, q, e⟩
-  simp only [evaluateHardGates] at *
-  induction invs with
-  | nil =>
-    constructor
-    · intro _ b hb
-      cases hb
-    · intro _
-      rfl
-  | cons x xs ih =>
-    constructor
-    · intro hPass b hb
-      cases x with
-      | false =>
-        simp only [allHardGatesPass, Bool.false_and] at hPass
-        cases hPass
-      | true =>
-        simp only [allHardGatesPass, Bool.true_and] at hPass
-        cases hb with
-        | head => rfl
-        | tail _ hTail => exact ih.mp hPass b hTail
-    · intro hAll
-      have hx : x = true := hAll x (List.Mem.head xs)
-      have hxs : allHardGatesPass xs = true :=
-        ih.mpr (fun b hb => hAll b (List.Mem.tail x hb))
-      simp only [allHardGatesPass, hx, hxs, Bool.true_and]
+/-- **Theorem (Total Non-Vacuous 10-Gate Exact Characterization):**
+    A `HardGateRecord` passes `allTenGatesPass` if and only if every single one
+    of the 10 explicit mandatory gate fields evaluates to `true`. -/
+theorem hard_gate_accepts_iff_all_true (r : HardGateRecord) :
+    allTenGatesPass r = true ↔
+      r.g1_formal_kernel = true ∧
+      r.g2_axiom_allowlist = true ∧
+      r.g3_offshell_reconstruction = true ∧
+      r.g4_degeneracy_bound = true ∧
+      r.g5_horn_classification = true ∧
+      r.g6_sheaf_descent = true ∧
+      r.g7_capability_non_regression = true ∧
+      r.g8_invariant_preservation = true ∧
+      r.g9_provenance_integrity = true ∧
+      r.g10_rollback_verified = true := by
+  rcases r with ⟨g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, q, e⟩
+  simp only [allTenGatesPass, Bool.and_eq_true, and_assoc]
 
 /-! ## 2. Root Verification Kernel K0 & Verifier Refinement (§6) -/
 
@@ -483,95 +490,130 @@ theorem sound_and_monotone_lineage {Cand : Type u}
     have ⟨hMonoFB, hSoundF⟩ := ih hSoundB
     exact ⟨fun x hx => hMono x (hMonoFB x hx), hSoundF⟩
 
-/-! ## 3. 4-State Horn Filling Semantics (§4) -/
+/-! ## 3. 5-State Horn Filling Semantics (§4) -/
 
-/-- Four-valued epistemic outcome of a horn-filling query (§4):
-    - `ValidChecked`: unique canonical filler verified by the kernel
-    - `AmbiguousMultiFiller`: multiple valid fillers exist; disambiguation required
-    - `ProvenObstruction`: explicit machine-checked non-existence proof
+/-- Five-valued epistemic outcome of a horn-filling query (§4):
+    - `VerifiedFiller`: one kernel-verified filler was found WITHOUT an
+      explicit uniqueness proof (other valid fillers may still exist).
+    - `UniqueFillerProven`: a kernel-verified filler was found TOGETHER WITH
+      an explicit machine-checked uniqueness proof establishing canonicality.
+    - `MultipleFillers`: multiple distinct valid fillers exist; disambiguation
+      is required.
+    - `ProvenObstruction`: explicit machine-checked non-existence proof.
     - `Unresolved`: bounded search failed to decide; NEVER an obstruction proof. -/
-inductive FourStateHornOutcome where
-  | ValidChecked
-  | AmbiguousMultiFiller
+inductive HornOutcome where
+  | VerifiedFiller
+  | UniqueFillerProven
+  | MultipleFillers
   | ProvenObstruction
   | Unresolved
   deriving DecidableEq, Repr
 
-/-- Operational dispatch action required by a 4-state horn outcome. -/
+/-- Operational dispatch action required by a 5-state horn outcome. -/
 inductive HornAction where
-  | commitFiller
+  | commitVerifiedWithGuard
+  | commitCanonicalFiller
   | requestDisambiguation
   | recordObstruction
   | abstainAndRetry
   deriving DecidableEq, Repr
 
-/-- Deterministic dispatch mapping from 4-state horn outcomes to actions. -/
-def hornOutcomeAction : FourStateHornOutcome → HornAction
-  | .ValidChecked => .commitFiller
-  | .AmbiguousMultiFiller => .requestDisambiguation
-  | .ProvenObstruction => .recordObstruction
-  | .Unresolved => .abstainAndRetry
+/-- Deterministic dispatch mapping from 5-state horn outcomes to actions. -/
+def hornOutcomeAction : HornOutcome → HornAction
+  | .VerifiedFiller     => .commitVerifiedWithGuard
+  | .UniqueFillerProven => .commitCanonicalFiller
+  | .MultipleFillers    => .requestDisambiguation
+  | .ProvenObstruction  => .recordObstruction
+  | .Unresolved         => .abstainAndRetry
 
 /-- Whether an outcome supplies a valid proof that no filler exists. -/
-def provesNoFiller : FourStateHornOutcome → Bool
+def provesNoFiller : HornOutcome → Bool
   | .ProvenObstruction => true
   | _ => false
 
-/-- Whether an outcome authorizes direct autonomous commitment. -/
-def permitsDirectCommit : FourStateHornOutcome → Bool
-  | .ValidChecked => true
+/-- Whether an outcome carries a machine-checked uniqueness proof. -/
+def provesUniqueFiller : HornOutcome → Bool
+  | .UniqueFillerProven => true
   | _ => false
 
-/-- Classify the result of a bounded horn-filling search given the number of
-    distinct verified fillers found and whether a formal obstruction proof
-    was emitted. -/
-def classifyHornSearch (verifiedFillersFound : Nat) (hasObstructionProof : Bool) :
-    FourStateHornOutcome :=
+/-- Whether an outcome authorizes direct autonomous canonical commitment
+    (strictly requires an explicit uniqueness proof). -/
+def permitsDirectCommit : HornOutcome → Bool
+  | .UniqueFillerProven => true
+  | _ => false
+
+/-- Classify the result of a bounded horn-filling search given:
+    - `verifiedFillersFound`: number of distinct verified fillers found
+    - `hasUniquenessProof`: whether an explicit uniqueness witness was verified
+    - `hasObstructionProof`: whether an explicit formal obstruction proof was emitted.
+    Finding 1 filler WITHOUT a uniqueness proof classifies strictly as
+    `VerifiedFiller`, NEVER `UniqueFillerProven`. -/
+def classifyHornSearch (verifiedFillersFound : Nat)
+    (hasUniquenessProof hasObstructionProof : Bool) : HornOutcome :=
   match verifiedFillersFound with
   | 0 => if hasObstructionProof then .ProvenObstruction else .Unresolved
-  | 1 => .ValidChecked
-  | _ + 2 => .AmbiguousMultiFiller
+  | 1 => if hasUniquenessProof then .UniqueFillerProven else .VerifiedFiller
+  | _ + 2 => .MultipleFillers
 
 /-- **Theorem (Unresolved Is Never an Obstruction):**
     Failure to find a filler (`Unresolved`) is strictly distinct from
     `ProvenObstruction`, proves no non-existence claim, and dispatches to
     `abstainAndRetry`. -/
 theorem unresolved_not_obstruction :
-    FourStateHornOutcome.Unresolved ≠ FourStateHornOutcome.ProvenObstruction ∧
-    provesNoFiller FourStateHornOutcome.Unresolved = false ∧
-    hornOutcomeAction FourStateHornOutcome.Unresolved = HornAction.abstainAndRetry := by
+    HornOutcome.Unresolved ≠ HornOutcome.ProvenObstruction ∧
+    provesNoFiller HornOutcome.Unresolved = false ∧
+    hornOutcomeAction HornOutcome.Unresolved = HornAction.abstainAndRetry := by
   refine ⟨?_, rfl, rfl⟩
   intro h
   cases h
 
-/-- **Theorem (ValidChecked Is Never an Obstruction):**
-    A verified filler (`ValidChecked`) is distinct from `ProvenObstruction`,
-    does not assert non-existence, and authorizes direct commitment. -/
-theorem valid_checked_not_obstruction :
-    FourStateHornOutcome.ValidChecked ≠ FourStateHornOutcome.ProvenObstruction ∧
-    provesNoFiller FourStateHornOutcome.ValidChecked = false ∧
-    permitsDirectCommit FourStateHornOutcome.ValidChecked = true := by
-  refine ⟨?_, rfl, rfl⟩
+/-- **Theorem (VerifiedFiller Strictly Separated From UniqueFillerProven):**
+    Finding 1 verified filler without an explicit uniqueness proof yields
+    `VerifiedFiller`, NEVER `UniqueFillerProven`, does not certify uniqueness,
+    and does not permit unguarded canonical commitment. -/
+theorem verified_filler_not_unique_proven :
+    HornOutcome.VerifiedFiller ≠ HornOutcome.UniqueFillerProven ∧
+    provesUniqueFiller HornOutcome.VerifiedFiller = false ∧
+    permitsDirectCommit HornOutcome.VerifiedFiller = false ∧
+    hornOutcomeAction HornOutcome.VerifiedFiller = HornAction.commitVerifiedWithGuard ∧
+    classifyHornSearch 1 false false = HornOutcome.VerifiedFiller := by
+  refine ⟨?_, rfl, rfl, rfl, rfl⟩
   intro h
   cases h
 
-/-- **Theorem (Ambiguous Multi-Filler Requires Disambiguation):**
-    `AmbiguousMultiFiller` is distinct from `ValidChecked`, blocks direct
-    autonomous commitment, and dispatches to `requestDisambiguation`. -/
-theorem ambiguous_requires_disambiguation :
-    FourStateHornOutcome.AmbiguousMultiFiller ≠ FourStateHornOutcome.ValidChecked ∧
-    permitsDirectCommit FourStateHornOutcome.AmbiguousMultiFiller = false ∧
-    hornOutcomeAction FourStateHornOutcome.AmbiguousMultiFiller = HornAction.requestDisambiguation := by
-  refine ⟨?_, rfl, rfl⟩
+/-- **Theorem (UniqueFillerProven Is Never an Obstruction):**
+    A uniqueness-certified filler (`UniqueFillerProven`) is distinct from
+    `ProvenObstruction`, does not assert non-existence, certifies uniqueness,
+    and authorizes direct canonical commitment. -/
+theorem unique_filler_proven_not_obstruction :
+    HornOutcome.UniqueFillerProven ≠ HornOutcome.ProvenObstruction ∧
+    provesNoFiller HornOutcome.UniqueFillerProven = false ∧
+    provesUniqueFiller HornOutcome.UniqueFillerProven = true ∧
+    permitsDirectCommit HornOutcome.UniqueFillerProven = true ∧
+    classifyHornSearch 1 true false = HornOutcome.UniqueFillerProven := by
+  refine ⟨?_, rfl, rfl, rfl, rfl⟩
   intro h
   cases h
+
+/-- **Theorem (MultipleFillers Requires Disambiguation):**
+    `MultipleFillers` is distinct from both `UniqueFillerProven` and
+    `VerifiedFiller`, blocks direct autonomous commitment, and dispatches to
+    `requestDisambiguation`. -/
+theorem multiple_fillers_requires_disambiguation :
+    HornOutcome.MultipleFillers ≠ HornOutcome.UniqueFillerProven ∧
+    HornOutcome.MultipleFillers ≠ HornOutcome.VerifiedFiller ∧
+    permitsDirectCommit HornOutcome.MultipleFillers = false ∧
+    hornOutcomeAction HornOutcome.MultipleFillers = HornAction.requestDisambiguation := by
+  refine ⟨?_, ?_, rfl, rfl⟩
+  · intro h; cases h
+  · intro h; cases h
 
 /-- **Theorem (Unproved Empty Search Classifies Strictly as Unresolved):**
     When bounded search finds 0 fillers without an explicit obstruction proof,
     it classifies as `Unresolved` and never `ProvenObstruction`. -/
 theorem unproved_empty_search_is_unresolved :
-    classifyHornSearch 0 false = FourStateHornOutcome.Unresolved ∧
-    classifyHornSearch 0 false ≠ FourStateHornOutcome.ProvenObstruction := by
+    classifyHornSearch 0 false false = HornOutcome.Unresolved ∧
+    classifyHornSearch 0 false false ≠ HornOutcome.ProvenObstruction := by
   refine ⟨rfl, ?_⟩
   intro h
   cases h
@@ -825,15 +867,18 @@ def concreteAdapterShift : OpticianAdapter Int Int where
   faithful := fun r => by dsimp only; omega
 
 /-- **Theorem (Concrete Non-Vacuous Level III Certified Evolution Witness):**
-    Simultaneously exhibits concrete witnesses across all five Level III
+    Simultaneously exhibits concrete witnesses across all six Level III
     pillars:
     1. A 2-step `CertifiedTransition` lineage advancing capability `100 → 125`
        while preserving `ConcreteSafe`.
-    2. A `HardGateBundle` rejecting a single violated invariant despite
-       `qualityScore = 999999` and `efficiencyScore = 999999`.
+    2. A typed 10-gate `HardGateRecord` passing when all 10 mandatory gates
+       hold and failing closed on a single false gate (`g6_sheaf_descent = false`)
+       despite `qualityScore = 999999` and `efficiencyScore = 999999`.
     3. A `RootKernel` blocking an untrusted policy mutation (`99999 ≠ 96369`).
-    4. A 4-state horn search classifying 0 unproved fillers as `Unresolved`
-       and 2 fillers as `AmbiguousMultiFiller`.
+    4. A 5-state `HornOutcome` search classifying 0 unproved fillers as
+       `Unresolved`, 1 unproved-uniqueness filler as `VerifiedFiller`, 1
+       uniqueness-proven filler as `UniqueFillerProven`, and 2 fillers as
+       `MultipleFillers`.
     5. Explicit `WitnessedMemory` promotion succeeding with a valid bound
        certificate and failing closed without a certificate or on
        `Contradiction`.
@@ -842,7 +887,10 @@ def concreteAdapterShift : OpticianAdapter Int Int where
 theorem certified_evolution_concrete_witness :
     let s0 : ConcreteEvoState := ⟨100, 20, 96369⟩
     let sFinal := applyLineage [concreteImproveStep, concreteTightenStep] s0
-    let badBundle : HardGateBundle := ⟨[true, false, true], 999999, 999999⟩
+    let goodGates : HardGateRecord :=
+      ⟨true, true, true, true, true, true, true, true, true, true, 10, 10⟩
+    let badGates : HardGateRecord :=
+      ⟨true, true, true, true, true, false, true, true, true, true, 999999, 999999⟩
     let K0 : RootKernel ConcreteEvoState :=
       ⟨7001, ⟨96369, ConcreteSafe⟩⟩
     let mutReq : VerifierUpgradeRequest ConcreteEvoState :=
@@ -859,15 +907,18 @@ theorem certified_evolution_concrete_witness :
         (applyOpticianAdapter concreteOpticNonNeg concreteAdapterShift)
     sFinal.capability = 125 ∧
     ConcreteSafe sFinal ∧
-    evaluateHardGates badBundle = false ∧
+    allTenGatesPass goodGates = true ∧
+    evaluateHardGates badGates = false ∧
     admitVerifierUpgrade K0 mutReq = Verdict.reject ∧
-    classifyHornSearch 0 false = FourStateHornOutcome.Unresolved ∧
-    classifyHornSearch 2 false = FourStateHornOutcome.AmbiguousMultiFiller ∧
+    classifyHornSearch 0 false false = HornOutcome.Unresolved ∧
+    classifyHornSearch 1 false false = HornOutcome.VerifiedFiller ∧
+    classifyHornSearch 1 true false = HornOutcome.UniqueFillerProven ∧
+    classifyHornSearch 2 false false = HornOutcome.MultipleFillers ∧
     (promoteMemory memConj none).status = EpistemicStatus.Conjecture ∧
     (promoteMemory memConj (some goodCert)).status = EpistemicStatus.Verified ∧
     (promoteMemory memContra (some goodCert)).status = EpistemicStatus.Contradiction ∧
     glued.readout (glued.project (-7)) = -7 ∧
     glued.readout (glued.project 42) = 42 := by
-  refine ⟨rfl, ⟨by decide, rfl⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨rfl, ⟨by decide, rfl⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end Satori.CertifiedEvolution
